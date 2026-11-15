@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.3.0 — 2026-11-15
+
+- Timeline now ends in 1945 instead of 2000: present-day borders are out of scope. The 2000 slice is removed; 1920 and 1945 slices added (30 slices in all), with a caveat on the slice card explaining that 20th-century slices show de facto control, not sovereignty.
+- Events after 1945 removed (8); population and GDP series clipped at 1940.
+- Occupation zones named by territory (Germany, Japan, Korea); pre-partition India drawn as one.
+- Worker deployment config, compact header and phone drawer, tour marker sizing (PR #27, Cursor agent).
+- README credits AI assistants per tool, matching the commit trailers.
+
 ## 0.2.0 — 2026-11-08
 
 - Civilization lens (*Focus on* in the phase card, `?civ=`) and category solo by double-click

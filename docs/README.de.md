@@ -1,6 +1,6 @@
 # Oikoumene
 
-*Die bewohnte Welt, 500 v. Chr. bis 2000, auf einer Karte, durch die man die Zeit zieht.*
+*Die bewohnte Welt, 500 v. Chr. bis 1945, auf einer Karte, durch die man die Zeit zieht.*
 
 [**Karte öffnen**](https://oikoumene.pages.dev) · [English](../README.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [中文](README.zh.md)
 
@@ -14,7 +14,7 @@ Eine statische Seite: eine HTML-Datei, ein Ordner JSON, [d3-geo](https://github.
 
 | Ebene | Inhalt |
 |---|---|
-| **Grenzen** | 29 Schnitte zwischen 500 v. Chr. und 2000. Der vorige Schnitt bleibt gestrichelt sichtbar, so dass Gewinne und Verluste auf einen Blick erkennbar sind. |
+| **Grenzen** | 30 Schnitte zwischen 500 v. Chr. und 1945, dem Ende des Zweiten Weltkriegs. Die beiden Schnitte des 20. Jahrhunderts (1920, 1945) zeigen die faktische Kontrolle während Bürgerkriegen und Besatzungen, so wie der Quelldatensatz sie zeichnet, mit einem Hinweis auf der Schnittkarte. Der vorige Schnitt bleibt gestrichelt sichtbar, so dass Gewinne und Verluste auf einen Blick erkennbar sind. |
 | **Relief** | Schummerung, Flüsse, Seen, Gebirge, Wüsten und Gipfel unter allem — ein Reich liegt auf den Bergen und Wüsten, die es geformt haben. |
 | **Städte** | 128 Städte mit allen Namen, die sie je trugen, in der Schrift ihrer jeweiligen Herrscher (Byzantion → Konstantinopel → Qusṭanṭīniyya → İstanbul), ihren Hauptstadtzeiten und für die wichtigsten eine Kennzeile und eine kurze Geschichte. |
 | **Personen** | 62 Gestalten, dort gezeigt, wo sie zur gewählten Zeit lebten. Jede mit Biografie und einem *Lebensweg*-Knopf, der ihre Wege zeichnet: Alexander bis zum Indus, Xuanzang bis Nalanda, Ibn Battuta bis Hangzhou. |
@@ -46,7 +46,7 @@ Die Grenzen stammen aus [historical-basemaps](https://github.com/aourednik/histo
 
 ## Mit Claude gebaut
 
-Entworfen und gebaut im Dialog mit [Claude](https://claude.ai) (Anthropic) an zwei Tagen im November 2026: Datenpipeline, Seite, Biografien, Stadtgeschichten und dieser Text. Richtung, redaktionelle Entscheidungen und Name stammen von Yuexiang Wang; die meisten Tastenanschläge von Claude.
+Entworfen und gebaut im Dialog mit [Claude](https://claude.ai) (Anthropic) an zwei Tagen im November 2026: Datenpipeline, Seite, Biografien, Stadtgeschichten und dieser Text. Richtung, redaktionelle Entscheidungen und Name stammen von Yuexiang Wang; die meisten Tastenanschläge von Claude. Der Cursor-Agent ergänzte Deployment-Konfiguration und die Telefon-Werkzeugleiste (PR #27). Jeder Commit trägt einen `Co-authored-by`-Trailer, der sagt, welcher Assistent was getan hat.
 
 ## Quellen und Lizenz
 

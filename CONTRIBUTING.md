@@ -65,3 +65,11 @@ python3 scripts/build_physical.py ne public/data
 ## Languages
 
 UI strings live in the `T` object in `index.html`. Content fields are `zh` and `en`; the other UI languages fall back to English for content. A French, German or Spanish `desc` is welcome — add it as `"fr": "…"` next to `zh`/`en` and the card will use it.
+
+## Attribution
+
+Humans are the authors; AI assistants are tools, and we say which one was used. If an assistant wrote a substantial part of a commit, add a trailer naming it, e.g. `Co-authored-by: Claude <noreply@anthropic.com>` or `Co-authored-by: Cursor Agent <cursoragent@cursor.com>`, and name the model in the commit body if it matters. The README table under *Built with AI assistants* is updated from those trailers; it lists what each tool did, not a ranking.
+
+## Scope: the atlas ends in 1945
+
+Present-day borders are out of scope. Please do not open PRs that add slices after 1945 or that redraw a 20th-century polygon to match a current claim; corrections that cite the source dataset or a period atlas are welcome.

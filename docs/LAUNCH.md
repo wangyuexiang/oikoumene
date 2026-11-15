@@ -5,10 +5,10 @@ Everything below is a draft to post from your own accounts. Edit freely.
 ## Show HN
 
 **Title** (80 chars max):
-Show HN: Oikoumene – a scrub-through-time atlas of the Old World, 500 BCE–2000 CE
+Show HN: Oikoumene – a scrub-through-time atlas of the Old World, 500 BCE–1945
 
 **Text**:
-I built an interactive historical atlas of Eurasia and North Africa: one map, Atlantic to Japan, with a timeline you drag from 500 BCE to 2000 CE. Borders change, the previous period stays as a dashed ghost, cities carry the names they had under each ruler (Byzantion → Constantinople → Qusṭanṭīniyya → İstanbul), and 62 people appear where they lived with a "trace life" button that draws their journeys — Alexander, Xuanzang, Ibn Battuta, Marco Polo.
+I built an interactive historical atlas of Eurasia and North Africa: one map, Atlantic to Japan, with a timeline you drag from 500 BCE to 1945. Borders change, the previous period stays as a dashed ghost, cities carry the names they had under each ruler (Byzantion → Constantinople → Qusṭanṭīniyya → İstanbul), and 62 people appear where they lived with a "trace life" button that draws their journeys — Alexander, Xuanzang, Ibn Battuta, Marco Polo.
 
 It's modelled on jiangshan-map (江山时序), a beautiful Chinese-history atlas by Dean Chen; I wanted the same thing for the rest of the Old World, and for the two to eventually link up at the Pamirs.
 
@@ -22,7 +22,7 @@ Live: https://oikoumene.pages.dev · Code: https://github.com/wangyuexiang/oikou
 
 1/ I made a map of the inhabited world you can scrub through 2,500 years.
 Oikoumene — from the Greek οἰκουμένη, "the inhabited world."
-[GIF: dragging the timeline from -500 to 2000]
+[GIF: dragging the timeline from -500 to 1945]
 
 2/ Cities keep every name they've carried, in the script of whoever ruled them.
 Byzantion → Constantinople → قسطنطينيه → İstanbul
@@ -57,7 +57,7 @@ Happy to do the work on my side and send a PR here if you're open to it. And if 
 
 ## Reddit (r/MapPorn, r/history, r/dataisbeautiful)
 
-Title: I built an interactive atlas of the Old World you can scrub from 500 BCE to 2000 CE — borders, relief, 128 cities with every name they've had, 62 people with their journeys [OC]
+Title: I built an interactive atlas of the Old World you can scrub from 500 BCE to 1945 — borders, relief, 128 cities with every name they've had, 62 people with their journeys [OC]
 
 Comment to post immediately: link + "Borders are from historical-basemaps and schematic; corrections welcome. Modelled on jiangshan-map for China. Open source, MIT."
 

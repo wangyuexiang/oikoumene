@@ -1,6 +1,6 @@
 # Oikoumene
 
-*Le monde habité, de 500 av. J.-C. à 2000, sur une seule carte que l'on fait défiler dans le temps.*
+*Le monde habité, de 500 av. J.-C. à 1945, sur une seule carte que l'on fait défiler dans le temps.*
 
 [**Voir la carte**](https://oikoumene.pages.dev) · [English](../README.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [中文](README.zh.md)
 
@@ -14,7 +14,7 @@ Un site statique : un fichier HTML, un dossier de JSON, [d3-geo](https://github.
 
 | Couche | Contenu |
 |---|---|
-| **Frontières** | 29 coupes entre 500 av. J.-C. et 2000. La coupe précédente reste en pointillé, pour voir d'un coup d'œil ce qui a été gagné ou perdu. |
+| **Frontières** | 30 coupes entre 500 av. J.-C. et 1945, fin de la Seconde Guerre mondiale. Les deux coupes du XXe siècle (1920, 1945) montrent le contrôle de fait pendant guerres civiles et occupations, tel que le jeu de données source le dessine, avec un avertissement sur la fiche de la coupe. La coupe précédente reste en pointillé, pour voir d'un coup d'œil ce qui a été gagné ou perdu. |
 | **Relief** | Ombrage du terrain, fleuves, lacs, massifs, déserts et sommets sous l'ensemble : un empire repose sur les montagnes et les déserts qui l'ont façonné. |
 | **Villes** | 128 villes avec tous les noms qu'elles ont portés, dans l'écriture de leurs maîtres successifs (Byzantion → Constantinople → Qusṭanṭīniyya → İstanbul), leurs périodes de capitale et, pour les principales, une devise et une courte histoire. |
 | **Personnages** | 62 figures, placées là où elles vivaient à la date affichée. Chacune a une biographie et un bouton *Parcours* qui trace ses déplacements : Alexandre jusqu'à l'Indus, Xuanzang jusqu'à Nālandā, Ibn Battûta jusqu'à Hangzhou. |
@@ -46,7 +46,7 @@ Les frontières viennent de [historical-basemaps](https://github.com/aourednik/h
 
 ## Réalisé avec Claude
 
-Conçu et construit en dialogue avec [Claude](https://claude.ai) (Anthropic) sur deux jours de novembre 2026 : pipeline de données, page, biographies, histoires de villes et ce texte. La direction, les choix éditoriaux et le nom sont de Yuexiang Wang ; la plupart des frappes sont de Claude.
+Conçu et construit en dialogue avec [Claude](https://claude.ai) (Anthropic) sur deux jours de novembre 2026 : pipeline de données, page, biographies, histoires de villes et ce texte. La direction, les choix éditoriaux et le nom sont de Yuexiang Wang ; la plupart des frappes sont de Claude. L'agent Cursor a ajouté la configuration de déploiement et la barre d'outils mobile (PR #27). Chaque commit porte un trailer `Co-authored-by` qui dit quel assistant a fait quoi.
 
 ## Crédits et licence
 

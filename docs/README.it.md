@@ -1,6 +1,6 @@
 # Oikoumene
 
-*Il mondo abitato, dal 500 a.C. al 2000, su una sola mappa che si scorre nel tempo.*
+*Il mondo abitato, dal 500 a.C. al 1945, su una sola mappa che si scorre nel tempo.*
 
 [**Apri la mappa**](https://oikoumene.pages.dev) · [English](../README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [中文](README.zh.md)
 
@@ -14,7 +14,7 @@ Un sito statico: un file HTML, una cartella di JSON, [d3-geo](https://github.com
 
 | Livello | Contenuto |
 |---|---|
-| **Confini** | 29 sezioni tra il 500 a.C. e il 2000. La sezione precedente resta tratteggiata, così guadagni e perdite si vedono a colpo d'occhio. |
+| **Confini** | 30 sezioni tra il 500 a.C. e il 1945, fine della Seconda guerra mondiale. Le due sezioni del Novecento (1920, 1945) mostrano il controllo di fatto durante guerre civili e occupazioni, così come le disegna il dataset di origine, con un avviso sulla scheda della sezione. La sezione precedente resta tratteggiata, così guadagni e perdite si vedono a colpo d'occhio. |
 | **Rilievo** | Ombreggiatura del terreno, fiumi, laghi, catene, deserti e cime sotto tutto il resto: un impero poggia sulle montagne e sui deserti che lo hanno plasmato. |
 | **Città** | 128 città con tutti i nomi che hanno portato, nella scrittura di chi le governava (Byzantion → Costantinopoli → Qusṭanṭīniyya → İstanbul), i periodi da capitale e, per le principali, un motto e una breve storia. |
 | **Personaggi** | 62 figure, mostrate dove vivevano nell'anno scelto. Ognuna ha una biografia e un pulsante *Percorso di vita* che ne traccia gli spostamenti: Alessandro fino all'Indo, Xuanzang fino a Nālandā, Ibn Battuta fino a Hangzhou. |
@@ -46,7 +46,7 @@ I confini vengono da [historical-basemaps](https://github.com/aourednik/historic
 
 ## Costruito con Claude
 
-Progettato e costruito in dialogo con [Claude](https://claude.ai) (Anthropic) in due giorni di novembre 2026: pipeline dei dati, pagina, biografie, storie di città e questo testo. Direzione, scelte editoriali e nome sono di Yuexiang Wang; la maggior parte dei tasti li ha premuti Claude.
+Progettato e costruito in dialogo con [Claude](https://claude.ai) (Anthropic) in due giorni di novembre 2026: pipeline dei dati, pagina, biografie, storie di città e questo testo. Direzione, scelte editoriali e nome sono di Yuexiang Wang; la maggior parte dei tasti li ha premuti Claude. L'agente Cursor ha aggiunto la configurazione di deploy e la barra strumenti per telefono (PR #27). Ogni commit porta un trailer `Co-authored-by` che dice quale assistente ha fatto cosa.
 
 ## Crediti e licenza
 

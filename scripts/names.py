@@ -1,5 +1,14 @@
 # normalization (variant → canonical English) and zh dictionary for basemap SUBJECTO names
 NORM = {
+ # 20th-century slices (1920, 1945)
+ 'Sri Lanka':'Ceylon', 'Bangladesh':'Bengal', 'Western Sahara':'Spanish Sahara', 'United Arab Emirates':'Trucial States', 'Burkina Faso':'Upper Volta (France)',
+ 'Zaire':'Belgian Congo', 'Zaire (Belgium)':'Belgian Congo', 'Libya (IT)':'Italian Libya', 'Mandatory Palestine (GB)':'Mandatory Palestine', 'Syria (France)':'Mandate Syria (France)', 'Mesopotamia (GB)':'Mandatory Iraq', 'Guinea-Bissau (Portugal)':'Portuguese Guinea',
+ 'Chinese Warlords':'Republic of China (warlord era)', 'Far Eastern SSR':'Far Eastern Republic', 'Hail':"Emirate of Ha'il",
+ "Emirate of Bin Shal'an":"Rwala Emirate (Ibn Sha'lan)", 'Ottoman Sultanate':'Ottoman Empire', 'South Russia':'South Russia (Wrangel)',
+ 'White Russia':'Byelorussian SSR', 'USSR':'Soviet Union', 'Rio De Oro':'Río de Oro',
+ 'Japan (USA)':'Japan (US occupation)', 'Korea (USA)':'Korea (US zone)', 'Korea (USSR)':'Korea (Soviet zone)',
+ 'Germany (Soviet)':'Germany (Soviet zone)', 'Germany (UK)':'Germany (British zone)', 'Germany (USA)':'Germany (US zone)', 'Germany (France)':'Germany (French zone)',
+ 'Fezzan (Frech Lybia)':'Fezzan (French administration)', 'Cyraneica (UK Lybia)':'Cyrenaica (British administration)', 'Tripolitana (UK Lybia)':'Tripolitania (British administration)',
  'Castilla':'Castile','Castille':'Castile','Britany':'Brittany','Burgandy':'Burgundy','Irlanda':'Ireland',
  'Buwayhid Emirates':'Buyid Emirate','Buyid dynasty':'Buyid Emirate','Carthage':'Carthaginian Empire',
  'Rome':'Roman Republic','Persi':'Persia','Kyivan Rus':'Kievan Rus','Principality of Kyiv':'Kievan Rus',
@@ -21,6 +30,14 @@ NORM = {
 }
 UNNAMED = {'', '1', '?', 'None', 'minor states', 'Lake Segozerskoye', 'Lake Vygozero'}
 ZH = {
+ 'Ceylon':'锡兰', 'Bengal':'孟加拉', 'Trucial States':'特鲁西尔诸国', 'Upper Volta (France)':'上沃尔特（法属）', 'Belgian Congo':'比属刚果', 'Italian Libya':'意属利比亚', 'Mandatory Palestine':'巴勒斯坦托管地', 'Mandate Syria (France)':'叙利亚托管地（法国）', 'Mandatory Iraq':'伊拉克托管地', 'Portuguese Guinea':'葡属几内亚', 'Uganda':'乌干达',
+ 'Republic of China (warlord era)':'中华民国（军阀时期）', 'Far Eastern Republic':'远东共和国', "Emirate of Ha'il":'哈伊尔埃米尔国',
+ "Rwala Emirate (Ibn Sha'lan)":'鲁瓦拉埃米尔国', 'South Russia (Wrangel)':'南俄（弗兰格尔白军）', 'Byelorussian SSR':'白俄罗斯苏维埃', 'Soviet Union':'苏联',
+ 'Río de Oro':'里奥德奥罗', 'Spanish Sahara':'西属撒哈拉', 'East Prussia':'东普鲁士', 'Czechoslovakia':'捷克斯洛伐克', 'Empire of Japan':'大日本帝国',
+ 'French Indo-China':'法属印度支那', 'Manchuria':'满洲', 'Xinjiang':'新疆', 'Yugoslavia':'南斯拉夫',
+ 'Japan (US occupation)':'日本（美军占领）', 'Korea (US zone)':'朝鲜（美军占领区）', 'Korea (Soviet zone)':'朝鲜（苏军占领区）',
+ 'Germany (Soviet zone)':'德国（苏占区）', 'Germany (British zone)':'德国（英占区）', 'Germany (US zone)':'德国（美占区）', 'Germany (French zone)':'德国（法占区）',
+ 'Fezzan (French administration)':'费赞（法国管理）', 'Cyrenaica (British administration)':'昔兰尼加（英国管理）', 'Tripolitania (British administration)':'的黎波里塔尼亚（英国管理）',
  'Abbasid Caliphate':'阿拔斯哈里发国','Achaemenid Empire':'阿契美尼德波斯','Adal':'阿达尔苏丹国','Afghanistan':'阿富汗','Aghlabid Emirate':'阿格拉布王朝','Alamans':'阿勒曼尼人','Alans':'阿兰人','Albania':'阿尔巴尼亚','Algeria':'阿尔及利亚',
  'Almohad Caliphate':'穆瓦希德王朝','Almoravid dynasty':'穆拉比特王朝','Alwa':'阿尔瓦','Angevin Empire':'安茹帝国','Anglo-Saxon kingdoms':'盎格鲁-撒克逊诸国','Arabia':'阿拉伯','Arabs':'阿拉伯诸部','Aragón':'阿拉贡','Armenia':'亚美尼亚','Armorica':'阿莫里卡','Asturias':'阿斯图里亚斯','Atropatene':'阿特罗帕特尼',
  'Austria':'奥地利','Austria Hungary':'奥匈帝国','Austrian Empire':'奥地利帝国','Avars':'阿瓦尔人','Axum':'阿克苏姆','Azerbaijan':'阿塞拜疆','Baden':'巴登','Baltic tribes':'波罗的诸部','Balts':'波罗的人','Bashkirs':'巴什基尔人','Basques':'巴斯克人','Batavian Republic':'巴达维亚共和国','Bavaria':'巴伐利亚',

@@ -1,7 +1,7 @@
 <p align="center"><img src="docs/screenshot.png" width="820" alt="Oikoumene — the Old World in 1200 CE, with Genghis Khan's life trace"></p>
 
 <h1 align="center">Oikoumene</h1>
-<p align="center"><em>The inhabited world, 500 BCE → 2000 CE, on one map you can scrub through time.</em></p>
+<p align="center"><em>The inhabited world, 500 BCE → 1945, on one map you can scrub through time.</em></p>
 <p align="center">
 <a href="https://oikoumene.pages.dev"><b>Live</b></a> ·
 <a href="#try-these">Try these</a> ·
@@ -23,7 +23,7 @@ It is a static site. One HTML file, a folder of JSON, [d3-geo](https://github.co
 
 | Layer | What you get |
 |---|---|
-| **Borders** | 29 slices between 500 BCE and 2000 CE. The previous slice is ghosted as a dashed line so gains and losses are visible at a glance. |
+| **Borders** | 30 slices between 500 BCE and 1945, the end of the Second World War. The previous slice is ghosted as a dashed line so gains and losses are visible at a glance. |
 | **Relief** | Shaded terrain, rivers, lakes, named ranges, deserts and peaks under everything, so an empire sits on the mountains and deserts that shaped it. |
 | **Cities** | 128 cities with every name they have carried, in the script of whoever ruled them (Byzantion → Constantinople → Qusṭanṭīniyya → İstanbul), their capital periods, and for the major ones a tagline and a short history. |
 | **People** | 62 figures shown where they lived during the current slice. Each has a biography and a *Trace life* button that draws their movements: Alexander to the Indus, Xuanzang to Nalanda, Ibn Battuta to Hangzhou. |
@@ -82,12 +82,20 @@ Oikoumene is modelled on [江山时序 jiangshan-map](https://github.com/DeanChe
 ## Known limits
 
 - Borders come from [historical-basemaps](https://github.com/aourednik/historical-basemaps), a continental-scale dataset with known errors. They are schematic. The plan is to replace them period by period with hand-digitised borders referenced to Euratlas and the Barrington Atlas.
+- The atlas stops in 1945 on purpose: present-day borders are not history yet, and an atlas is not the place to argue them. The two 20th-century slices (1920, 1945) record *de facto* control in the middle of civil wars and occupations — warlord-held provinces, occupation zones, Soviet-held Manchuria — exactly as the source dataset draws them, with a caveat on the slice card saying so. They are not statements about sovereignty, then or now.
 - Biographies and city histories are short orientations written for this atlas, not scholarship. Corrections are welcome as issues or pull requests.
 - Polity names and event text exist in English and Chinese; the other UI languages fall back to English for those fields.
 
-## Built with Claude
+## Built with AI assistants
 
-This atlas was designed and built in conversation with [Claude](https://claude.ai) (Anthropic), over two days in November 2026: the data pipeline, the page, the biographies and city histories, and this README. The direction, the editorial choices and the name are Yuexiang Wang's; the keystrokes are mostly Claude's. Commits are signed accordingly. If something is wrong, it is still our fault, and an issue is the right place to say so.
+The direction, the editorial choices and the name are Yuexiang Wang's. Most of the keystrokes are not. Which assistant did what is recorded where it belongs — in the git history, as `Co-authored-by` trailers on each commit — and summarised here:
+
+| Assistant | What it did |
+|---|---|
+| [Claude](https://claude.ai) (Anthropic) | The data pipeline, the page, the biographies, city histories and theme essays, the READMEs, November 2026. |
+| [Cursor](https://cursor.com) agent | Worker deployment config, the phone toolbar and drawer, tour fixes (PR #27). |
+
+If something is wrong, it is still our fault, and an issue is the right place to say so.
 
 ## Credits and licence
 
