@@ -2,7 +2,7 @@
 
 *Le monde habité, de 500 av. J.-C. à 1945, sur une seule carte que l'on fait défiler dans le temps.*
 
-[**Voir la carte**](https://oikoumene.pages.dev) · [English](../README.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [中文](README.zh.md)
+[**Voir la carte**](https://oikoumene.pages.dev) · [English](../README.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [中文](README.zh.md) · [日本語](README.ja.md)
 
 ---
 
@@ -18,7 +18,7 @@ Un site statique : un fichier HTML, un dossier de JSON, [d3-geo](https://github.
 | **Relief** | Ombrage du terrain, fleuves, lacs, massifs, déserts et sommets sous l'ensemble : un empire repose sur les montagnes et les déserts qui l'ont façonné. |
 | **Villes** | 128 villes avec tous les noms qu'elles ont portés, dans l'écriture de leurs maîtres successifs (Byzantion → Constantinople → Qusṭanṭīniyya → İstanbul), leurs périodes de capitale et, pour les principales, une devise et une courte histoire. |
 | **Personnages** | 62 figures, placées là où elles vivaient à la date affichée. Chacune a une biographie et un bouton *Parcours* qui trace ses déplacements : Alexandre jusqu'à l'Indus, Xuanzang jusqu'à Nālandā, Ibn Battûta jusqu'à Hangzhou. |
-| **Événements** | 138 événements en six catégories colorées : politique, science, technique, pensée, religion, art. Sur la carte, sur la frise et dans une chronique classée par époque. |
+| **Événements** | 168 événements en six catégories colorées : politique, science, technique, pensée, religion, art. Sur la carte, sur la frise et dans une chronique classée par époque. |
 | **Visite guidée** | Un bouton survole chaque période et se pose sur son événement marquant. |
 | **Langues** | Anglais, français, allemand, italien, espagnol, chinois. Chaque fiche renvoie à Wikipédia. |
 

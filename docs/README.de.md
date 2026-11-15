@@ -2,7 +2,7 @@
 
 *Die bewohnte Welt, 500 v. Chr. bis 1945, auf einer Karte, durch die man die Zeit zieht.*
 
-[**Karte öffnen**](https://oikoumene.pages.dev) · [English](../README.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [中文](README.zh.md)
+[**Karte öffnen**](https://oikoumene.pages.dev) · [English](../README.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [中文](README.zh.md) · [日本語](README.ja.md)
 
 ---
 
@@ -18,7 +18,7 @@ Eine statische Seite: eine HTML-Datei, ein Ordner JSON, [d3-geo](https://github.
 | **Relief** | Schummerung, Flüsse, Seen, Gebirge, Wüsten und Gipfel unter allem — ein Reich liegt auf den Bergen und Wüsten, die es geformt haben. |
 | **Städte** | 128 Städte mit allen Namen, die sie je trugen, in der Schrift ihrer jeweiligen Herrscher (Byzantion → Konstantinopel → Qusṭanṭīniyya → İstanbul), ihren Hauptstadtzeiten und für die wichtigsten eine Kennzeile und eine kurze Geschichte. |
 | **Personen** | 62 Gestalten, dort gezeigt, wo sie zur gewählten Zeit lebten. Jede mit Biografie und einem *Lebensweg*-Knopf, der ihre Wege zeichnet: Alexander bis zum Indus, Xuanzang bis Nalanda, Ibn Battuta bis Hangzhou. |
-| **Ereignisse** | 138 Ereignisse in sechs farbcodierten Kategorien: Politik, Wissenschaft, Technik, Denken, Religion, Kunst. Auf der Karte, auf der Zeitleiste und in einer nach Epochen gegliederten Chronik. |
+| **Ereignisse** | 168 Ereignisse in sechs farbcodierten Kategorien: Politik, Wissenschaft, Technik, Denken, Religion, Kunst. Auf der Karte, auf der Zeitleiste und in einer nach Epochen gegliederten Chronik. |
 | **Rundgang** | Ein Knopf fliegt durch jede Epoche und landet auf ihrem Schlüsselereignis. |
 | **Sprachen** | Englisch, Französisch, Deutsch, Italienisch, Spanisch, Chinesisch. Jede Karte verlinkt auf Wikipedia. |
 

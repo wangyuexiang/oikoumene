@@ -1,6 +1,6 @@
 # Thèmes — récits proposés
 
-<sub>[English](THEMES.md) · [Deutsch](THEMES.de.md) · [Italiano](THEMES.it.md) · [中文](THEMES.zh.md)</sub>
+<sub>[English](THEMES.md) · [Deutsch](THEMES.de.md) · [Italiano](THEMES.it.md) · [中文](THEMES.zh.md) · [日本語](THEMES.ja.md)</sub>
 
 Un **thème** est un récit dans lequel on entre : tout ce qui n'en fait pas partie s'estompe, la frise se réduit à sa période, et on le parcourt étape par étape, une fiche à chaque arrêt. Quatre sont en ligne — Alexandre et la pensée grecque, les Grandes Migrations, les invasions mongoles, la naissance de l'islam — et les vingt ci-dessous sont ceux que nous jugeons les plus utiles à construire ensuite.
 

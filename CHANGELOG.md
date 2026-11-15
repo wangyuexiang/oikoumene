@@ -2,6 +2,9 @@
 
 ## 0.3.0 — 2026-11-15
 
+- 38 new events for East and South Asia (Confucius, Qin and Han, Cai Lun, the Diamond Sutra, gunpowder, Bi Sheng, the compass at sea, Zhu Xi, Zheng He, Hangul, the Opium War, Meiji, Ashoka, Aryabhata, the Tale of Genji…): the chronicle was Europe-heavy, which was an omission, not a position.
+- Japanese UI (seventh language), README.ja and THEMES.ja.
+- Search box says when nothing matches instead of staying silent.
 - Timeline now ends in 1945 instead of 2000: present-day borders are out of scope. The 2000 slice is removed; 1920 and 1945 slices added (30 slices in all), with a caveat on the slice card explaining that 20th-century slices show de facto control, not sovereignty.
 - Events after 1945 removed (8); population and GDP series clipped at 1940.
 - Occupation zones named by territory (Germany, Japan, Korea); pre-partition India drawn as one.

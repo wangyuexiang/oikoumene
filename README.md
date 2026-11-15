@@ -10,7 +10,7 @@
 <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 <p align="center"><sub>
-<a href="docs/README.fr.md">Français</a> · <a href="docs/README.de.md">Deutsch</a> · <a href="docs/README.it.md">Italiano</a> · <a href="docs/README.zh.md">中文</a>
+<a href="docs/README.fr.md">Français</a> · <a href="docs/README.de.md">Deutsch</a> · <a href="docs/README.it.md">Italiano</a> · <a href="docs/README.zh.md">中文</a> · <a href="docs/README.ja.md">日本語</a>
 </sub></p>
 
 ---
@@ -27,10 +27,10 @@ It is a static site. One HTML file, a folder of JSON, [d3-geo](https://github.co
 | **Relief** | Shaded terrain, rivers, lakes, named ranges, deserts and peaks under everything, so an empire sits on the mountains and deserts that shaped it. |
 | **Cities** | 128 cities with every name they have carried, in the script of whoever ruled them (Byzantion → Constantinople → Qusṭanṭīniyya → İstanbul), their capital periods, and for the major ones a tagline and a short history. |
 | **People** | 62 figures shown where they lived during the current slice. Each has a biography and a *Trace life* button that draws their movements: Alexander to the Indus, Xuanzang to Nalanda, Ibn Battuta to Hangzhou. |
-| **Events** | 138 events in six colour-coded categories: politics, science, technology, thought, religion, art. They appear on the map, on the timeline, and in a chronicle column grouped by era. |
+| **Events** | 168 events in six colour-coded categories: politics, science, technology, thought, religion, art. They appear on the map, on the timeline, and in a chronicle column grouped by era. |
 | **Tour** | One button flies through every period and lands on its defining event. |
 | **Population & GDP** | Two toggles under the timeline draw world population and world GDP (log scale) across the era bands, so the Black Death dip and the post-1800 hockey stick sit right under the borders. Sources in `data/series.json`. |
-| **Languages** | English, French, German, Italian, Spanish, Chinese. Every card links to Wikipedia. |
+| **Languages** | English, French, German, Italian, Spanish, Chinese, Japanese. Every card links to Wikipedia. |
 
 ## Try these
 
@@ -73,7 +73,7 @@ Everything is plain JSON under `public/data/`, written to be edited by hand:
 
 ## Themes
 
-A theme is a story you step into: everything not part of it fades, the timeline shows its span, and you walk it stop by stop with a card at each. Four are live — **Alexander and the spread of Greek thought**, **the Barbarian Migrations**, **the Mongol Invasions**, **the Rise of Islam** — and twenty more are proposed, with the reasons for choosing them, in [docs/THEMES.md](docs/THEMES.md) (also in [French](docs/THEMES.fr.md), [German](docs/THEMES.de.md), [Italian](docs/THEMES.it.md) and [Chinese](docs/THEMES.zh.md)) — wars and their routes, the Grand Tour, the Silk Road, the Black Death, how Greek learning travelled into Arabic and back. **Vote with 👍 on the issues tagged `theme`** and we build them in that order.
+A theme is a story you step into: everything not part of it fades, the timeline shows its span, and you walk it stop by stop with a card at each. Four are live — **Alexander and the spread of Greek thought**, **the Barbarian Migrations**, **the Mongol Invasions**, **the Rise of Islam** — and twenty more are proposed, with the reasons for choosing them, in [docs/THEMES.md](docs/THEMES.md) (also in [French](docs/THEMES.fr.md), [German](docs/THEMES.de.md), [Italian](docs/THEMES.it.md), [Chinese](docs/THEMES.zh.md) and [Japanese](docs/THEMES.ja.md)) — wars and their routes, the Grand Tour, the Silk Road, the Black Death, how Greek learning travelled into Arabic and back. **Vote with 👍 on the issues tagged `theme`** and we build them in that order.
 
 ## Sister project
 

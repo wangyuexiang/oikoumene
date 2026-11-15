@@ -2,7 +2,7 @@
 
 *Il mondo abitato, dal 500 a.C. al 1945, su una sola mappa che si scorre nel tempo.*
 
-[**Apri la mappa**](https://oikoumene.pages.dev) · [English](../README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [中文](README.zh.md)
+[**Apri la mappa**](https://oikoumene.pages.dev) · [English](../README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [中文](README.zh.md) · [日本語](README.ja.md)
 
 ---
 
@@ -18,7 +18,7 @@ Un sito statico: un file HTML, una cartella di JSON, [d3-geo](https://github.com
 | **Rilievo** | Ombreggiatura del terreno, fiumi, laghi, catene, deserti e cime sotto tutto il resto: un impero poggia sulle montagne e sui deserti che lo hanno plasmato. |
 | **Città** | 128 città con tutti i nomi che hanno portato, nella scrittura di chi le governava (Byzantion → Costantinopoli → Qusṭanṭīniyya → İstanbul), i periodi da capitale e, per le principali, un motto e una breve storia. |
 | **Personaggi** | 62 figure, mostrate dove vivevano nell'anno scelto. Ognuna ha una biografia e un pulsante *Percorso di vita* che ne traccia gli spostamenti: Alessandro fino all'Indo, Xuanzang fino a Nālandā, Ibn Battuta fino a Hangzhou. |
-| **Eventi** | 138 eventi in sei categorie colorate: politica, scienza, tecnologia, pensiero, religione, arte. Sulla mappa, sulla linea del tempo e in una cronaca ordinata per epoca. |
+| **Eventi** | 168 eventi in sei categorie colorate: politica, scienza, tecnologia, pensiero, religione, arte. Sulla mappa, sulla linea del tempo e in una cronaca ordinata per epoca. |
 | **Visita guidata** | Un pulsante sorvola ogni epoca e si ferma sul suo evento chiave. |
 | **Lingue** | Inglese, francese, tedesco, italiano, spagnolo, cinese. Ogni scheda rimanda a Wikipedia. |
 

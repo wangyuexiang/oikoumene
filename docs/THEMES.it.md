@@ -1,6 +1,6 @@
 # Temi — storie proposte
 
-<sub>[English](THEMES.md) · [Français](THEMES.fr.md) · [Deutsch](THEMES.de.md) · [中文](THEMES.zh.md)</sub>
+<sub>[English](THEMES.md) · [Français](THEMES.fr.md) · [Deutsch](THEMES.de.md) · [中文](THEMES.zh.md) · [日本語](THEMES.ja.md)</sub>
 
 Un **tema** è una storia in cui si entra: tutto ciò che non ne fa parte sbiadisce, la linea del tempo si restringe al suo arco, e la si percorre tappa per tappa, con una scheda a ogni fermata. Quattro sono online — Alessandro e il pensiero greco, le invasioni barbariche, le invasioni mongole, la nascita dell'islam — e i venti qui sotto sono quelli che riteniamo più utili da costruire.
 

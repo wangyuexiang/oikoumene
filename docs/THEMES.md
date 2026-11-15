@@ -1,6 +1,6 @@
 # Themes — proposed focus stories
 
-<sub>[Français](THEMES.fr.md) · [Deutsch](THEMES.de.md) · [Italiano](THEMES.it.md) · [中文](THEMES.zh.md)</sub>
+<sub>[Français](THEMES.fr.md) · [Deutsch](THEMES.de.md) · [Italiano](THEMES.it.md) · [中文](THEMES.zh.md) · [日本語](THEMES.ja.md)</sub>
 
 A **theme** is a story you step into: everything not part of it fades, the timeline shows its span, and you walk it stop by stop with a card at each. Four are live — Alexander and Greek thought, the Barbarian Migrations, the Mongol Invasions, the Rise of Islam — and the twenty below are the ones we think are worth building next.
 

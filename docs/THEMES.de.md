@@ -1,6 +1,6 @@
 # Themen — vorgeschlagene Fokusgeschichten
 
-<sub>[English](THEMES.md) · [Français](THEMES.fr.md) · [Italiano](THEMES.it.md) · [中文](THEMES.zh.md)</sub>
+<sub>[English](THEMES.md) · [Français](THEMES.fr.md) · [Italiano](THEMES.it.md) · [中文](THEMES.zh.md) · [日本語](THEMES.ja.md)</sub>
 
 Ein **Thema** ist eine Geschichte, in die man eintritt: Alles, was nicht dazugehört, verblasst, die Zeitleiste zeigt nur seine Spanne, und man geht es Station für Station ab, mit einer Karte an jeder. Vier sind online — Alexander und das griechische Denken, die Völkerwanderung, die Mongoleneinfälle, die Entstehung des Islam — und die zwanzig unten halten wir für die lohnendsten nächsten.
 

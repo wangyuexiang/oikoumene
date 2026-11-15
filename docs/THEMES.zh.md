@@ -1,6 +1,6 @@
 # 主题 — 待建的专题故事
 
-<sub>[English](THEMES.md) · [Français](THEMES.fr.md) · [Deutsch](THEMES.de.md) · [Italiano](THEMES.it.md)</sub>
+<sub>[English](THEMES.md) · [Français](THEMES.fr.md) · [Deutsch](THEMES.de.md) · [Italiano](THEMES.it.md) · [日本語](THEMES.ja.md)</sub>
 
 **主题**是一个可以走进去的故事：与之无关的一切淡出，时间轴只显示它的年份区间，你一站一站地走，每站弹出一张卡片。目前已上线四个——亚历山大与希腊思想、蛮族入侵、蒙古入侵、伊斯兰的形成；下面二十个是我们认为接下来最值得做的。
 
