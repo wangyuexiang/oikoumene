@@ -1,1 +1,202 @@
-[{"id": "alexander", "title": {"en": "Alexander and the spread of Greek thought", "zh": "亚历山大与希腊思想的传播"}, "subtitle": {"en": "343–30 BCE · a conquest that carried a philosophy", "zh": "前343–前30 · 一场带着哲学走的征服"}, "span": [-343, -30], "kind": "route", "tags": ["war", "ideas", "travel"], "n": 18}, {"id": "migrations", "title": {"en": "The Barbarian Migrations", "zh": "蛮族入侵"}, "subtitle": {"en": "375–568 · the end of the Western empire as movement", "zh": "375–568 · 作为「迁徙」的西罗马终结"}, "span": [375, 568], "kind": "route", "tags": ["war", "travel"], "n": 14}, {"id": "mongols", "title": {"en": "The Mongol Invasions", "zh": "蒙古入侵"}, "subtitle": {"en": "1206–1294 · one power at both ends of the map", "zh": "1206–1294 · 同时握住地图两端的唯一一次"}, "span": [1206, 1294], "kind": "route", "tags": ["war"], "n": 14}, {"id": "islam", "title": {"en": "The Rise of Islam", "zh": "伊斯兰的形成"}, "subtitle": {"en": "610–750 · from a cave to an empire in five generations", "zh": "610–750 · 五代人之间，从山洞到帝国"}, "span": [610, 750], "kind": "route", "tags": ["religion", "war", "ideas"], "n": 16}]
+[
+ {
+  "id": "alexander",
+  "title": {
+   "en": "Alexander and the spread of Greek thought",
+   "zh": "亚历山大与希腊思想的传播"
+  },
+  "subtitle": {
+   "en": "343–30 BCE · a conquest that carried a philosophy",
+   "zh": "前343–前30 · 一场带着哲学走的征服"
+  },
+  "span": [
+   -343,
+   -30
+  ],
+  "kind": "route",
+  "tags": [
+   "war",
+   "ideas",
+   "travel"
+  ],
+  "n": 18
+ },
+ {
+  "id": "migrations",
+  "title": {
+   "en": "The Barbarian Migrations",
+   "zh": "蛮族入侵"
+  },
+  "subtitle": {
+   "en": "375–568 · the end of the Western empire as movement",
+   "zh": "375–568 · 作为「迁徙」的西罗马终结"
+  },
+  "span": [
+   375,
+   568
+  ],
+  "kind": "route",
+  "tags": [
+   "war",
+   "travel"
+  ],
+  "n": 14
+ },
+ {
+  "id": "mongols",
+  "title": {
+   "en": "The Mongol Invasions",
+   "zh": "蒙古入侵"
+  },
+  "subtitle": {
+   "en": "1206–1294 · one power at both ends of the map",
+   "zh": "1206–1294 · 同时握住地图两端的唯一一次"
+  },
+  "span": [
+   1206,
+   1294
+  ],
+  "kind": "route",
+  "tags": [
+   "war"
+  ],
+  "n": 14
+ },
+ {
+  "id": "islam",
+  "title": {
+   "en": "The Rise of Islam",
+   "zh": "伊斯兰的形成"
+  },
+  "subtitle": {
+   "en": "610–750 · from a cave to an empire in five generations",
+   "zh": "610–750 · 五代人之间，从山洞到帝国"
+  },
+  "span": [
+   610,
+   750
+  ],
+  "kind": "route",
+  "tags": [
+   "religion",
+   "war",
+   "ideas"
+  ],
+  "n": 16
+ },
+ {
+  "id": "ashoka",
+  "title": {
+   "en": "Aśoka and the first spread",
+   "zh": "阿育王与第一次外传"
+  },
+  "subtitle": {
+   "en": "528 BCE–150 CE · from one tree in Magadha to Ceylon, Gandhāra and the Greeks",
+   "zh": "前528–150 · 从摩揭陀的一棵树到锡兰、犍陀罗与希腊人"
+  },
+  "span": [
+   -528,
+   150
+  ],
+  "kind": "route",
+  "tags": [
+   "religion",
+   "ideas",
+   "travel"
+  ],
+  "n": 12,
+  "series": "dharma"
+ },
+ {
+  "id": "silkroad",
+  "title": {
+   "en": "The Dharma on the Silk Road",
+   "zh": "丝路入华"
+  },
+  "subtitle": {
+   "en": "67–753 · how an Indian teaching became Chinese, then Korean, then Japanese",
+   "zh": "67–753 · 一种印度教法如何变成中国的、朝鲜的、日本的"
+  },
+  "span": [
+   67,
+   753
+  ],
+  "kind": "route",
+  "tags": [
+   "religion",
+   "travel",
+   "ideas"
+  ],
+  "n": 12,
+  "series": "dharma"
+ },
+ {
+  "id": "theravada",
+  "title": {
+   "en": "Theravāda in Southeast Asia",
+   "zh": "上座部在东南亚"
+  },
+  "subtitle": {
+   "en": "247 BCE–1753 · the Elders' school, from Ceylon to Burma, Siam, Cambodia and Laos",
+   "zh": "前247–1753 · 上座部，从锡兰到缅甸、暹罗、柬埔寨与老挝"
+  },
+  "span": [
+   -247,
+   1753
+  ],
+  "kind": "route",
+  "tags": [
+   "religion",
+   "travel",
+   "ideas"
+  ],
+  "n": 10,
+  "series": "dharma"
+ },
+ {
+  "id": "chan",
+  "title": {
+   "en": "Chan, Seon, Zen",
+   "zh": "禅的流转"
+  },
+  "subtitle": {
+   "en": "527–1661 · a Chinese school of Buddhism and its passage to Korea, Vietnam and Japan",
+   "zh": "527–1661 · 一个中国佛教宗派及其向朝鲜、越南、日本的传递"
+  },
+  "span": [
+   527,
+   1661
+  ],
+  "kind": "route",
+  "tags": [
+   "religion",
+   "ideas",
+   "travel"
+  ],
+  "n": 12,
+  "series": "dharma"
+ },
+ {
+  "id": "dharma-india",
+  "title": {
+   "en": "Buddhism and Hinduism in India",
+   "zh": "佛教与印度教在印度"
+  },
+  "subtitle": {
+   "en": "350–1203 · eight centuries of rivalry, borrowing and absorption, ending at Nālandā",
+   "zh": "350–1203 · 八个世纪的竞争、借用与吸收，终于那烂陀"
+  },
+  "span": [
+   350,
+   1203
+  ],
+  "kind": "route",
+  "tags": [
+   "religion",
+   "ideas",
+   "art"
+  ],
+  "n": 10,
+  "series": "dharma"
+ }
+]

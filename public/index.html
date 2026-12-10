@@ -55,6 +55,7 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 #themes{position:relative}
 #b-themes::after{content:' ▾';font-size:10px}
 #thmenu{position:absolute;right:0;top:calc(100% + 4px);width:min(300px,calc(100vw - 24px));background:var(--panel-solid);border:1px solid var(--rule);box-shadow:var(--shadow);z-index:9;padding:6px;max-height:min(70vh,420px);overflow:auto}
+.ths{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);padding:10px 10px 4px;border-top:1px solid var(--line);margin-top:4px}
 .th{display:block;padding:8px 10px;border-radius:3px;cursor:pointer;font-family:var(--zh);font-size:13px;color:var(--ink);text-decoration:none}
 .th b{display:block;font-weight:600}
 .th small{display:block;color:var(--ink-soft);font-family:var(--mono);font-size:10.5px;margin-top:2px}
@@ -549,7 +550,7 @@ function exitTheme(){THEME=null;document.body.classList.remove('focus');$('phase
 async function gotoStop(i,first=false){if(!THEME)return;tIdx=Math.max(0,Math.min(THEME.stops.length-1,i));const st=THEME.stops[tIdx];
   let j=0;for(let k=0;k<INDEX.length;k++)if(INDEX[k].year<=st.y)j=k;idx=j;await render();
   flyTo(st.c[0],st.c[1],THEME.zoom||3,first?1400:900);themeCard();stopCard(st);
-  const[a,b]=sliceRange(idx);$('yr').innerHTML=fy(st.y)+`<small>${T[lang].slice} ${fy(a)} → ${b>=2100?'…':fy(b)}</small>`;$('yrin').value=st.y;$('cur').style.left=(yx(st.y)*100)+'%';$('cur').querySelector('b').textContent=fy(st.y);
+  const[a,b]=sliceRange(idx);$('yr').innerHTML=fy(st.y)+`<small>${T[lang].slice} ${fy(a)} → ${b>=2100?'…':fy(b)}</small>`;$('yrin').value=st.y;$('cur').style.left=(yx(Math.max(Y0,Math.min(Y1,st.y)))*100)+'%';$('cur').querySelector('b').textContent=fy(st.y);
   document.querySelectorAll('.ce.stop').forEach((el,k)=>el.classList.toggle('now',k===tIdx));const el=document.querySelector('.ce.stop.now');if(el)revealChron(el);
   document.querySelectorAll('#tl .tstop').forEach((el,k)=>el.classList.toggle('on',k===tIdx));}
 function stopCard(st){const t=T[lang];card(`<h3><b>${esc(tt(st.name))}</b></h3><div class="life">${fy(st.y)} · ${t.tStop} ${tIdx+1} ${t.tOf} ${THEME.stops.length}</div><div class="desc">${esc(tt(st.text))}</div>${wikiBtns(st.w,st.wz)}`)}
@@ -557,15 +558,16 @@ function themeCard(){const t=T[lang],c=$('themecard');c.hidden=false;c.innerHTML
   <div class="nav"><button id="t-prev">${t.tPrev}</button><span>${tIdx+1} ${t.tOf} ${THEME.stops.length}</span><button id="t-next">${t.tNext}</button><button class="x" id="t-exit">${t.tExit}</button></div><div class="src">${esc(THEME.source)}</div>`;
   $('t-prev').onclick=()=>gotoStop(tIdx-1);$('t-next').onclick=()=>gotoStop(tIdx+1);$('t-exit').onclick=exitTheme;
   // timeline span + stops
-  $('tl').querySelectorAll('.span,.tstop').forEach(e=>e.remove());const sp=document.createElement('div');sp.className='span';sp.style.left=(yx(THEME.span[0])*100)+'%';sp.style.width=((yx(THEME.span[1])-yx(THEME.span[0]))*100)+'%';$('tl').appendChild(sp);
-  THEME.stops.forEach((st,k)=>{const d=document.createElement('div');d.className='tstop'+(k===tIdx?' on':'');d.style.left=(yx(st.y)*100)+'%';d.title=fy(st.y)+' '+tt(st.name);$('tl').appendChild(d)})}
+  $('tl').querySelectorAll('.span,.tstop').forEach(e=>e.remove());const sp=document.createElement('div');sp.className='span';const cy=y=>yx(Math.max(Y0,Math.min(Y1,y)));sp.style.left=(cy(THEME.span[0])*100)+'%';sp.style.width=((cy(THEME.span[1])-cy(THEME.span[0]))*100)+'%';$('tl').appendChild(sp);
+  THEME.stops.forEach((st,k)=>{const d=document.createElement('div');d.className='tstop'+(k===tIdx?' on':'');d.style.left=(cy(st.y)*100)+'%';d.title=fy(st.y)+' '+tt(st.name);$('tl').appendChild(d)})}
 function drawTheme(){if(!THEME){$('g-jr').innerHTML='';return}const pts=THEME.stops.map(s=>P(s.c[0],s.c[1])||[W/2,H/2]);let d='';pts.forEach((p,i)=>{if(!i){d+=`M${p[0]} ${p[1]}`;return}const q=pts[i-1],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2-Math.min(14,Math.hypot(p[0]-q[0],p[1]-q[1])*.15);d+=` Q${mx} ${my} ${p[0]} ${p[1]}`});
   const had=$('g-jr').childElementCount>0;$('g-jr').innerHTML=`<path class="${had?'':'draw'}" d="${d}"/>`+THEME.stops.map((st,i)=>`<g data-stop="${i}" class="${i===tIdx?'on':''}" transform="translate(${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)})">${i===tIdx?'<circle class="pulse" r="6"/>':''}<circle r="5"/><text>${i+1}</text></g>`).join('')}
 function renderChronicle(){const t=T[lang];if(THEME){$('side-t').textContent=tt(THEME.title);$('side-n').textContent=THEME.stops.length;
     $('chron').innerHTML=THEME.stops.map((st,k)=>`<div class="ce stop${k===tIdx?' now':''}" data-s="${k}" style="--c:var(--accent)"><span class="y">${k+1}</span><span>${esc(tt(st.name))}<span class="n">${fy(st.y)}</span></span></div>`).join('');return}
   $('side-t').textContent=t.chron;const evl=EVENTS.filter(ev=>kinds.has(ev.k));let html='',lastEra=null;evl.forEach(ev=>{const er=eraOf(ev.y);if(er!==lastEra){html+=`<div class="ce era">${esc(er.n[lang])}</div>`;lastEra=er}html+=`<div class="ce" data-e="${EVENTS.indexOf(ev)}" style="--c:var(--k-${ev.k})"><span class="y">${esc(fy(ev.y))}</span><span>${esc(evText(ev))}</span></div>`});
   $('chron').innerHTML=html;$('side-n').textContent=evl.length}
-function renderThemeMenu(){$('thlist').innerHTML=THEMES.map(th=>`<div class="th" data-t="${th.id}" role="button" aria-pressed="${THEME&&THEME.id===th.id}"><b>${esc(tt(th.title))}</b><small>${esc(tt(th.subtitle))} · ${th.n} ${T[lang].tStop.toLowerCase()}s</small></div>`).join('')}
+const TSERIES={dharma:{en:'The Dharma Roads',zh:'法脉之路',ja:'仏法の道',fr:'Les routes du Dharma',de:'Die Wege des Dharma',es:'Los caminos del Dharma',it:'Le vie del Dharma'}};
+function renderThemeMenu(){let last=null;$('thlist').innerHTML=THEMES.map(th=>(th.series!==last&&(last=th.series)&&SERIES[th.series]?`<div class="ths">${esc(tt(SERIES[th.series]))}</div>`:'')+`<div class="th" data-t="${th.id}" role="button" aria-pressed="${THEME&&THEME.id===th.id}"><b>${esc(tt(th.title))}</b><small>${esc(tt(th.subtitle))} · ${th.n} ${T[lang].tStop.toLowerCase()}s</small></div>`).join('')}
 function renderChrome(){const t=T[lang];
   $('sub').textContent=t.sub;syncSearch();$('b-themes').textContent=t.themes;$('th-more').textContent=t.more;$('b-people').textContent=t.people;$('side-t').textContent=t.chron;$('hint').textContent=t.hint;$('notetxt').textContent=t.note;$('notetxt').title=t.note;$('b-pop').textContent=t.pop;$('b-gdp').textContent=t.gdp;drawSeries();$('lang').value=lang;
   $('b-menu').setAttribute('aria-label',MENU_L[lang]||MENU_L.en);$('b-side').setAttribute('aria-label',t.chron);$('side-x').setAttribute('aria-label',CLOSE_L[lang]||CLOSE_L.en);

@@ -1,0 +1,234 @@
+{
+ "id": "theravada",
+ "kind": "route",
+ "tags": [
+  "religion",
+  "travel",
+  "ideas"
+ ],
+ "span": [
+  -247,
+  1753
+ ],
+ "zoom": 3,
+ "series": "dharma",
+ "title": {
+  "en": "Theravāda in Southeast Asia",
+  "zh": "上座部在东南亚"
+ },
+ "subtitle": {
+  "en": "247 BCE–1753 · the Elders' school, from Ceylon to Burma, Siam, Cambodia and Laos",
+  "zh": "前247–1753 · 上座部，从锡兰到缅甸、暹罗、柬埔寨与老挝"
+ },
+ "summary": {
+  "en": "The school that kept the oldest canon spent its first millennium on one island, nearly died there twice, and was rescued each time by monks sent from Burma or Siam — who had received it from Ceylon in the first place. In the eleventh century a Burmese king took it by force from the Mon; in the thirteenth it replaced Hindu kingship at Angkor without a war; by 1500 it was the religion of every mainland state west of Vietnam. It never went north.",
+  "zh": "守着最古老经典的这一派，第一个千年都待在一座岛上，两次几乎在那里消亡，每次都由缅甸或暹罗派来的僧人救回——而那些僧人最初正是从锡兰得法的。十一世纪，一位缅甸国王用武力从孟人那里夺走它；十三世纪，它不费一兵一卒取代了吴哥的印度教王权；到1500年，它是越南以西每一个大陆国家的宗教。它从未北上。"
+ },
+ "source": "Mahāvaṃsa and Cūḷavaṃsa; Glass Palace Chronicle; Zhou Daguan, Customs of Cambodia (1296); G. Coedès, The Indianized States of Southeast Asia (1968); M. Aung-Thwin, Pagan (1985); P. Skilling et al., How Theravāda is Theravāda? (2012)",
+ "polities": [
+  "Anuradhapura",
+  "Polonnaruwa",
+  "Kandy",
+  "Kotte",
+  "Jaffna",
+  "Sri Lanka",
+  "Ceylon",
+  "Pagan",
+  "Burma",
+  "Ava",
+  "Pegu",
+  "Hanthawaddy",
+  "Toungoo",
+  "Mon",
+  "Pyu",
+  "Arakan",
+  "Dvaravati",
+  "Sukhothai",
+  "Ayutthaya",
+  "Siam",
+  "Lanna",
+  "Lan Na",
+  "Lan Xang",
+  "Khmer",
+  "Angkor",
+  "Cambodia",
+  "Champa",
+  "Funan",
+  "Chenla",
+  "Srivijaya",
+  "Dutch",
+  "Portuguese"
+ ],
+ "stops": [
+  {
+   "y": -247,
+   "c": [
+    80.41,
+    8.35
+   ],
+   "name": {
+    "en": "Anurādhapura · the Mahāvihāra",
+    "zh": "阿努拉德普勒 · 大寺"
+   },
+   "text": {
+    "en": "Mahinda's monastery becomes the conservative heart of the Elders' school: Pali, not Sanskrit; the arhat, not the bodhisattva; the canon closed. For six centuries it quarrels with the rival Abhayagiri monastery, which admits Mahāyāna texts. Whoever the king favours, the island's Buddhism is defined by this argument.",
+    "zh": "摩哂陀的寺院成为上座部保守的核心：用巴利文，不用梵文；修阿罗汉，不修菩萨；三藏封闭。此后六个世纪，它与接纳大乘经典的无畏山寺争执不休。无论国王偏向哪边，这座岛的佛教都由这场争论定义。"
+   },
+   "w": "Mahavihara",
+   "wz": "大寺"
+  },
+  {
+   "y": 430,
+   "c": [
+    80.41,
+    8.35
+   ],
+   "name": {
+    "en": "Buddhaghosa",
+    "zh": "觉音"
+   },
+   "text": {
+    "en": "An Indian monk comes to the Mahāvihāra to study the Sinhalese commentaries, and leaves having rewritten them in Pali. His Visuddhimagga, the Path of Purification, organises the whole teaching into ethics, concentration and wisdom. It is the textbook Theravāda has used ever since; the Sinhalese originals were allowed to disappear.",
+    "zh": "一位印度僧人来到大寺研读僧伽罗文注释，离开时已把它们重写为巴利文。他的《清净道论》把整个教法编为戒、定、慧三部分。此后上座部一直用它做教科书；僧伽罗文原本任其消失。"
+   },
+   "w": "Buddhaghosa",
+   "wz": "觉音"
+  },
+  {
+   "y": 500,
+   "c": [
+    95.29,
+    18.81
+   ],
+   "name": {
+    "en": "Śrī Kṣetra · the Pyu",
+    "zh": "室利差呾罗 · 骠国"
+   },
+   "text": {
+    "en": "In the Irrawaddy valley the Pyu city-states are Buddhist before Burma exists: gold-leaf Pali texts, stūpas on the Andhra model, a Chinese report that Pyu boys enter the monastery at seven. To the south the Mon of Thaton trade with Ceylon and keep the Pali canon. The Burmese, arriving from the north, will inherit both.",
+    "zh": "在伊洛瓦底江谷，骠国诸城邦在缅甸出现之前就已是佛教的：金箔上的巴利经文、安达罗样式的佛塔，中国史书记载骠人男童七岁入寺。往南，直通的孟人与锡兰通商，保有巴利三藏。从北方来的缅人将把两者一并继承。"
+   },
+   "w": "Pyu city-states",
+   "wz": "骠国"
+  },
+  {
+   "y": 1057,
+   "c": [
+    94.86,
+    21.17
+   ],
+   "name": {
+    "en": "Pagan · Anawrahta takes Thaton",
+    "zh": "蒲甘 · 阿奴律陀破直通"
+   },
+   "text": {
+    "en": "Anawrahta, king of Pagan, has been converted to the Elders' school by the Mon monk Shin Arahan. He asks the Mon king of Thaton for a copy of the Pali canon; refused, he marches south, sacks Thaton and brings back thirty sets of the Tipiṭaka on thirty-two white elephants, with the king, his court and his craftsmen. Pagan becomes the first Theravāda empire, and raises two thousand temples in two centuries.",
+    "zh": "蒲甘王阿奴律陀已被孟人僧侣阿罗汉皈依为上座部。他向直通的孟王索要一部巴利三藏；遭拒，便挥师南下，攻破直通，用三十二头白象驮回三十部三藏，连同孟王、朝臣和工匠。蒲甘成为第一个上座部帝国，两百年间建起两千座寺庙。"
+   },
+   "w": "Anawrahta",
+   "wz": "阿奴律陀"
+  },
+  {
+   "y": 1165,
+   "c": [
+    81.0,
+    7.94
+   ],
+   "name": {
+    "en": "Polonnaruwa · Parākramabāhu unifies the saṅgha",
+    "zh": "波隆纳鲁沃 · 波罗迦罗摩巴忽统一僧团"
+   },
+   "text": {
+    "en": "After the Chola occupation the island's saṅgha is divided and lax. Parākramabāhu I abolishes the Abhayagiri and Jetavana fraternities, forces all monks under the Mahāvihāra, and sets a monastic code enforced by the crown. This purified Sinhalese ordination lineage is what every Southeast Asian king will now import. Pagan sends monks within twenty years.",
+    "zh": "朱罗占领之后，岛上僧团分裂而松弛。波罗迦罗摩巴忽一世废除无畏山与祇陀林两派，把所有僧人并入大寺，并以王权推行僧规。这条经过净化的僧伽罗戒脉，是此后每一位东南亚国王都要引进的。蒲甘二十年内就派来了僧人。"
+   },
+   "w": "Parakramabahu I",
+   "wz": "波罗迦罗摩巴忽一世"
+  },
+  {
+   "y": 1292,
+   "c": [
+    99.7,
+    17.01
+   ],
+   "name": {
+    "en": "Sukhothai · Ramkhamhaeng",
+    "zh": "素可泰 · 兰甘亨"
+   },
+   "text": {
+    "en": "A Thai kingdom has broken from Angkor. Its king records on a stone pillar, in the first Thai writing, that there are fish in the water and rice in the fields, that the people are free to trade, and that \"the king, the princes and the people all have faith in the religion of the Buddha\". He invites a Sinhalese-ordained patriarch from Nakhon Si Thammarat. The forest monks of Ceylon become the state church of Siam.",
+    "zh": "一个泰人王国已脱离吴哥。它的国王用最早的泰文在石碑上记下：水中有鱼，田中有稻，百姓自由买卖，「国王、王子与百姓都信奉佛陀之教」。他从洛坤请来一位受锡兰戒的僧王。锡兰的林居僧成了暹罗的国教。"
+   },
+   "w": "Ram Khamhaeng",
+   "wz": "兰甘亨"
+  },
+  {
+   "y": 1296,
+   "c": [
+    103.87,
+    13.41
+   ],
+   "name": {
+    "en": "Angkor · Zhou Daguan",
+    "zh": "吴哥 · 周达观"
+   },
+   "text": {
+    "en": "The Khmer kings have been Hindu god-kings for four centuries, with a Mahāyāna interlude under Jayavarman VII. The Chinese envoy Zhou Daguan arrives in 1296 and finds something else: yellow-robed monks with shaved heads, one Buddha image in each temple \"like Śākyamuni\", monks who eat once a day and whom even the king consults. Theravāda has replaced the cult of the god-king without a conquest; within a century Angkor is abandoned.",
+    "zh": "高棉诸王做了四百年印度教神王，中间有阇耶跋摩七世的一段大乘插曲。1296年中国使节周达观到来，看到的却是另一番景象：剃发黄衣的僧人，每寺一尊「如释迦」的佛像，日食一餐、连国王也要请教的僧侣。上座部不经征服就取代了神王崇拜；一个世纪内吴哥被弃。"
+   },
+   "w": "Zhou Daguan",
+   "wz": "周达观"
+  },
+  {
+   "y": 1353,
+   "c": [
+    102.14,
+    19.89
+   ],
+   "name": {
+    "en": "Luang Prabang · Fa Ngum",
+    "zh": "琅勃拉邦 · 法昂"
+   },
+   "text": {
+    "en": "Fa Ngum, raised at the Khmer court, founds Lan Xang, the kingdom of a million elephants, and asks his Khmer father-in-law for monks and a Buddha. The image sent, the Phra Bang, gives the capital its name. Laos receives Theravāda at third hand — from Ceylon via Angkor — and keeps it.",
+    "zh": "在高棉宫廷长大的法昂建立澜沧王国——百万大象之国——并向高棉岳父求赐僧人和佛像。送来的那尊勃拉邦佛给了都城名字。老挝是第三手得到上座部的——从锡兰经吴哥——并且守住了它。"
+   },
+   "w": "Fa Ngum",
+   "wz": "法昂"
+  },
+  {
+   "y": 1477,
+   "c": [
+    98.99,
+    18.79
+   ],
+   "name": {
+    "en": "Chiang Mai · the eighth council",
+    "zh": "清迈 · 第八次结集"
+   },
+   "text": {
+    "en": "King Tilokarat of Lan Na convenes a council at Wat Chet Yot to revise the Pali canon. The Thai tradition counts it the eighth since the Buddha's death. Lan Na in the fifteenth century produces the finest Pali scholarship in Southeast Asia; its chronicles and commentaries circulate to Burma and Ceylon. The periphery is now correcting the centre.",
+    "zh": "兰纳王提洛迦拉在七塔寺召开结集校订巴利三藏。泰国传统把它算作佛灭后的第八次。十五世纪的兰纳有东南亚最精湛的巴利学问，它的编年史与注疏流传到缅甸和锡兰。边缘如今在修正中心。"
+   },
+   "w": "Tilokaraj",
+   "wz": "提洛迦拉"
+  },
+  {
+   "y": 1753,
+   "c": [
+    80.64,
+    7.29
+   ],
+   "name": {
+    "en": "Kandy · the Siam Nikāya",
+    "zh": "康提 · 暹罗派"
+   },
+   "text": {
+    "en": "Under Portuguese and Dutch pressure the Sinhalese saṅgha has decayed until no fully ordained monk remains on the island. King Kirti Sri Rajasinha asks Ayutthaya for help; the monk Upāli arrives in 1753 and re-establishes higher ordination. The lineage Ceylon gave to Siam in 1292 comes home. The Siam Nikāya is still the largest order in Sri Lanka.",
+    "zh": "在葡萄牙和荷兰的压力下，僧伽罗僧团衰败到岛上没有一个受具足戒的比丘。吉提室利王向阿瑜陀耶求助；1753年优波离抵达，重建具足戒。锡兰1292年给暹罗的戒脉回了家。暹罗派至今仍是斯里兰卡最大的僧团。"
+   },
+   "w": "Siam Nikaya",
+   "wz": "暹罗派"
+  }
+ ]
+}

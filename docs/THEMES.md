@@ -53,6 +53,11 @@ Also proposed as a **layer**, not a story: the Silk Road network as a permanent 
 | **The Barbarian Migrations** | war, travel | 375–568 | `?theme=migrations` |
 | **The Mongol Invasions** | war | 1206–1294 | `?theme=mongols` |
 | **The Rise of Islam** | religion, war, ideas | 610–750 | `?theme=islam` |
+| **Aśoka and the first spread** · _The Dharma Roads_ | religion, ideas, travel | 528 BCE–150 CE | `?theme=ashoka` |
+| **The Dharma on the Silk Road** · _The Dharma Roads_ | religion, travel, ideas | 67–753 | `?theme=silkroad` |
+| **Theravāda in Southeast Asia** · _The Dharma Roads_ | religion, travel, ideas | 247 BCE–1753 | `?theme=theravada` |
+| **Chan, Seon, Zen** · _The Dharma Roads_ | religion, ideas, travel | 527–1661 | `?theme=chan` |
+| **Buddhism and Hinduism in India** · _The Dharma Roads_ | religion, ideas, art | 350–1203 | `?theme=dharma-india` |
 
 ## Backlog (not in the twenty, kept for later)
 

@@ -53,6 +53,11 @@ Proposta anche come **livello** e non come storia: la rete della Via della Seta 
 | **Le invasioni barbariche** | guerra, viaggio | 375–568 | `?theme=migrations` |
 | **Le invasioni mongole** | guerra | 1206–1294 | `?theme=mongols` |
 | **La nascita dell'islam** | religione, guerra, idee | 610–750 | `?theme=islam` |
+| **Aśoka e la prima diffusione** · _Le vie del Dharma_ | religione, idee, viaggio | 528 a.C.–150 | `?theme=ashoka` |
+| **Il Dharma sulla via della seta** · _Le vie del Dharma_ | religione, viaggio, idee | 67–753 | `?theme=silkroad` |
+| **Il Theravāda nel Sud-est asiatico** · _Le vie del Dharma_ | religione, viaggio, idee | 247 a.C.–1753 | `?theme=theravada` |
+| **Chan, Seon, Zen** · _Le vie del Dharma_ | religione, idee, viaggio | 527–1661 | `?theme=chan` |
+| **Buddhismo e induismo in India** · _Le vie del Dharma_ | religione, idee, arte | 350–1203 | `?theme=dharma-india` |
 
 ## Riserva (fuori dai venti, per dopo)
 

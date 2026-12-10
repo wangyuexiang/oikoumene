@@ -53,6 +53,11 @@ Proposée aussi comme **couche** et non comme récit : le réseau de la route de
 | **Les Grandes Migrations** | guerre, voyage | 375–568 | `?theme=migrations` |
 | **Les invasions mongoles** | guerre | 1206–1294 | `?theme=mongols` |
 | **La naissance de l'islam** | religion, guerre, idées | 610–750 | `?theme=islam` |
+| **Aśoka et la première diffusion** · _Les routes du Dharma_ | religion, idées, voyage | 528 av. J.-C.–150 | `?theme=ashoka` |
+| **Le Dharma sur la route de la soie** · _Les routes du Dharma_ | religion, voyage, idées | 67–753 | `?theme=silkroad` |
+| **Le Theravāda en Asie du Sud-Est** · _Les routes du Dharma_ | religion, voyage, idées | 247 av. J.-C.–1753 | `?theme=theravada` |
+| **Chan, Seon, Zen** · _Les routes du Dharma_ | religion, idées, voyage | 527–1661 | `?theme=chan` |
+| **Bouddhisme et hindouisme en Inde** · _Les routes du Dharma_ | religion, idées, art | 350–1203 | `?theme=dharma-india` |
 
 ## Réserve (hors des vingt, gardés pour plus tard)
 

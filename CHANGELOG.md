@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.0 — 2026-12-11
+
+- **The Dharma Roads**: five new themes on how Buddhism left India and came back out of China — Aśoka and the first spread (12 stops), the Dharma on the Silk Road (12), Theravāda in Southeast Asia (10), Chan/Seon/Zen (12), Buddhism and Hinduism in India (10) — en/zh, with sources on each card. Themes menu now groups a series.
+- `/dharma/`: an illustrated essay in English and Chinese with fixed screenshots from the atlas, one chapter per theme and a sixth on the modern reverse flow that runs past the atlas's 1945 edge.
+- Theme stops outside the timeline range are clamped on the timeline instead of drawn off it.
+
 ## 0.3.0 — 2026-11-15
 
 - 38 new events for East and South Asia (Confucius, Qin and Han, Cai Lun, the Diamond Sutra, gunpowder, Bi Sheng, the compass at sea, Zhu Xi, Zheng He, Hangul, the Opium War, Meiji, Ashoka, Aryabhata, the Tale of Genji…): the chronicle was Europe-heavy, which was an omission, not a position.
