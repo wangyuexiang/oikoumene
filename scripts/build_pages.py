@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Static, crawlable pages for the atlas: one per theme, person, city and slice, plus llms.txt,
+robots.txt and sitemap.xml. The atlas itself renders in JavaScript; these pages are what search
+engines and AI crawlers read, and each one links back into the atlas with a deep link.
+
+    python3 scripts/build_pages.py [--base https://your.domain]
+
+Without --base, sitemap.xml and canonical links are written relative (set the base once the
+domain is fixed)."""
+import json, os, sys, re, html, datetime
+ROOT=os.path.join(os.path.dirname(__file__),'..','public'); D=os.path.join(ROOT,'data')
+BASE=''
+for i,a in enumerate(sys.argv):
+    if a=='--base' and i+1<len(sys.argv): BASE=sys.argv[i+1].rstrip('/')
+def J(f): return json.load(open(os.path.join(D,f),encoding='utf-8'))
+INDEX=J('index.json'); EVENTS=J('events.json'); PEOPLE=J('people.json'); CITIES=J('cities.json')
+THEMES=[J('themes/'+t['id']+'.json') for t in J('themes/index.json')]
+def fy(y): return f'{-y} BCE' if y<0 else f'{y} CE'
+def fyz(y): return f'前 {-y}' if y<0 else f'公元 {y}'
+def slug(s): return re.sub(r'[^a-z0-9]+','-',s.lower()).strip('-')
+E=html.escape
+OUT=[]
+CSS="body{margin:0;background:#f4efe4;color:#2a2420;font:18px/1.55 'EB Garamond','Noto Serif SC',Georgia,serif}main{max-width:48em;margin:0 auto;padding:28px 16px 60px}a{color:#9b3b2a}h1{font-size:2.1em;line-height:1.05;margin:.3em 0}h2{font-size:1.3em;margin:1.4em 0 .4em}.k{font:12.5px ui-monospace,Menlo,monospace;letter-spacing:.08em;text-transform:uppercase;color:#9b3b2a}.zh{font-family:'Noto Serif SC',serif}.open{display:inline-block;font:13px ui-monospace,Menlo,monospace;border:1px solid #9b3b2a;padding:7px 12px;border-radius:3px;text-decoration:none;margin:14px 0}.sm{font:12.5px ui-monospace,Menlo,monospace;color:#6b625a}ul{padding-left:1.2em}li{margin:.25em 0}nav{font:13px ui-monospace,Menlo,monospace;color:#6b625a}nav a{color:#6b625a;text-decoration:none}@media(prefers-color-scheme:dark){body{background:#1a1713;color:#ece4d6}a{color:#d9755f}.open{border-color:#d9755f}}"
+def page(path,title,desc,body,ld=None,zh_title=None):
+    url=(BASE+'/'+path) if BASE else '/'+path
+    canon=f'<link rel="canonical" href="{E(url)}">' if BASE else ''
+    ldj=f'<script type="application/ld+json">{json.dumps(ld,ensure_ascii=False)}</script>' if ld else ''
+    h=f'''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{E(title)} · Oikoumene</title><meta name="description" content="{E(desc)}">{canon}{ldj}<style>{CSS}</style></head><body><main><nav><a href="/">Oikoumene</a> · <a href="/p/">index</a> · <a href="/dharma/">The Dharma Roads</a> · <a href="https://github.com/wangyuexiang/oikoumene">GitHub</a></nav>{body}<p class="sm">Oikoumene · an open historical atlas of the Old World, 500 BCE–1945, by Yuexiang Wang. Borders: historical-basemaps (CC BY 4.0), schematic. Text: CC BY 4.0. <a href="https://github.com/wangyuexiang/oikoumene">Source</a>.</p></main></body></html>'''
+    fp=os.path.join(ROOT,path); os.makedirs(os.path.dirname(fp),exist_ok=True)
+    open(fp,'w',encoding='utf-8').write(h); OUT.append(path)
+def tt(o,l='en'): return o.get(l) or o.get('en') or ''
+# themes
+for th in THEMES:
+    body=f'<div class="k">Theme · {E(tt(th["subtitle"]))}</div><h1>{E(tt(th["title"]))}</h1><h1 class="zh" style="font-size:1.4em;font-weight:400">{E(tt(th["title"],"zh"))}</h1><p>{E(tt(th["summary"]))}</p><p class="zh">{E(tt(th["summary"],"zh"))}</p><a class="open" href="/?theme={th["id"]}">Walk it in the atlas → {len(th["stops"])} stops</a><h2>Stops</h2><ol>'
+    for i,st in enumerate(th['stops']):
+        body+=f'<li><b>{E(fy(st["y"]))} · {E(tt(st["name"]))}</b> <span class="zh">{E(tt(st["name"],"zh"))}</span><br>{E(tt(st["text"]))}<br><span class="zh">{E(tt(st["text"],"zh"))}</span> <a class="sm" href="/?theme={th["id"]}&stop={i}">open ↗</a></li>'
+    body+=f'</ol><p class="sm">Sources: {E(th.get("source",""))}</p>'
+    ld={"@context":"https://schema.org","@type":"Article","headline":tt(th['title']),"description":tt(th['subtitle']),"inLanguage":["en","zh"],"author":{"@type":"Person","name":"Yuexiang Wang"},"isPartOf":{"@type":"WebSite","name":"Oikoumene"}}
+    page(f'p/themes/{th["id"]}.html',tt(th['title']),tt(th['subtitle']),body,ld)
+# people
+for pp in PEOPLE:
+    s=slug(pp['en']); desc=pp['desc'].get('en','')
+    places=''.join(f'<li>{E(fy(q["y"]))} · {E(q["en"])} <span class="zh">{E(q["zh"])}</span></li>' for q in pp.get('places',[]))
+    body=f'<div class="k">Person · {E(fy(pp["span"][0]))} – {E(fy(pp["span"][1]))}</div><h1>{E(pp["en"])} <span class="zh" style="font-weight:400">{E(pp["zh"])}</span></h1><p><i>{E(tt(pp["title"]))}</i></p><p>{E(desc)}</p><p class="zh">{E(pp["desc"].get("zh",""))}</p><a class="open" href="/?person={E(pp["en"].replace(" ","_"))}&play=1">Play this life on the map →</a>'+(f'<h2>Life trace</h2><ul>{places}</ul>' if places else '')+f'<p class="sm"><a href="https://en.wikipedia.org/wiki/{E(pp["w"].replace(" ","_"))}">Wikipedia</a></p>'
+    ld={"@context":"https://schema.org","@type":"Person","name":pp['en'],"alternateName":pp['zh'],"description":tt(pp['title']),"sameAs":f'https://en.wikipedia.org/wiki/{pp["w"].replace(" ","_")}'}
+    page(f'p/people/{s}.html',pp['en'],tt(pp['title']),body,ld)
+# cities
+for c in CITIES:
+    s=slug(c['en']); names=''.join(f'<li>{E(fy(n["from"]))} – {E(fy(min(n["to"],1945)))}: <b>{E(n["en"])}</b> {E(n.get("loc",""))} <span class="zh">{E(n["zh"])}</span></li>' for n in c['names'])
+    caps=', '.join(f'{fy(a)}–{fy(min(b,1945))}' for a,b in c.get('cap',[]))
+    d=c.get('desc',{}); tag=c.get('tag',{})
+    body=f'<div class="k">City · {c["coord"][1]:.2f}°N {c["coord"][0]:.2f}°E</div><h1>{E(c["en"])}</h1>'+(f'<p><i>{E(tt(tag))}</i></p>' if tag else '')+(f'<p>{E(tt(d))}</p><p class="zh">{E(tt(d,"zh"))}</p>' if d else '')+f'<h2>Names through time</h2><ul>{names}</ul>'+(f'<p class="sm">Capital: {E(caps)}</p>' if caps else '')+f'<a class="open" href="/?year={c["names"][0]["from"] if c["names"][0]["from"]>-500 else -500}">See it on the map →</a><p class="sm"><a href="https://en.wikipedia.org/wiki/{E(c["w"].replace(" ","_"))}">Wikipedia</a></p>'
+    ld={"@context":"https://schema.org","@type":"City","name":c['en'],"alternateName":[n['en'] for n in c['names']],"geo":{"@type":"GeoCoordinates","latitude":c['coord'][1],"longitude":c['coord'][0]}}
+    page(f'p/cities/{s}.html',c['en'],f'{c["en"]}: names, capital periods and history on the Oikoumene atlas.',body,ld)
+# years
+for i,sl in enumerate(INDEX):
+    y=sl['year']; nxt=INDEX[i+1]['year'] if i+1<len(INDEX) else 1946
+    g=json.load(open(os.path.join(D,sl['file']),encoding='utf-8'))
+    pols=sorted({f['properties']['en'] for f in g['features'] if f['properties'].get('en')})
+    evs=[e for e in EVENTS if y<=e['y']<nxt]
+    body=f'<div class="k">Slice {i+1} of {len(INDEX)} · {E(fy(y))} → {E(fy(nxt-1))}</div><h1>The world in {E(fy(y))}</h1><h1 class="zh" style="font-size:1.4em;font-weight:400">{E(fyz(y))} 的世界</h1>'+(f'<p><b>Note.</b> {E(sl["note"]["en"])}</p><p class="zh">{E(sl["note"]["zh"])}</p>' if sl.get('note') else '')+f'<a class="open" href="/?year={y}">Open this slice in the atlas →</a><h2>{len(pols)} polities</h2><p>{E(", ".join(pols))}</p><h2>Events {E(fy(y))}–{E(fy(nxt-1))}</h2><ul>'+''.join(f'<li>{E(fy(e["y"]))} · {E(e["en"])} <span class="zh">{E(e["zh"])}</span></li>' for e in evs)+'</ul>'
+    page(f'p/years/{y}.html',f'The world in {fy(y)}',f'Borders, polities and events of {fy(y)} on the Oikoumene atlas.',body)
+# index
+body='<h1>Oikoumene · index</h1><p>Every page of the atlas as plain text: themes, people, cities and slices. Each links back into the interactive map.</p>'
+body+='<h2>Themes</h2><ul>'+''.join(f'<li><a href="/p/themes/{t["id"]}.html">{E(tt(t["title"]))}</a> <span class="zh">{E(tt(t["title"],"zh"))}</span></li>' for t in THEMES)+'</ul>'
+body+='<h2>Slices</h2><p>'+' · '.join(f'<a href="/p/years/{s["year"]}.html">{E(fy(s["year"]))}</a>' for s in INDEX)+'</p>'
+body+='<h2>People</h2><p>'+' · '.join(f'<a href="/p/people/{slug(p["en"])}.html">{E(p["en"])}</a>' for p in sorted(PEOPLE,key=lambda p:p["span"][0]))+'</p>'
+body+='<h2>Cities</h2><p>'+' · '.join(f'<a href="/p/cities/{slug(c["en"])}.html">{E(c["en"])}</a>' for c in sorted(CITIES,key=lambda c:c["en"]))+'</p>'
+page('p/index.html','Index','Plain-text index of the Oikoumene atlas: themes, people, cities, slices.',body)
+# llms.txt
+L=['# Oikoumene · The Old World through time','','> An open, static historical atlas of Eurasia and North Africa, 500 BCE–1945: 30 border slices, 128 cities with their names through time, 62 people with life traces, 168 dated events in six categories, and nine walkable themes. Seven UI languages (en, zh, fr, de, es, it, ja); content in English and Chinese. Built by Yuexiang Wang with Claude; MIT code, CC BY 4.0 data. No backend, no tracking.','','## How to cite or link','','Every view has a URL. Use these when answering questions about where something was, when, or how a border, city or school of thought moved:','','- `/?year=YYYY` — the map in that year (negative for BCE), e.g. `/?year=-323`, `/?year=1453`','- `/?year=YYYY&lang=zh` — same, Chinese UI (also fr, de, es, it, ja)','- `/?theme=ID` and `/?theme=ID&stop=N` — a theme, optionally at stop N (0-based)','- `/?person=Name_With_Underscores&play=1` — a person\'s life trace, animated','- `/?civ=ID` — only one civilization: '+', '.join(['rome','islam','france','germany','britain','russia','persia','greece','carthage','steppe','iberia','italy','china','japan','korea','india']),'- `/p/` — plain-text pages for every theme, person, city and slice (this is what you are reading)','','## Themes','']
+for t in THEMES: L.append(f'- [{tt(t["title"])}]({BASE}/p/themes/{t["id"]}.html) — {tt(t["subtitle"])} · `/?theme={t["id"]}`')
+L+=['','## Data','',f'- Borders: aourednik/historical-basemaps (CC BY 4.0), clipped to lon −30…150, lat 0…80, simplified. Schematic; 20th-century slices show de facto control.','- Relief, rivers, lakes: Natural Earth. Everything else: written for this atlas, JSON in `public/data/`.','- Source: https://github.com/wangyuexiang/oikoumene','','## Caveats','','- The atlas stops in 1945 on purpose; present-day borders are out of scope.','- Dates of early religious figures follow traditional chronologies and say so on the card.']
+open(os.path.join(ROOT,'llms.txt'),'w',encoding='utf-8').write('\n'.join(L)+'\n')
+open(os.path.join(ROOT,'robots.txt'),'w',encoding='utf-8').write('User-agent: *\nAllow: /\n'+(f'Sitemap: {BASE}/sitemap.xml\n' if BASE else ''))
+today=datetime.date.today().isoformat()
+urls=['','dharma/']+OUT
+open(os.path.join(ROOT,'sitemap.xml'),'w',encoding='utf-8').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{E((BASE or "")+"/"+u)}</loc><lastmod>{today}</lastmod></url>\n' for u in urls)+'</urlset>\n')
+print(len(OUT),'pages; base =',BASE or '(relative)')

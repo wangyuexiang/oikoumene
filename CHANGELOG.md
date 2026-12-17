@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0 — 2026-12-17
+
+- **My atlas**: save any card with ☆; a panel shows progress (people, cities, events, each theme's stops), saved and recent items; export/import JSON. Browser-local only.
+- **Life playback**: ▶ on a person's card animates their life trace place by place, with a clickable life strip; `?person=Name&play=1`.
+- **About** card on first visit and behind ?; author credit in the footer; `<noscript>` summary.
+- **Crawlable pages**: `scripts/build_pages.py` writes `/p/` (230 plain pages for themes, people, cities, slices with JSON-LD), `llms.txt`, `robots.txt`, `sitemap.xml`; `skills/oikoumene/SKILL.md` for AI agents.
+
 ## 0.4.0 — 2026-12-11
 
 - **The Dharma Roads**: five new themes on how Buddhism left India and came back out of China — Aśoka and the first spread (12 stops), the Dharma on the Silk Road (12), Theravāda in Southeast Asia (10), Chan/Seon/Zen (12), Buddhism and Hinduism in India (10) — en/zh, with sources on each card. Themes menu now groups a series.

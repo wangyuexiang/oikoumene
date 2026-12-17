@@ -28,9 +28,12 @@ It is a static site. One HTML file, a folder of JSON, [d3-geo](https://github.co
 | **Cities** | 128 cities with every name they have carried, in the script of whoever ruled them (Byzantion → Constantinople → Qusṭanṭīniyya → İstanbul), their capital periods, and for the major ones a tagline and a short history. |
 | **People** | 62 figures shown where they lived during the current slice. Each has a biography and a *Trace life* button that draws their movements: Alexander to the Indus, Xuanzang to Nalanda, Ibn Battuta to Hangzhou. |
 | **Events** | 168 events in six colour-coded categories: politics, science, technology, thought, religion, art. They appear on the map, on the timeline, and in a chronicle column grouped by era. |
+| **Life playback** | ▶ on a person's card walks the map through their life, place by place; the strip under the biography jumps to any stop. `?person=Name&play=1` links to it. |
+| **My atlas** | ☆ on any card saves it; the panel shows what you have explored (people, cities, events, every theme's stops), saved and recent items, with export/import as JSON. Stored in your browser only. |
 | **Tour** | One button flies through every period and lands on its defining event. |
 | **Population & GDP** | Two toggles under the timeline draw world population and world GDP (log scale) across the era bands, so the Black Death dip and the post-1800 hockey stick sit right under the borders. Sources in `data/series.json`. |
 | **Languages** | English, French, German, Italian, Spanish, Chinese, Japanese. Every card links to Wikipedia. |
+| **For crawlers and agents** | `/p/` has a plain page for every theme, person, city and slice (JSON-LD, deep links); `/llms.txt` explains the link grammar; `skills/oikoumene/SKILL.md` drops into Claude Code. Regenerate with `python3 scripts/build_pages.py --base https://your.domain`. |
 
 ## Try these
 
@@ -43,6 +46,8 @@ It is a static site. One HTML file, a folder of JSON, [d3-geo](https://github.co
 | [`?theme=mongols&stop=8`](https://oikoumene.pages.dev/?theme=mongols&stop=8) | Straight to the sack of Baghdad |
 | [`?theme=chan`](https://oikoumene.pages.dev/?theme=chan) | Chan Buddhism from Shaolin to Kyoto, one of five themes in *The Dharma Roads* |
 | [`/dharma/`](https://oikoumene.pages.dev/dharma/) | The illustrated essay: how Buddhism left India, and how it came back out of China |
+| [`?person=Ibn_Battuta&play=1`](https://oikoumene.pages.dev/?person=Ibn_Battuta&play=1) | A life played back on the map, place by place |
+| [`/p/`](https://oikoumene.pages.dev/p/) | Every theme, person, city and slice as a plain page — for search engines, AI assistants and slow connections |
 | [`?year=1000&civ=islam`](https://oikoumene.pages.dev/?year=1000&civ=islam) | The Islamic world alone, at its widest |
 | [`?tour=1`](https://oikoumene.pages.dev/?tour=1) | Sit back and watch |
 

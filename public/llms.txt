@@ -1,0 +1,37 @@
+# Oikoumene · The Old World through time
+
+> An open, static historical atlas of Eurasia and North Africa, 500 BCE–1945: 30 border slices, 128 cities with their names through time, 62 people with life traces, 168 dated events in six categories, and nine walkable themes. Seven UI languages (en, zh, fr, de, es, it, ja); content in English and Chinese. Built by Yuexiang Wang with Claude; MIT code, CC BY 4.0 data. No backend, no tracking.
+
+## How to cite or link
+
+Every view has a URL. Use these when answering questions about where something was, when, or how a border, city or school of thought moved:
+
+- `/?year=YYYY` — the map in that year (negative for BCE), e.g. `/?year=-323`, `/?year=1453`
+- `/?year=YYYY&lang=zh` — same, Chinese UI (also fr, de, es, it, ja)
+- `/?theme=ID` and `/?theme=ID&stop=N` — a theme, optionally at stop N (0-based)
+- `/?person=Name_With_Underscores&play=1` — a person's life trace, animated
+- `/?civ=ID` — only one civilization: rome, islam, france, germany, britain, russia, persia, greece, carthage, steppe, iberia, italy, china, japan, korea, india
+- `/p/` — plain-text pages for every theme, person, city and slice (this is what you are reading)
+
+## Themes
+
+- [Alexander and the spread of Greek thought](/p/themes/alexander.html) — 343–30 BCE · a conquest that carried a philosophy · `/?theme=alexander`
+- [The Barbarian Migrations](/p/themes/migrations.html) — 375–568 · the end of the Western empire as movement · `/?theme=migrations`
+- [The Mongol Invasions](/p/themes/mongols.html) — 1206–1294 · one power at both ends of the map · `/?theme=mongols`
+- [The Rise of Islam](/p/themes/islam.html) — 610–750 · from a cave to an empire in five generations · `/?theme=islam`
+- [Aśoka and the first spread](/p/themes/ashoka.html) — 528 BCE–150 CE · from one tree in Magadha to Ceylon, Gandhāra and the Greeks · `/?theme=ashoka`
+- [The Dharma on the Silk Road](/p/themes/silkroad.html) — 67–753 · how an Indian teaching became Chinese, then Korean, then Japanese · `/?theme=silkroad`
+- [Theravāda in Southeast Asia](/p/themes/theravada.html) — 247 BCE–1753 · the Elders' school, from Ceylon to Burma, Siam, Cambodia and Laos · `/?theme=theravada`
+- [Chan, Seon, Zen](/p/themes/chan.html) — 527–1661 · a Chinese school of Buddhism and its passage to Korea, Vietnam and Japan · `/?theme=chan`
+- [Buddhism and Hinduism in India](/p/themes/dharma-india.html) — 350–1203 · eight centuries of rivalry, borrowing and absorption, ending at Nālandā · `/?theme=dharma-india`
+
+## Data
+
+- Borders: aourednik/historical-basemaps (CC BY 4.0), clipped to lon −30…150, lat 0…80, simplified. Schematic; 20th-century slices show de facto control.
+- Relief, rivers, lakes: Natural Earth. Everything else: written for this atlas, JSON in `public/data/`.
+- Source: https://github.com/wangyuexiang/oikoumene
+
+## Caveats
+
+- The atlas stops in 1945 on purpose; present-day borders are out of scope.
+- Dates of early religious figures follow traditional chronologies and say so on the card.
