@@ -7,6 +7,7 @@
 <a href="#try-these">Try these</a> ·
 <a href="#data">Data</a> ·
 <a href="docs/THEMES.md">Themes</a> ·
+<a href="https://oikoumene.space/changelog/">What's new</a> ·
 <a href="CONTRIBUTING.md">Contribute</a>
 </p>
 <p align="center"><sub>

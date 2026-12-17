@@ -66,6 +66,10 @@ python3 scripts/build_physical.py ne public/data
 
 Data under `public/data/` is cached by browsers for a day. When you change any JSON there, bump `const DV='?v=YYYYMMDD'` in `public/index.html` so visitors get the new files with the new page.
 
+## Release notes for visitors
+
+For a release people will notice, add an entry at the top of `public/data/changelog.json` (version, date, a title and a few plain bullets in `en` and `zh`), set `APP_VER` in `public/index.html` to the same version, and rerun `scripts/build_pages.py` to refresh `/changelog/`. CHANGELOG.md stays the detailed developer log.
+
 ## Languages
 
 UI strings live in the `T` object in `index.html`. Content fields are `zh` and `en`; the other UI languages fall back to English for content. A French, German or Spanish `desc` is welcome — add it as `"fr": "…"` next to `zh`/`en` and the card will use it.

@@ -1,6 +1,6 @@
 # Oikoumene · 寰宇時序
 
-[**打開地圖**](https://oikoumene.space) · [English](../README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [日本語](README.ja.md)
+[**打開地圖**](https://oikoumene.space) · [更新日誌](https://oikoumene.space/changelog/?lang=zh) · [English](../README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [日本語](README.ja.md)
 
 Οἰκουμένη（oikoumene）是古希臘人對"有人居住的世界"的稱呼——從直布羅陀到賽里斯（中國），他們所知道的一切。這張交互地圖把那個世界畫在一張圖上：西起大西洋，東到日本，南起赤道，北到北冰洋，公元前 500 年到 1945 年，拖動時間軸看帝國興衰、城市改名、人物遷徙。
 

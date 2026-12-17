@@ -60,6 +60,16 @@ for i,sl in enumerate(INDEX):
     evs=[e for e in EVENTS if y<=e['y']<nxt]
     body=f'<div class="k">Slice {i+1} of {len(INDEX)} · {E(fy(y))} → {E(fy(nxt-1))}</div><h1>The world in {E(fy(y))}</h1><h1 class="zh" style="font-size:1.4em;font-weight:400">{E(fyz(y))} 的世界</h1>'+(f'<p><b>Note.</b> {E(sl["note"]["en"])}</p><p class="zh">{E(sl["note"]["zh"])}</p>' if sl.get('note') else '')+f'<a class="open" href="/?year={y}">Open this slice in the atlas →</a><h2>{len(pols)} polities</h2><p>{E(", ".join(pols))}</p><h2>Events {E(fy(y))}–{E(fy(nxt-1))}</h2><ul>'+''.join(f'<li>{E(fy(e["y"]))} · {E(e["en"])} <span class="zh">{E(e["zh"])}</span></li>' for e in evs)+'</ul>'
     page(f'p/years/{y}.html',f'The world in {fy(y)}',f'Borders, polities and events of {fy(y)} on the Oikoumene atlas.',body)
+# changelog (What's new), bilingual; ?lang=zh or a Chinese browser shows Chinese first
+NEWS=J('changelog.json')
+def news_html(l):
+    return ''.join(f'<section><div class="k">v{E(n["v"])} · {E(n["date"])}</div><h2 style="margin-top:.2em">{E(n["title"][l])}</h2><ul>'+''.join(f'<li>{E(i)}</li>' for i in n["items"][l])+'</ul></section>' for n in NEWS)
+body=('<div class="sm"><a href="#" onclick="sw(\'en\');return false">English</a> · <a href="#" onclick="sw(\'zh\');return false">繁體中文</a></div>'
+ +'<div data-l="en"><h1>What&#39;s new</h1><p>Main updates to the atlas, newest first. The detailed developer log is <a href="https://github.com/wangyuexiang/oikoumene/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p>'+news_html('en')+'</div>'
+ +'<div data-l="zh" class="zh" hidden><h1>更新日誌</h1><p>地圖的主要更新，最新的在前。更詳細的開發記錄見 <a href="https://github.com/wangyuexiang/oikoumene/blob/main/CHANGELOG.md">CHANGELOG.md</a>。</p>'+news_html('zh')+'</div>'
+ +'<p><a class="open" href="/">Open the atlas ↗</a></p>'
+ +'<script>function sw(l){document.querySelectorAll("[data-l]").forEach(d=>d.hidden=d.dataset.l!==l);document.documentElement.lang=l==="zh"?"zh-Hant":"en"}var q=new URLSearchParams(location.search).get("lang");if(q==="zh"||(!q&&/^zh/.test(navigator.language||"")))sw("zh")</script>')
+page('changelog/index.html',"What's new",f'Main updates to the Oikoumene atlas, newest first. Latest: v{NEWS[0]["v"]} ({NEWS[0]["date"]}).',body)
 # index
 body='<h1>Oikoumene · index</h1><p>Every page of the atlas as plain text: themes, people, cities and slices. Each links back into the interactive map.</p>'
 body+='<h2>Themes</h2><ul>'+''.join(f'<li><a href="/p/themes/{t["id"]}.html">{E(tt(t["title"]))}</a> <span class="zh">{E(tt(t["title"],"zh"))}</span></li>' for t in THEMES)+'</ul>'
