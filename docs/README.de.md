@@ -2,7 +2,7 @@
 
 *Die bewohnte Welt, 500 v. Chr. bis 1945, auf einer Karte, durch die man die Zeit zieht.*
 
-[**Karte öffnen**](https://oikoumene.pages.dev) · [English](../README.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+[**Karte öffnen**](https://oikoumene.space) · [English](../README.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [中文](README.zh.md) · [日本語](README.ja.md)
 
 ---
 
@@ -26,11 +26,11 @@ Eine statische Seite: eine HTML-Datei, ein Ordner JSON, [d3-geo](https://github.
 
 | | |
 |---|---|
-| [`?year=-323&lang=de`](https://oikoumene.pages.dev/?year=-323&lang=de) | Die Welt im Todesjahr Alexanders |
-| [`?year=1200&lang=de`](https://oikoumene.pages.dev/?year=1200&lang=de) | Kurz vor den Mongolen |
-| [`?year=1453&lang=de`](https://oikoumene.pages.dev/?year=1453&lang=de) | Der Fall Konstantinopels |
-| [`?journey=alexander&lang=de`](https://oikoumene.pages.dev/?journey=alexander&lang=de) | Alexanders Feldzug auf der Karte |
-| [`?tour=1&lang=de`](https://oikoumene.pages.dev/?tour=1&lang=de) | Zurücklehnen und zusehen |
+| [`?year=-323&lang=de`](https://oikoumene.space/?year=-323&lang=de) | Die Welt im Todesjahr Alexanders |
+| [`?year=1200&lang=de`](https://oikoumene.space/?year=1200&lang=de) | Kurz vor den Mongolen |
+| [`?year=1453&lang=de`](https://oikoumene.space/?year=1453&lang=de) | Der Fall Konstantinopels |
+| [`?journey=alexander&lang=de`](https://oikoumene.space/?journey=alexander&lang=de) | Alexanders Feldzug auf der Karte |
+| [`?tour=1&lang=de`](https://oikoumene.space/?tour=1&lang=de) | Zurücklehnen und zusehen |
 
 ## Themen
 

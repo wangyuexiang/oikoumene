@@ -16,7 +16,7 @@ Static site, no backend: an HTML file, JSON data, d3-geo. Borders come from hist
 
 Built with Claude over two days; the README says which parts.
 
-Live: https://oikoumene.pages.dev · Code: https://github.com/wangyuexiang/oikoumene
+Live: https://oikoumene.space · Code: https://github.com/wangyuexiang/oikoumene
 
 ## X / Twitter thread
 
@@ -39,14 +39,14 @@ Here's Ibn Battuta: Tangier → Mecca → Delhi → Hangzhou → Timbuktu.
 
 6/ Static site, open data, MIT. Borders are schematic for now — fixing them period by period is the roadmap. PRs welcome.
 Built with Claude.
-https://oikoumene.pages.dev
+https://oikoumene.space
 
 ## Issue to open on jiangshan-map
 
 **Title**: Sister atlas for the Old World (Oikoumene) — proposal to align `?year=` / place links
 
 **Body**:
-Hi Dean — 江山时序 is the best historical-map UI I've seen, and I've used it as the model for a sister project covering the rest of the Old World: Oikoumene (https://github.com/wangyuexiang/oikoumene, live at https://oikoumene.pages.dev). Same idea — timeline, ghosted previous borders, city name genealogies, journeys — for Eurasia and North Africa from 500 BCE. No code reused; credit to you is in the README.
+Hi Dean — 江山时序 is the best historical-map UI I've seen, and I've used it as the model for a sister project covering the rest of the Old World: Oikoumene (https://github.com/wangyuexiang/oikoumene, live at https://oikoumene.space). Same idea — timeline, ghosted previous borders, city name genealogies, journeys — for Eurasia and North Africa from 500 BCE. No code reused; credit to you is in the README.
 
 Two things I'd like to propose:
 
@@ -69,3 +69,13 @@ Comment to post immediately: link + "Borders are from historical-basemaps and sc
 4. r/MapPorn 24h later with whatever got the most reaction on HN as the lead image
 5. Issue on jiangshan-map after the first day's feedback, so you can mention real numbers
 6. 即刻 / 微博 / 公众号 Chinese post, linking docs/README.zh.md
+
+
+## Domain: oikoumene.space
+
+1. Cloudflare dashboard → Add a site → `oikoumene.space` → Free plan. Cloudflare shows two nameservers.
+2. At the registrar, replace the nameservers with those two. Propagation: minutes to a few hours; the dashboard shows "Active" when done.
+3. Workers & Pages → `oikoumene` → Settings → Domains & Routes → Add → Custom domain → `oikoumene.space`, then again for `www.oikoumene.space`. (`wrangler.toml` also declares both, so a Git deploy after the zone is active attaches them.) Certificates are automatic.
+4. Optional: Rules → Redirect Rules → `www.oikoumene.space/*` → `https://oikoumene.space/$1`, 301.
+5. Keep the `workers.dev` address enabled for a week, then disable it under the same Domains & Routes page so there is one canonical URL.
+6. Search Console: add the property, submit `https://oikoumene.space/sitemap.xml`.

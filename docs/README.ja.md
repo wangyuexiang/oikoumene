@@ -1,6 +1,6 @@
 # Oikoumene · 寰宇時序
 
-[**地図を開く**](https://oikoumene.pages.dev) · [English](../README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [中文](README.zh.md)
+[**地図を開く**](https://oikoumene.space) · [English](../README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [中文](README.zh.md)
 
 Οἰκουμένη（オイクメネー）は古代ギリシア人が「人の住む世界」を指した言葉です——ジブラルタルからセレス（中国）まで、彼らが知っていたすべて。この対話型地図はその世界を一枚に描きます。西は大西洋、東は日本、南は赤道、北は北極圏まで、紀元前 500 年から 1945 年まで。タイムラインをドラッグすると、帝国の興亡、都市の改名、人物の移動が見えます。
 

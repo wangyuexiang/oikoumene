@@ -5,3 +5,11 @@ compatibility_date = "2026-11-10"
 directory = "./public"
 html_handling = "auto-trailing-slash"
 not_found_handling = "none"
+
+# Custom domain. Requires the zone oikoumene.space to be on this Cloudflare account;
+# Workers Builds then attaches the domain on the next deploy. www redirects to the apex
+# via a Bulk Redirect rule in the dashboard (see docs/LAUNCH.md).
+routes = [
+  { pattern = "oikoumene.space", custom_domain = true },
+  { pattern = "www.oikoumene.space", custom_domain = true }
+]

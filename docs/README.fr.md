@@ -2,7 +2,7 @@
 
 *Le monde habité, de 500 av. J.-C. à 1945, sur une seule carte que l'on fait défiler dans le temps.*
 
-[**Voir la carte**](https://oikoumene.pages.dev) · [English](../README.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+[**Voir la carte**](https://oikoumene.space) · [English](../README.md) · [Deutsch](README.de.md) · [Italiano](README.it.md) · [中文](README.zh.md) · [日本語](README.ja.md)
 
 ---
 
@@ -26,11 +26,11 @@ Un site statique : un fichier HTML, un dossier de JSON, [d3-geo](https://github.
 
 | | |
 |---|---|
-| [`?year=-323&lang=fr`](https://oikoumene.pages.dev/?year=-323&lang=fr) | Le monde l'année de la mort d'Alexandre |
-| [`?year=1200&lang=fr`](https://oikoumene.pages.dev/?year=1200&lang=fr) | Juste avant les Mongols |
-| [`?year=1453&lang=fr`](https://oikoumene.pages.dev/?year=1453&lang=fr) | La chute de Constantinople |
-| [`?journey=alexander&lang=fr`](https://oikoumene.pages.dev/?journey=alexander&lang=fr) | La campagne d'Alexandre tracée sur la carte |
-| [`?tour=1&lang=fr`](https://oikoumene.pages.dev/?tour=1&lang=fr) | Laissez-vous porter |
+| [`?year=-323&lang=fr`](https://oikoumene.space/?year=-323&lang=fr) | Le monde l'année de la mort d'Alexandre |
+| [`?year=1200&lang=fr`](https://oikoumene.space/?year=1200&lang=fr) | Juste avant les Mongols |
+| [`?year=1453&lang=fr`](https://oikoumene.space/?year=1453&lang=fr) | La chute de Constantinople |
+| [`?journey=alexander&lang=fr`](https://oikoumene.space/?journey=alexander&lang=fr) | La campagne d'Alexandre tracée sur la carte |
+| [`?tour=1&lang=fr`](https://oikoumene.space/?tour=1&lang=fr) | Laissez-vous porter |
 
 ## Thèmes
 

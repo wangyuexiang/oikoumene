@@ -2,7 +2,7 @@
 
 *Il mondo abitato, dal 500 a.C. al 1945, su una sola mappa che si scorre nel tempo.*
 
-[**Apri la mappa**](https://oikoumene.pages.dev) · [English](../README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [中文](README.zh.md) · [日本語](README.ja.md)
+[**Apri la mappa**](https://oikoumene.space) · [English](../README.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [中文](README.zh.md) · [日本語](README.ja.md)
 
 ---
 
@@ -26,11 +26,11 @@ Un sito statico: un file HTML, una cartella di JSON, [d3-geo](https://github.com
 
 | | |
 |---|---|
-| [`?year=-323&lang=it`](https://oikoumene.pages.dev/?year=-323&lang=it) | Il mondo nell'anno della morte di Alessandro |
-| [`?year=1200&lang=it`](https://oikoumene.pages.dev/?year=1200&lang=it) | Poco prima dei Mongoli |
-| [`?year=1453&lang=it`](https://oikoumene.pages.dev/?year=1453&lang=it) | La caduta di Costantinopoli |
-| [`?journey=alexander&lang=it`](https://oikoumene.pages.dev/?journey=alexander&lang=it) | La campagna di Alessandro tracciata sulla mappa |
-| [`?tour=1&lang=it`](https://oikoumene.pages.dev/?tour=1&lang=it) | Mettersi comodi e guardare |
+| [`?year=-323&lang=it`](https://oikoumene.space/?year=-323&lang=it) | Il mondo nell'anno della morte di Alessandro |
+| [`?year=1200&lang=it`](https://oikoumene.space/?year=1200&lang=it) | Poco prima dei Mongoli |
+| [`?year=1453&lang=it`](https://oikoumene.space/?year=1453&lang=it) | La caduta di Costantinopoli |
+| [`?journey=alexander&lang=it`](https://oikoumene.space/?journey=alexander&lang=it) | La campagna di Alessandro tracciata sulla mappa |
+| [`?tour=1&lang=it`](https://oikoumene.space/?tour=1&lang=it) | Mettersi comodi e guardare |
 
 ## Temi
 
