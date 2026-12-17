@@ -1,0 +1,252 @@
+{
+ "id": "music",
+ "kind": "route",
+ "tags": [
+  "art",
+  "ideas"
+ ],
+ "span": [
+  1607,
+  1913
+ ],
+ "zoom": 4,
+ "series": "journeys",
+ "title": {
+  "en": "A journey through classical music",
+  "zh": "古典音乐之旅"
+ },
+ "subtitle": {
+  "en": "1607–1913 · twelve premieres, from a Mantuan court to a Paris riot",
+  "zh": "1607–1913 · 十二场首演，从曼托瓦宫廷到巴黎的骚乱"
+ },
+ "summary": {
+  "en": "Three hundred years of European music, told as the places where it was first heard. Opera is invented for a duke in Mantua and sold to the public in Venice; a cantor in Leipzig writes a Passion nobody will hear for a century; Handel opens his Messiah in Dublin; Haydn invents the symphony in a palace on a Hungarian marsh. Then Vienna, where Mozart and Beethoven turn the court musician into the artist, and the nineteenth century, when music becomes a religion with a temple at Bayreuth — until a ballet in Paris in 1913 makes the audience riot.",
+  "zh": "三百年的欧洲音乐，按它第一次被听到的地方来讲。歌剧为曼托瓦的公爵而发明，在威尼斯卖给了公众；莱比锡的一位乐监写了一部一百年没人再听过的受难曲；亨德尔在都柏林首演《弥赛亚》；海顿在匈牙利沼泽上的一座宫殿里发明了交响曲。然后是维也纳——莫扎特和贝多芬把宫廷乐师变成了艺术家；然后是十九世纪——音乐成了一种宗教，在拜罗伊特有了自己的神殿；直到1913年巴黎的一场芭蕾让观众打了起来。"
+ },
+ "source": "Grove Music Online; R. Taruskin, The Oxford History of Western Music (2005); C. Rosen, The Classical Style (1971); A. Ross, The Rest Is Noise (2007)",
+ "polities": [
+  "Mantua",
+  "Venice",
+  "Saxony",
+  "Holy Roman",
+  "Austria",
+  "Habsburg",
+  "Bohemia",
+  "Bavaria",
+  "Hungary",
+  "Ireland",
+  "Britain",
+  "England",
+  "France",
+  "Papal",
+  "Russia",
+  "Prussia",
+  "German"
+ ],
+ "stops": [
+  {
+   "y": 1607,
+   "c": [
+    10.79,
+    45.16
+   ],
+   "name": {
+    "en": "Mantua · L'Orfeo",
+    "zh": "曼托瓦 · 《奥菲欧》"
+   },
+   "text": {
+    "en": "For the Carnival of 1607 the Gonzaga court hears Monteverdi's L'Orfeo: a myth sung from beginning to end, with an orchestra of forty. Florentine scholars had tried to revive Greek tragedy a few years earlier; Monteverdi is the first to make it overwhelming. Opera is born as a princely luxury.",
+    "zh": "1607年狂欢节，贡扎加宫廷听到了蒙特威尔第的《奥菲欧》：一个从头唱到尾的神话，配着四十人的乐队。几年前佛罗伦萨的学者们试过复兴希腊悲剧；蒙特威尔第第一个让它动人心魄。歌剧作为王侯的奢侈品诞生。"
+   },
+   "w": "L'Orfeo",
+   "wz": "奥菲欧 (蒙特威尔第)"
+  },
+  {
+   "y": 1725,
+   "c": [
+    12.34,
+    45.44
+   ],
+   "name": {
+    "en": "Venice · The Four Seasons",
+    "zh": "威尼斯 · 《四季》"
+   },
+   "text": {
+    "en": "Venice opened the first public opera house in 1637; by the 1720s it has seventeen. Vivaldi, a red-haired priest, teaches violin at the Pietà, an orphanage whose girls form the most admired orchestra in Europe. His Four Seasons, printed in Amsterdam in 1725, are music that describes things — birds, storms, a sleeping goatherd — and they are sold across the continent.",
+    "zh": "威尼斯1637年开了第一座公共歌剧院；到1720年代有十七座。红头发的神父维瓦尔第在皮耶塔孤儿院教小提琴，那里的女孩组成了全欧洲最受赞赏的乐团。他的《四季》1725年在阿姆斯特丹印行，是一种描绘事物的音乐——鸟、暴风雨、熟睡的牧羊人——卖遍了整个大陆。"
+   },
+   "w": "The Four Seasons (Vivaldi)",
+   "wz": "四季 (维瓦尔第)"
+  },
+  {
+   "y": 1727,
+   "c": [
+    12.37,
+    51.34
+   ],
+   "name": {
+    "en": "Leipzig · the St Matthew Passion",
+    "zh": "莱比锡 · 《马太受难曲》"
+   },
+   "text": {
+    "en": "Bach, cantor of St Thomas's since 1723, writes a cantata nearly every week for the city's churches. On Good Friday 1727 he performs the St Matthew Passion with two choirs and two orchestras. Leipzig thinks him old-fashioned. After his death the Passion is not heard again until the twenty-year-old Mendelssohn revives it in Berlin in 1829.",
+    "zh": "1723年起任圣托马斯教堂乐监的巴赫，几乎每周为城里的教堂写一部康塔塔。1727年耶稣受难日，他用两个合唱团、两个乐队演出《马太受难曲》。莱比锡觉得他过时。他死后这部受难曲再没人演过，直到1829年二十岁的门德尔松在柏林让它复活。"
+   },
+   "w": "St Matthew Passion",
+   "wz": "马太受难曲"
+  },
+  {
+   "y": 1742,
+   "c": [
+    -6.27,
+    53.34
+   ],
+   "name": {
+    "en": "Dublin · Messiah",
+    "zh": "都柏林 · 《弥赛亚》"
+   },
+   "text": {
+    "en": "Handel, a German who made his fortune writing Italian opera for London, has fallen out of fashion. Invited to Dublin, he gives the first Messiah in a music hall on Fishamble Street on 13 April 1742. Ladies were asked to come without hoops and gentlemen without swords, to fit seven hundred in. The proceeds freed 142 debtors from prison.",
+    "zh": "亨德尔，一个靠为伦敦写意大利歌剧发财的德国人，此时已过气。应邀来到都柏林，他于1742年4月13日在渔夫街的音乐厅首演《弥赛亚》。为了挤进七百人，女士被请求不穿裙撑、绅士不佩剑。收入让142名欠债人出了狱。"
+   },
+   "w": "Messiah (Handel)",
+   "wz": "弥赛亚 (亨德尔)"
+  },
+  {
+   "y": 1770,
+   "c": [
+    12.45,
+    41.9
+   ],
+   "name": {
+    "en": "Rome · the Sistine Miserere",
+    "zh": "罗马 · 西斯廷的《求主怜悯》"
+   },
+   "text": {
+    "en": "Allegri's Miserere may be sung only in the Sistine Chapel in Holy Week; copying it is forbidden. In 1770 a fourteen-year-old from Salzburg hears it once, writes the whole thing down from memory, and goes back two days later to correct a few notes. The pope makes him a Knight of the Golden Spur. Mozart's Italian journeys teach him the opera he will take to Vienna.",
+    "zh": "阿莱格里的《求主怜悯》只能在圣周的西斯廷礼拜堂演唱，抄写是禁止的。1770年，一个十四岁的萨尔茨堡少年听了一遍，就凭记忆把全曲写了下来，两天后又回去改了几个音。教皇授予他金马刺骑士。莫扎特的意大利之旅教给了他日后带到维也纳的歌剧。"
+   },
+   "w": "Miserere (Allegri)",
+   "wz": "求主怜悯 (阿莱格里)"
+  },
+  {
+   "y": 1772,
+   "c": [
+    16.87,
+    47.62
+   ],
+   "name": {
+    "en": "Eszterháza · the Farewell Symphony",
+    "zh": "埃斯特哈齐宫 · 《告别交响曲》"
+   },
+   "text": {
+    "en": "For thirty years Haydn is a liveried servant of Prince Esterházy, in a palace on the Hungarian marshes, \"cut off from the world\" and \"forced to become original\". There he more or less invents the symphony and the string quartet. In 1772, with the musicians desperate to go home to their wives, he ends a symphony by having them stop one by one, snuff their candles and walk out. The prince takes the hint.",
+    "zh": "三十年间，海顿是埃斯特哈齐亲王的一个穿号衣的仆人，住在匈牙利沼泽地上的宫殿里，「与世隔绝」，「不得不变得独创」。他在那里差不多发明了交响曲和弦乐四重奏。1772年，乐手们想回家见妻子都想疯了，他让一部交响曲的结尾一个个乐手停下、吹灭蜡烛、走出去。亲王听懂了。"
+   },
+   "w": "Farewell Symphony",
+   "wz": "告别交响曲"
+  },
+  {
+   "y": 1787,
+   "c": [
+    14.42,
+    50.09
+   ],
+   "name": {
+    "en": "Prague · Don Giovanni",
+    "zh": "布拉格 · 《唐璜》"
+   },
+   "text": {
+    "en": "Vienna found Figaro too long; Prague whistled its tunes in the street. \"My Praguers understand me,\" Mozart says, and they commission the next opera. Don Giovanni opens at the Estates Theatre on 29 October 1787 — the overture, legend says, written the night before. The theatre still stands; it is the only one where Mozart conducted that does.",
+    "zh": "维也纳嫌《费加罗》太长；布拉格人在街上吹它的调子。「我的布拉格人懂我，」莫扎特说，他们便委约了下一部歌剧。《唐璜》于1787年10月29日在城邦剧院首演——传说序曲是前一晚才写的。这座剧院还在；莫扎特指挥过的剧院里，只有它留存至今。"
+   },
+   "w": "Don Giovanni",
+   "wz": "唐璜 (歌剧)"
+  },
+  {
+   "y": 1808,
+   "c": [
+    16.36,
+    48.2
+   ],
+   "name": {
+    "en": "Vienna · Beethoven's concert",
+    "zh": "维也纳 · 贝多芬的音乐会"
+   },
+   "text": {
+    "en": "On 22 December 1808, in an unheated Theater an der Wien, a nearly deaf Beethoven conducts four hours of new music: the Fifth and Sixth Symphonies, the Fourth Piano Concerto and the Choral Fantasy, which falls apart and has to be restarted. The audience freezes. Music now has a composer who writes for posterity rather than for a patron, and the nineteenth century takes him as its model.",
+    "zh": "1808年12月22日，在没有暖气的维也纳河畔剧院，几近失聪的贝多芬指挥了四个小时的新作：第五、第六交响曲，第四钢琴协奏曲，以及中途散架不得不重来的《合唱幻想曲》。观众冻僵了。音乐从此有了一位为后世而非为施主写作的作曲家，整个十九世纪都以他为榜样。"
+   },
+   "w": "Symphony No. 5 (Beethoven)",
+   "wz": "第五交响曲 (贝多芬)"
+  },
+  {
+   "y": 1830,
+   "c": [
+    2.35,
+    48.86
+   ],
+   "name": {
+    "en": "Paris · the Symphonie fantastique",
+    "zh": "巴黎 · 《幻想交响曲》"
+   },
+   "text": {
+    "en": "Five months after a revolution, Berlioz, twenty-seven and obsessed with an Irish actress he has never met, presents a symphony about an opium dream, a march to the scaffold and a witches' sabbath. The next year Chopin arrives from Warsaw, exiled by the failed uprising, and never leaves. Paris becomes the capital of the Romantic virtuoso — Liszt, Paganini, the piano as a public spectacle.",
+    "zh": "革命五个月后，二十七岁、迷恋一位从未谋面的爱尔兰女演员的柏辽兹，推出一部关于鸦片幻梦、走向断头台和女巫夜宴的交响曲。次年肖邦因起义失败从华沙流亡而来，再没离开。巴黎成为浪漫派演奏大师的首都——李斯特、帕格尼尼，钢琴成了公共奇观。"
+   },
+   "w": "Symphonie fantastique",
+   "wz": "幻想交响曲"
+  },
+  {
+   "y": 1876,
+   "c": [
+    11.58,
+    49.94
+   ],
+   "name": {
+    "en": "Bayreuth · the Ring",
+    "zh": "拜罗伊特 · 《指环》"
+   },
+   "text": {
+    "en": "Wagner, bankrupted and exiled more than once, is rescued by the young King Ludwig II of Bavaria and builds his own theatre in a small Franconian town, with a hidden orchestra pit and the house lights darkened. In August 1876 the first festival gives the whole Ring cycle — four evenings, fifteen hours. Kaiser Wilhelm, Tchaikovsky and Nietzsche are in the audience. Music has a temple, and pilgrims.",
+    "zh": "多次破产、流亡的瓦格纳被年轻的巴伐利亚国王路德维希二世救起，在弗兰肯的一个小镇建了自己的剧院：乐池藏起，观众席熄灯。1876年8月，第一届音乐节上演完整的《指环》——四个晚上，十五个小时。德皇威廉、柴可夫斯基、尼采都在台下。音乐有了一座神殿，和朝圣者。"
+   },
+   "w": "Bayreuth Festival",
+   "wz": "拜罗伊特音乐节"
+  },
+  {
+   "y": 1893,
+   "c": [
+    30.31,
+    59.94
+   ],
+   "name": {
+    "en": "St Petersburg · the Pathétique",
+    "zh": "圣彼得堡 · 《悲怆》"
+   },
+   "text": {
+    "en": "Tchaikovsky conducts the premiere of his Sixth Symphony on 28 October 1893. It ends not with a finale but with a slow movement that dies away into silence; the audience is puzzled. Nine days later he is dead, of cholera or, as rumour still insists, something else. Russia, a musical province a century earlier, now has a composer the whole of Europe plays.",
+    "zh": "1893年10月28日，柴可夫斯基指挥他的第六交响曲首演。它不以终曲收尾，而以一个慢乐章渐渐消失在寂静里；观众困惑。九天后他死了，死于霍乱——或如传言至今坚持的，别的什么。一个世纪前还是音乐外省的俄罗斯，如今有了一位全欧洲都在演奏的作曲家。"
+   },
+   "w": "Symphony No. 6 (Tchaikovsky)",
+   "wz": "第六交响曲 (柴可夫斯基)"
+  },
+  {
+   "y": 1913,
+   "c": [
+    2.3,
+    48.87
+   ],
+   "name": {
+    "en": "Paris · The Rite of Spring",
+    "zh": "巴黎 · 《春之祭》"
+   },
+   "text": {
+    "en": "At the new Théâtre des Champs-Élysées, on 29 May 1913, Diaghilev's Ballets Russes give Stravinsky's ballet of pagan Russia: a bassoon too high, rhythms that will not stay in a bar, dancers stamping with turned-in feet. Within minutes the audience is shouting, then fighting. Fourteen months later Europe is at war, and the long century that began in Mantua is over.",
+    "zh": "1913年5月29日，在新落成的香榭丽舍剧院，佳吉列夫的俄罗斯芭蕾舞团上演斯特拉文斯基描写异教俄罗斯的芭蕾：太高的大管，不肯待在小节里的节奏，内八字跺脚的舞者。几分钟内观众开始叫喊，然后动手。十四个月后欧洲开战，从曼托瓦开始的漫长世纪结束了。"
+   },
+   "w": "The Rite of Spring",
+   "wz": "春之祭"
+  }
+ ]
+}

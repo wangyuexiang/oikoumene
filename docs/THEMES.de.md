@@ -53,10 +53,13 @@ Außerdem als **Ebene** statt Geschichte vorgeschlagen: das Netz der Seidenstra�
 | **Die Völkerwanderung** | Krieg, Reise | 375–568 | `?theme=migrations` |
 | **Die Mongoleneinfälle** | Krieg | 1206–1294 | `?theme=mongols` |
 | **Die Entstehung des Islam** | Religion, Krieg, Ideen | 610–750 | `?theme=islam` |
+| **Eine Reise durch die klassische Musik** · _Reisen_ | Kunst, Ideen | 1607–1913 | `?theme=music` |
+| **Die Grand Tour** · _Reisen_ | Reise, Kunst, Ideen | 1670–1864 | `?theme=grandtour` |
+| **Ibn Battuta** · _Reisen_ | Reise, Religion | 1325–1355 | `?theme=ibnbattuta` |
 | **Aśoka und die erste Ausbreitung** · _Die Wege des Dharma_ | Religion, Ideen, Reise | 528 v. Chr.–150 | `?theme=ashoka` |
 | **Der Dharma auf der Seidenstraße** · _Die Wege des Dharma_ | Religion, Reise, Ideen | 67–753 | `?theme=silkroad` |
 | **Theravāda in Südostasien** · _Die Wege des Dharma_ | Religion, Reise, Ideen | 247 v. Chr.–1753 | `?theme=theravada` |
-| **Chan, Seon, Zen** · _Die Wege des Dharma_ | Religion, Ideen, Reise | 527–1661 | `?theme=chan` |
+| **Zen** · _Die Wege des Dharma_ | Religion, Ideen, Reise | 527–1661 | `?theme=chan` |
 | **Buddhismus und Hinduismus in Indien** · _Die Wege des Dharma_ | Religion, Ideen, Kunst | 350–1203 | `?theme=dharma-india` |
 
 ## Reserve (nicht unter den zwanzig, für später)

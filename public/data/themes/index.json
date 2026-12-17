@@ -85,6 +85,73 @@
   "n": 16
  },
  {
+  "id": "music",
+  "title": {
+   "en": "A journey through classical music",
+   "zh": "古典音乐之旅"
+  },
+  "subtitle": {
+   "en": "1607–1913 · twelve premieres, from a Mantuan court to a Paris riot",
+   "zh": "1607–1913 · 十二场首演，从曼托瓦宫廷到巴黎的骚乱"
+  },
+  "span": [
+   1607,
+   1913
+  ],
+  "kind": "route",
+  "tags": [
+   "art",
+   "ideas"
+  ],
+  "n": 12,
+  "series": "journeys"
+ },
+ {
+  "id": "grandtour",
+  "title": {
+   "en": "The Grand Tour",
+   "zh": "欧洲壮游"
+  },
+  "subtitle": {
+   "en": "1670–1864 · how young Englishmen finished their education in Italy, and how tourism began",
+   "zh": "1670–1864 · 英国青年如何在意大利完成教育，旅游业又如何由此开始"
+  },
+  "span": [
+   1670,
+   1864
+  ],
+  "kind": "route",
+  "tags": [
+   "travel",
+   "art",
+   "ideas"
+  ],
+  "n": 12,
+  "series": "journeys"
+ },
+ {
+  "id": "ibnbattuta",
+  "title": {
+   "en": "Ibn Battuta",
+   "zh": "伊本·白图泰"
+  },
+  "subtitle": {
+   "en": "1325–1355 · thirty years and 117,000 kilometres across the Islamic world and beyond",
+   "zh": "1325–1355 · 三十年，十一万七千公里，穿越伊斯兰世界及更远"
+  },
+  "span": [
+   1325,
+   1355
+  ],
+  "kind": "route",
+  "tags": [
+   "travel",
+   "religion"
+  ],
+  "n": 13,
+  "series": "journeys"
+ },
+ {
   "id": "ashoka",
   "title": {
    "en": "Aśoka and the first spread",
@@ -156,7 +223,7 @@
  {
   "id": "chan",
   "title": {
-   "en": "Chan, Seon, Zen",
+   "en": "Zen",
    "zh": "禅的流转"
   },
   "subtitle": {

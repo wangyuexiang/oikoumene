@@ -19,10 +19,13 @@ Every view has a URL. Use these when answering questions about where something w
 - [The Barbarian Migrations](https://oikoumene.space/p/themes/migrations.html) — 375–568 · the end of the Western empire as movement · `/?theme=migrations`
 - [The Mongol Invasions](https://oikoumene.space/p/themes/mongols.html) — 1206–1294 · one power at both ends of the map · `/?theme=mongols`
 - [The Rise of Islam](https://oikoumene.space/p/themes/islam.html) — 610–750 · from a cave to an empire in five generations · `/?theme=islam`
+- [A journey through classical music](https://oikoumene.space/p/themes/music.html) — 1607–1913 · twelve premieres, from a Mantuan court to a Paris riot · `/?theme=music`
+- [The Grand Tour](https://oikoumene.space/p/themes/grandtour.html) — 1670–1864 · how young Englishmen finished their education in Italy, and how tourism began · `/?theme=grandtour`
+- [Ibn Battuta](https://oikoumene.space/p/themes/ibnbattuta.html) — 1325–1355 · thirty years and 117,000 kilometres across the Islamic world and beyond · `/?theme=ibnbattuta`
 - [Aśoka and the first spread](https://oikoumene.space/p/themes/ashoka.html) — 528 BCE–150 CE · from one tree in Magadha to Ceylon, Gandhāra and the Greeks · `/?theme=ashoka`
 - [The Dharma on the Silk Road](https://oikoumene.space/p/themes/silkroad.html) — 67–753 · how an Indian teaching became Chinese, then Korean, then Japanese · `/?theme=silkroad`
 - [Theravāda in Southeast Asia](https://oikoumene.space/p/themes/theravada.html) — 247 BCE–1753 · the Elders' school, from Ceylon to Burma, Siam, Cambodia and Laos · `/?theme=theravada`
-- [Chan, Seon, Zen](https://oikoumene.space/p/themes/chan.html) — 527–1661 · a Chinese school of Buddhism and its passage to Korea, Vietnam and Japan · `/?theme=chan`
+- [Zen](https://oikoumene.space/p/themes/chan.html) — 527–1661 · a Chinese school of Buddhism and its passage to Korea, Vietnam and Japan · `/?theme=chan`
 - [Buddhism and Hinduism in India](https://oikoumene.space/p/themes/dharma-india.html) — 350–1203 · eight centuries of rivalry, borrowing and absorption, ending at Nālandā · `/?theme=dharma-india`
 
 ## Data

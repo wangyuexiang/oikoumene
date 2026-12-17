@@ -44,7 +44,8 @@ It is a static site. One HTML file, a folder of JSON, [d3-geo](https://github.co
 | [`?year=1453&lang=en`](https://oikoumene.space/?year=1453&lang=en) | Constantinople falls |
 | [`?theme=alexander`](https://oikoumene.space/?theme=alexander) | Alexander's campaigns, told as the spread of Greek thought |
 | [`?theme=mongols&stop=8`](https://oikoumene.space/?theme=mongols&stop=8) | Straight to the sack of Baghdad |
-| [`?theme=chan`](https://oikoumene.space/?theme=chan) | Chan Buddhism from Shaolin to Kyoto, one of five themes in *The Dharma Roads* |
+| [`?theme=chan`](https://oikoumene.space/?theme=chan) | Zen from Shaolin to Kyoto, one of five themes in *The Dharma Roads* |
+| [`?theme=music&stop=7`](https://oikoumene.space/?theme=music&stop=7) | Beethoven's four-hour concert in a freezing Vienna theatre, 1808 |
 | [`/dharma/`](https://oikoumene.space/dharma/) | The illustrated essay: how Buddhism left India, and how it came back out of China |
 | [`?person=Ibn_Battuta&play=1`](https://oikoumene.space/?person=Ibn_Battuta&play=1) | A life played back on the map, place by place |
 | [`/p/`](https://oikoumene.space/p/) | Every theme, person, city and slice as a plain page — for search engines, AI assistants and slow connections |
@@ -80,7 +81,7 @@ Everything is plain JSON under `public/data/`, written to be edited by hand:
 
 ## Themes
 
-A theme is a story you step into: everything not part of it fades, the timeline shows its span, and you walk it stop by stop with a card at each. Nine are live — **Alexander and the spread of Greek thought**, **the Barbarian Migrations**, **the Mongol Invasions**, **the Rise of Islam**, and the five chapters of **The Dharma Roads** (Aśoka, the Silk Road, Theravāda in Southeast Asia, Chan/Seon/Zen, Buddhism and Hinduism in India), which also have an [illustrated essay](https://oikoumene.space/dharma/) — and twenty more are proposed, with the reasons for choosing them, in [docs/THEMES.md](docs/THEMES.md) (also in [French](docs/THEMES.fr.md), [German](docs/THEMES.de.md), [Italian](docs/THEMES.it.md), [Chinese](docs/THEMES.zh.md) and [Japanese](docs/THEMES.ja.md)) — wars and their routes, the Grand Tour, the Silk Road, the Black Death, how Greek learning travelled into Arabic and back. **Vote with 👍 on the issues tagged `theme`** and we build them in that order.
+A theme is a story you step into: everything not part of it fades, the timeline shows its span, and you walk it stop by stop with a card at each. Twelve are live — **Alexander and the spread of Greek thought**, **the Barbarian Migrations**, **the Mongol Invasions**, **the Rise of Islam**, three **Journeys** (a journey through classical music, the Grand Tour, Ibn Battuta), and the five chapters of **The Dharma Roads** (Aśoka, the Silk Road, Theravāda in Southeast Asia, Zen, Buddhism and Hinduism in India), which also have an [illustrated essay](https://oikoumene.space/dharma/) — and twenty more are proposed, with the reasons for choosing them, in [docs/THEMES.md](docs/THEMES.md) (also in [French](docs/THEMES.fr.md), [German](docs/THEMES.de.md), [Italian](docs/THEMES.it.md), [Chinese](docs/THEMES.zh.md) and [Japanese](docs/THEMES.ja.md)) — wars and their routes, the Grand Tour, the Silk Road, the Black Death, how Greek learning travelled into Arabic and back. **Vote with 👍 on the issues tagged `theme`** and we build them in that order.
 
 ## Sister project
 

@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Oikoumene: an interactive historical atlas of the Old World, 500 BCE to 1945.">
 <meta property="og:title" content="Oikoumene · The Old World through time"><meta property="og:description" content="An interactive historical atlas of Eurasia and North Africa, 500 BCE–1945: borders, cities, people, events and walkable themes."><meta property="og:image" content="https://oikoumene.space/og.jpg"><meta property="og:url" content="https://oikoumene.space/"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="site.webmanifest"><meta name="theme-color" content="#9b3b2a">
 <title>Oikoumene</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Noto+Serif+SC:wght@500;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -28,6 +29,7 @@ body{margin:0;background:var(--sea);color:var(--ink);font-family:var(--display);
 #app{position:relative;height:100%;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:1fr 330px;grid-template-areas:"hd hd" "map side" "tl tl";overflow:hidden}
 header{grid-area:hd;position:relative;display:grid;grid-template-columns:auto minmax(150px,240px) minmax(0,1fr) auto auto;grid-template-areas:"brand search . tools side" "kinds kinds kinds kinds kinds";align-items:center;column-gap:10px;row-gap:3px;padding:4px max(14px,env(safe-area-inset-right,0px)) 4px max(16px,env(safe-area-inset-left,0px));padding-top:max(4px,env(safe-area-inset-top,0px));border-bottom:1px solid var(--rule);background:var(--panel-solid);z-index:6;min-width:0}
 .brand{grid-area:brand;display:flex;flex-direction:row;align-items:baseline;gap:8px;min-width:0;max-width:22rem;line-height:1}
+.brand .mark{width:22px;height:22px;flex:none;align-self:center;color:var(--ink)}
 header h1{margin:0;font-size:22px;font-weight:700;letter-spacing:.02em;white-space:nowrap;color:var(--accent);line-height:1}
 #sub{display:block;margin:0;font-family:var(--zh);font-size:13px;font-weight:500;color:var(--ink-soft);letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ctl{display:flex;gap:6px;align-items:center;font-family:var(--mono);font-size:12px;color:var(--ink-soft);flex-wrap:nowrap;min-width:0}
@@ -57,6 +59,8 @@ button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid 
 #pmenu{position:absolute;right:0;top:calc(100% + 4px);width:min(300px,calc(100vw - 24px));background:var(--panel-solid);border:1px solid var(--rule);box-shadow:var(--shadow);z-index:9;padding:6px;max-height:min(70vh,440px);overflow:auto}
 #pmenu .pshow{display:flex;align-items:center;gap:6px;font-size:12.5px;padding:6px 10px;color:var(--ink-soft);font-family:var(--zh)}
 #pmenu #p-q{width:calc(100% - 8px);margin:2px 4px 6px;font:13px var(--zh);padding:6px 8px;border:1px solid var(--rule);border-radius:3px;background:var(--paper);color:var(--ink)}
+#ptags{display:flex;flex-wrap:wrap;gap:4px;margin:0 4px 6px}#ptags button{font:11px var(--mono);padding:2px 7px;border:1px solid var(--c,var(--rule));border-radius:10px;background:transparent;color:var(--ink);cursor:pointer}#ptags button[aria-pressed=true]{background:var(--c,var(--ink));color:#fff;border-color:var(--c,var(--ink))}
+#pmenu .th .tg{font:10px var(--mono);color:var(--c);border:1px solid var(--c);border-radius:8px;padding:0 5px;flex:none}
 #pmenu .th{padding:6px 10px;display:flex;align-items:baseline;gap:8px}#pmenu .th b{flex:1;font-weight:500}#pmenu .th i{width:8px;height:8px;border-radius:50%;background:var(--c);flex:none;position:relative;top:-1px}#pmenu .th small{margin:0;white-space:nowrap}
 #b-themes::after,#b-people::after{content:' ▾';font-size:10px}
 #thmenu{position:absolute;right:0;top:calc(100% + 4px);width:min(300px,calc(100vw - 24px));background:var(--panel-solid);border:1px solid var(--rule);box-shadow:var(--shadow);z-index:9;padding:6px;max-height:min(70vh,420px);overflow:auto}
@@ -356,6 +360,7 @@ footer{grid-area:tl;border-top:1px solid var(--rule);background:var(--panel-soli
 <div id="app">
 <header id="top">
   <div class="brand">
+    <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 32a24 24 0 0 1 48 0z" fill="#9b3b2a"/><path d="M32 32H8a24 24 0 0 0 24 24z" fill="#c8893a"/><path d="M32 32h24a24 24 0 0 1-24 24z" fill="#5e7b4c"/><path d="M7 32h50M32 32v25" stroke="var(--panel-solid,#f4efe4)" stroke-width="4.5"/><circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="3"/></svg>
     <h1>Oikoumene</h1>
     <small id="sub"></small>
   </div>
@@ -365,7 +370,7 @@ footer{grid-area:tl;border-top:1px solid var(--rule);background:var(--panel-soli
     <div class="ctl" id="kinds"></div>
     <div class="ctl" id="tools">
       <select id="lang" aria-label="language"><option value="en">English</option><option value="zh">中文</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="es">Español</option><option value="it">Italiano</option><option value="ja">日本語</option></select>
-      <span id="peoples"><button type="button" id="b-people"></button><div id="pmenu" hidden><label class="pshow"><input type="checkbox" id="p-show" checked> <span id="p-show-t"></span></label><input id="p-q" type="search" autocomplete="off"><div id="plist"></div></div></span><span class="sep"></span><span id="themes"><button type="button" id="b-themes"></button><div id="thmenu" hidden><div id="thlist"></div><a class="th more" id="th-more" href="https://github.com/wangyuexiang/oikoumene/blob/main/docs/THEMES.md" target="_blank" rel="noopener"></a></div></span><button type="button" id="b-tour"></button><span class="sep"></span><button type="button" id="b-my"></button><button type="button" id="b-about" class="rnd" aria-label="About">?</button>
+      <span id="peoples"><button type="button" id="b-people"></button><div id="pmenu" hidden><label class="pshow"><input type="checkbox" id="p-show" checked> <span id="p-show-t"></span></label><input id="p-q" type="search" autocomplete="off"><div id="ptags"></div><div id="plist"></div></div></span><span class="sep"></span><span id="themes"><button type="button" id="b-themes"></button><div id="thmenu" hidden><div id="thlist"></div><a class="th more" id="th-more" href="https://github.com/wangyuexiang/oikoumene/blob/main/docs/THEMES.md" target="_blank" rel="noopener"></a></div></span><button type="button" id="b-tour"></button><span class="sep"></span><button type="button" id="b-my"></button><button type="button" id="b-about" class="rnd" aria-label="About">?</button>
     </div>
   </div>
   <button type="button" id="b-menu" aria-expanded="false" aria-controls="drawer" aria-label="Layers"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/><circle cx="8" cy="7" r="1.7" fill="currentColor" stroke="none"/><circle cx="15" cy="12" r="1.7" fill="currentColor" stroke="none"/><circle cx="10" cy="17" r="1.7" fill="currentColor" stroke="none"/></svg></button>
@@ -586,8 +591,8 @@ function renderChronicle(){const t=T[lang];if(THEME){$('side-t').textContent=tt(
     $('chron').innerHTML=THEME.stops.map((st,k)=>`<div class="ce stop${k===tIdx?' now':''}" data-s="${k}" style="--c:var(--accent)"><span class="y">${k+1}</span><span>${esc(tt(st.name))}<span class="n">${fy(st.y)}</span></span></div>`).join('');return}
   $('side-t').textContent=t.chron;const evl=EVENTS.filter(ev=>kinds.has(ev.k));let html='',lastEra=null;evl.forEach(ev=>{const er=eraOf(ev.y);if(er!==lastEra){html+=`<div class="ce era">${esc(er.n[lang])}</div>`;lastEra=er}html+=`<div class="ce" data-e="${EVENTS.indexOf(ev)}" style="--c:var(--k-${ev.k})"><span class="y">${esc(fy(ev.y))}</span><span>${esc(evText(ev))}</span></div>`});
   $('chron').innerHTML=html;$('side-n').textContent=evl.length}
-const TSERIES={dharma:{en:'The Dharma Roads',zh:'法脉之路',ja:'仏法の道',fr:'Les routes du Dharma',de:'Die Wege des Dharma',es:'Los caminos del Dharma',it:'Le vie del Dharma'}};
-function renderThemeMenu(){let last=null;$('thlist').innerHTML=THEMES.map(th=>(th.series!==last&&(last=th.series)&&SERIES[th.series]?`<div class="ths">${esc(tt(SERIES[th.series]))}</div>`:'')+`<div class="th" data-t="${th.id}" role="button" aria-pressed="${THEME&&THEME.id===th.id}"><b>${esc(tt(th.title))}</b><small>${esc(tt(th.subtitle))} · ${th.n} ${T[lang].tStop.toLowerCase()}s</small></div>`).join('')}
+const TSERIES={journeys:{en:'Journeys',zh:'行旅',ja:'旅',fr:'Voyages',de:'Reisen',es:'Viajes',it:'Viaggi'},dharma:{en:'The Dharma Roads',zh:'法脉之路',ja:'仏法の道',fr:'Les routes du Dharma',de:'Die Wege des Dharma',es:'Los caminos del Dharma',it:'Le vie del Dharma'}};
+function renderThemeMenu(){let last=null;$('thlist').innerHTML=THEMES.map(th=>(th.series!==last&&(last=th.series)&&TSERIES[th.series]?`<div class="ths">${esc(tt(TSERIES[th.series]))}</div>`:'')+`<div class="th" data-t="${th.id}" role="button" aria-pressed="${THEME&&THEME.id===th.id}"><b>${esc(tt(th.title))}</b><small>${esc(tt(th.subtitle))} · ${th.n} ${T[lang].tStop.toLowerCase()}s</small></div>`).join('')}
 function renderChrome(){const t=T[lang];
   $('sub').textContent=t.sub;syncSearch();$('b-themes').textContent=t.themes;$('th-more').textContent=t.more;$('b-people').textContent=t.people;$('b-people').setAttribute('aria-pressed',people);$('b-my').textContent=t.my+(MARKS.length?' ★'+MARKS.length:'');$('b-about').title=t.about;$('b-about').setAttribute('aria-label',t.about);$('side-t').textContent=t.chron;$('hint').textContent=t.hint;$('notetxt').textContent=t.note+' · '+t.by;$('notetxt').title=t.note;$('b-pop').textContent=t.pop;$('b-gdp').textContent=t.gdp;drawSeries();$('lang').value=lang;
   $('b-menu').setAttribute('aria-label',MENU_L[lang]||MENU_L.en);$('b-side').setAttribute('aria-label',t.chron);$('side-x').setAttribute('aria-label',CLOSE_L[lang]||CLOSE_L.en);
@@ -801,9 +806,10 @@ $('yrin').addEventListener('change',e=>{const v=parseInt(String(e.target.value).
 $('b-prev').onclick=()=>{idx=Math.max(0,idx-1);render()};$('b-next').onclick=()=>{idx=Math.min(INDEX.length-1,idx+1);render()};
 $('thlist').addEventListener('click',e=>{const d=e.target.closest('[data-t]');if(!d)return;if(THEME&&THEME.id===d.dataset.t)exitTheme();else enterTheme(d.dataset.t)});
 $('b-themes').onclick=e=>{e.stopPropagation();$('pmenu').hidden=true;$('thmenu').hidden=!$('thmenu').hidden};document.addEventListener('click',e=>{if(!e.target.closest('#themes'))$('thmenu').hidden=true;if(!e.target.closest('#peoples'))$('pmenu').hidden=true;if(!e.target.closest('header'))closeMenu()});
-$('lang').onchange=e=>{lang=e.target.value;document.documentElement.lang=lang==='zh'?'zh-CN':lang;renderChrome();drawStatic();render();if(THEME)stopCard(THEME.stops[tIdx]);if(!$('card').hidden&&$('card').dataset.kind==='about')aboutCard();if(!$('pmenu').hidden)renderPeopleMenu($('p-q').value);if(!$('my').hidden)renderMy()};
-$('b-tour').onclick=()=>{closeMenu();runTour()};$('b-pop').onclick=()=>{showPop=!showPop;$('b-pop').setAttribute('aria-pressed',showPop);drawSeries()};$('b-gdp').onclick=()=>{showGdp=!showGdp;$('b-gdp').setAttribute('aria-pressed',showGdp);drawSeries()};function renderPeopleMenu(q=''){const t=T[lang];$('p-show-t').textContent=t.pShow;$('p-q').placeholder=t.pFind;$('p-show').checked=people;const ql=q.trim().toLowerCase();let last=null;
- $('plist').innerHTML=PEOPLE.slice().sort((a,b)=>a.span[0]-b.span[0]).filter(pp=>!ql||pp.en.toLowerCase().includes(ql)||pp.zh.includes(ql)||(tt(pp.title)||'').toLowerCase().includes(ql)).map(pp=>{const e=eraOf(pp.span[0]);const hd=e&&e!==last&&!ql?(last=e,`<div class="ths">${esc(e.n[lang])}</div>`):'';return hd+`<div class="th" data-p="${esc(pp.en)}" role="button"><i style="--c:var(--k-${pp.k})"></i><b>${esc(lang==='zh'?pp.zh:pp.en)}</b><small>${esc(fy(pp.span[0]))}–${esc(fy(pp.span[1]))}</small></div>`}).join('');
+$('lang').onchange=e=>{lang=e.target.value;LS.set('oik-lang',lang);document.documentElement.lang=lang==='zh'?'zh-CN':lang;renderChrome();drawStatic();render();if(THEME)stopCard(THEME.stops[tIdx]);if(!$('card').hidden&&$('card').dataset.kind==='about')aboutCard();if(!$('pmenu').hidden)renderPeopleMenu($('p-q').value);if(!$('my').hidden)renderMy()};
+$('b-tour').onclick=()=>{closeMenu();runTour()};$('b-pop').onclick=()=>{showPop=!showPop;$('b-pop').setAttribute('aria-pressed',showPop);drawSeries()};$('b-gdp').onclick=()=>{showGdp=!showGdp;$('b-gdp').setAttribute('aria-pressed',showGdp);drawSeries()};let pTag=null;
+function renderPeopleMenu(q=''){const t=T[lang];const cnt={};PEOPLE.forEach(p=>cnt[p.k]=(cnt[p.k]||0)+1);$('ptags').innerHTML=`<button data-k="" aria-pressed="${!pTag}">${esc(t.civAll?{en:'All',zh:'全部',ja:'すべて',fr:'Tous',de:'Alle',es:'Todos',it:'Tutti'}[lang]||'All':'All')} ${PEOPLE.length}</button>`+Object.keys(KINDS).filter(k=>cnt[k]).map(k=>`<button data-k="${k}" style="--c:var(--k-${k})" aria-pressed="${pTag===k}">${esc(KINDS[k][lang]||KINDS[k].en)} ${cnt[k]}</button>`).join('');$('ptags').querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();pTag=b.dataset.k||null;renderPeopleMenu($('p-q').value)});$('p-show-t').textContent=t.pShow;$('p-q').placeholder=t.pFind;$('p-show').checked=people;const ql=q.trim().toLowerCase();let last=null;
+ $('plist').innerHTML=PEOPLE.slice().sort((a,b)=>a.span[0]-b.span[0]).filter(pp=>(!pTag||pp.k===pTag)&&(!ql||pp.en.toLowerCase().includes(ql)||pp.zh.includes(ql)||(tt(pp.title)||'').toLowerCase().includes(ql))).map(pp=>{const e=eraOf(pp.span[0]);const hd=e&&e!==last&&!ql&&!pTag?(last=e,`<div class="ths">${esc(e.n[lang])}</div>`):'';return hd+`<div class="th" data-p="${esc(pp.en)}" role="button"><i style="--c:var(--k-${pp.k})"></i><b>${esc(lang==='zh'?pp.zh:pp.en)}</b><span class="tg" style="--c:var(--k-${pp.k})">${esc(KINDS[pp.k]?KINDS[pp.k][lang]||KINDS[pp.k].en:pp.k)}</span><small>${esc(fy(pp.span[0]))}–${esc(fy(pp.span[1]))}</small></div>`}).join('');
  $('plist').querySelectorAll('.th').forEach(d=>d.onclick=()=>{$('pmenu').hidden=true;closeMenu();openRef({t:'person',id:d.dataset.p})})}
 $('b-people').onclick=e=>{e.stopPropagation();$('thmenu').hidden=true;const h=$('pmenu').hidden;if(h){renderPeopleMenu($('p-q').value);$('pmenu').hidden=false;if(innerWidth>=760)$('p-q').focus()}else $('pmenu').hidden=true};
 $('p-show').onchange=e=>{people=e.target.checked;$('b-people').setAttribute('aria-pressed',people);render()};$('p-q').oninput=e=>renderPeopleMenu(e.target.value);$('p-q').onkeydown=e=>{if(e.key==='Escape'){$('pmenu').hidden=true}e.stopPropagation()};
@@ -823,7 +829,16 @@ document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT'||e.target.
 (async()=>{
   const[ix,phys,ev,gz,pe,sr,ti]=await Promise.all(['index','physical','events','cities','people','series','themes/index'].map(n=>fetch(`data/${n}.json`).then(r=>r.json())));THEMES=ti;
   INDEX=ix.sort((a,b)=>a.year-b.year);PHYS=phys;EVENTS=ev;GAZ=gz;PEOPLE=pe;SERIES=sr;['land','lakes','ranges','deserts'].forEach(k=>PHYS[k].forEach(f=>rewind(f.geometry)));
-  const q=new URLSearchParams(location.search);const L=q.get('lang');if(LANGS.includes(L))lang=L;
+  const q=new URLSearchParams(location.search);const L=q.get('lang');
+  const CC={zh:['CN','TW','HK','MO'],ja:['JP'],fr:['FR','BE','LU','MC','SN','CI','CM','MA','DZ','TN','HT','CD','ML','NE','BF','GN','MG','RE','QC'],de:['DE','AT','CH','LI'],es:['ES','MX','AR','CO','CL','PE','VE','EC','GT','CU','BO','DO','HN','PY','SV','NI','CR','PA','UY','PR'],it:['IT','SM','VA']};
+  const saved=LS.get('oik-lang',null);
+  if(LANGS.includes(L))lang=L;
+  else if(LANGS.includes(saved))lang=saved;
+  else{let c=null;try{c=await Promise.race([fetch('/cf.json',{cache:'no-store'}).then(r=>r.ok?r.json():null).then(j=>j&&j.country),new Promise(r=>setTimeout(()=>r(null),700))])}catch(e){}
+   let g=null;if(c)for(const k in CC)if(CC[k].includes(c))g=k;
+   if(!c){const n=(navigator.language||'en').slice(0,2).toLowerCase();if(LANGS.includes(n))g=n}
+   lang=g||'en'}
+  $('lang').value=lang;
   document.documentElement.lang=lang==='zh'?'zh-CN':lang;
   renderChrome();drawStatic();buildRelief();
   $('b-my').onclick=()=>{if($('my').hidden)renderMy();else $('my').hidden=true};$('b-about').onclick=aboutCard;

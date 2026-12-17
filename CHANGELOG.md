@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.6.0 — 2026-12-17
+
+- Three **Journeys** themes: a journey through classical music (1607–1913, 12 premieres from Mantua to the Rite of Spring), the Grand Tour (1670–1864, 12 stops from Dover to Thomas Cook), Ibn Battuta (1325–1355, 13 stops from Tangier to Timbuktu). Closes #2 and #6.
+- "Chan, Seon, Zen" is now titled "Zen".
+- People menu: category tags on each person and filter chips (politics, science, technology, thought, religion, art).
+- Logo: a T-O map (the medieval diagram of the inhabited world — Asia above, Europe and Africa below) as favicon, touch icon, web manifest and header mark.
+- Default UI language follows the visitor's country (from Cloudflare at the edge via a tiny Worker route, `/cf.json`; nothing stored), then the browser language; a manual choice is remembered.
+
 ## 0.5.0 — 2026-12-17
 
 - **Daily quiz**: five questions generated from the atlas data with a date seed (polity at a city in a year, a city's name in a year, an event's year, who was alive, which theme a stop belongs to); score, best, day streak; every answer links to the card that explains it.

@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta property="og:title" content="The Dharma Roads · Oikoumene"><meta property="og:description" content="How Buddhism left India and came back out of China: five illustrated chapters from the Oikoumene atlas."><meta property="og:image" content="https://oikoumene.space/dharma/img/chan-1.webp"><meta property="og:url" content="https://oikoumene.space/dharma/"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <title>The Dharma Roads · Oikoumene</title>
 <meta name="description" content="How Buddhism left India: five illustrated chapters from the Oikoumene atlas — Aśoka, the Silk Road, Theravāda in Southeast Asia, Chan and Zen, and the long argument with Hinduism — and how the teaching came back out of China.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+SC:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
@@ -66,7 +67,7 @@ html[data-lang=zh] h1,html[data-lang=zh] .ch h2{font-weight:600}
     <a href="#c1">I · <span data-l="en">Aśoka</span><span data-l="zh">阿育王</span></a>
     <a href="#c2">II · <span data-l="en">The Silk Road</span><span data-l="zh">丝路入华</span></a>
     <a href="#c3">III · <span data-l="en">Theravāda</span><span data-l="zh">上座部</span></a>
-    <a href="#c4">IV · <span data-l="en">Chan, Seon, Zen</span><span data-l="zh">禅的流转</span></a>
+    <a href="#c4">IV · <span data-l="en">Zen</span><span data-l="zh">禅的流转</span></a>
     <a href="#c5">V · <span data-l="en">India: the long argument</span><span data-l="zh">印度：漫长的争论</span></a>
     <a href="#c6">VI · <span data-l="en">The road back out</span><span data-l="zh">回流</span></a>
   </div>
@@ -131,7 +132,7 @@ html[data-lang=zh] h1,html[data-lang=zh] .ch h2{font-weight:600}
 
 <section class="ch" id="c4">
   <div class="num">IV · 527 – 1661</div>
-  <h2><span data-l="en">Chan, Seon, Zen</span><span data-l="zh">禅的流转</span></h2>
+  <h2><span data-l="en">Zen</span><span data-l="zh">禅的流转</span></h2>
   <p class="sub"><span data-l="en">A Chinese school of Buddhism and its passage to Korea, Vietnam and Japan</span><span data-l="zh">一个中国佛教宗派及其向朝鲜、越南、日本的传递</span></p>
   <div data-l="en">
     <p>Chan called itself "a separate transmission outside the scriptures" and then wrote more than any other school. Its founding legend is an Indian monk facing a wall at Shaolin; its founding text is the sermon of an illiterate woodcutter from the far south who won the patriarch's robe with a verse saying there was nothing to polish. The school's real history begins a generation later, when Huineng's disciple Shenhui attacked the established "Northern school" from a platform at Huatai in 732 and won: by 800 every lineage traced itself to the South and sudden awakening was orthodoxy. In the hills of Jiangxi, Mazu answered questions with shouts and Baizhang wrote the rule that a day without work is a day without food. Chan monks farmed. That is why, when Emperor Wuzong destroyed 4,600 monasteries in 845 and melted the bronze Buddhas for coin, the scholastic schools lost their libraries and never recovered, while Chan walked out of the ruins as the Buddhism of China.</p>
@@ -204,9 +205,10 @@ html[data-lang=zh] h1,html[data-lang=zh] .ch h2{font-weight:600}
 </div>
 </main>
 <script>
-(function(){const q=new URLSearchParams(location.search);let l=q.get('lang');try{l=l||localStorage.getItem('oik-lang')}catch(e){}
- if(l!=='zh')l='en';const set=v=>{document.documentElement.setAttribute('data-lang',v);document.documentElement.lang=v==='zh'?'zh-CN':'en';document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===v));document.querySelectorAll('a.open').forEach(a=>{a.href=a.href.replace(/([?&])lang=\w+/,'$1')+(v==='zh'?'&lang=zh':'')});try{localStorage.setItem('oik-lang',v)}catch(e){}};
- set(l);document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>set(b.dataset.set));})();
+(async function(){const q=new URLSearchParams(location.search);let l=q.get('lang');try{l=l||JSON.parse(localStorage.getItem('oik-lang'))}catch(e){}
+ if(!l){try{const j=await Promise.race([fetch('/cf.json',{cache:'no-store'}).then(r=>r.json()),new Promise(r=>setTimeout(()=>r(null),700))]);if(j&&['CN','TW','HK','MO'].includes(j.country))l='zh'}catch(e){}if(!l&&(navigator.language||'').startsWith('zh'))l='zh'}
+ if(l!=='zh')l='en';const set=v=>{document.documentElement.setAttribute('data-lang',v);document.documentElement.lang=v==='zh'?'zh-CN':'en';document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===v));document.querySelectorAll('a.open').forEach(a=>{a.href=a.href.replace(/([?&])lang=\w+/,'$1')+(v==='zh'?'&lang=zh':'')});};
+ set(l);document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{set(b.dataset.set);try{localStorage.setItem('oik-lang',JSON.stringify(b.dataset.set))}catch(e){}});})();
 </script>
 </body>
 </html>
