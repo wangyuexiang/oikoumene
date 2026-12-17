@@ -4,6 +4,7 @@
 
 - **My atlas**: save any card with ☆; a panel shows progress (people, cities, events, each theme's stops), saved and recent items; export/import JSON. Browser-local only.
 - **Life playback**: ▶ on a person's card animates their life trace place by place, with a clickable life strip; `?person=Name&play=1`.
+- **People** is now a searchable menu grouped by era (the marker toggle lives inside it); the About card follows the UI language.
 - **About** card on first visit and behind ?; author credit in the footer; `<noscript>` summary.
 - **Crawlable pages**: `scripts/build_pages.py` writes `/p/` (230 plain pages for themes, people, cities, slices with JSON-LD), `llms.txt`, `robots.txt`, `sitemap.xml`; `skills/oikoumene/SKILL.md` for AI agents.
 
