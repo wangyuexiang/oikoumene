@@ -29,7 +29,7 @@ It is a static site. One HTML file, a folder of JSON, [d3-geo](https://github.co
 | **People** | 62 figures shown where they lived during the current slice. Each has a biography and a *Trace life* button that draws their movements: Alexander to the Indus, Xuanzang to Nalanda, Ibn Battuta to Hangzhou. |
 | **Events** | 168 events in six colour-coded categories: politics, science, technology, thought, religion, art. They appear on the map, on the timeline, and in a chronicle column grouped by era. |
 | **Life playback** | ▶ on a person's card walks the map through their life, place by place; the strip under the biography jumps to any stop. `?person=Name&play=1` links to it. |
-| **My atlas** | ☆ on any card saves it; the panel shows what you have explored (people, cities, events, every theme's stops), saved and recent items, with export/import as JSON. Stored in your browser only. |
+| **My atlas** | ☆ on any card saves it; the panel shows what you have explored (people, cities, events, every theme's stops), saved and recent items, with export/import as JSON. A **daily quiz** (five questions generated from the data, same for everyone that day), eight **badges** and a **share card** image. Stored in your browser only. |
 | **Tour** | One button flies through every period and lands on its defining event. |
 | **Population & GDP** | Two toggles under the timeline draw world population and world GDP (log scale) across the era bands, so the Black Death dip and the post-1800 hockey stick sit right under the borders. Sources in `data/series.json`. |
 | **Languages** | English, French, German, Italian, Spanish, Chinese, Japanese. Every card links to Wikipedia. |

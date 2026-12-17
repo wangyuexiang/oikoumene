@@ -2,6 +2,9 @@
 
 ## 0.5.0 — 2026-12-17
 
+- **Daily quiz**: five questions generated from the atlas data with a date seed (polity at a city in a year, a city's name in a year, an event's year, who was alive, which theme a stop belongs to); score, best, day streak; every answer links to the card that explains it.
+- **Badges**: eight, three tiers each, computed from what you have opened (Geographer, Chronicler, Philosopher, Historian, Pilgrim, Strategist, Scholar, Streak).
+- **Share card**: a 1200×630 image of your progress and badges, drawn on canvas, saved locally or shared via the system share sheet.
 - **My atlas**: save any card with ☆; a panel shows progress (people, cities, events, each theme's stops), saved and recent items; export/import JSON. Browser-local only.
 - **Life playback**: ▶ on a person's card animates their life trace place by place, with a clickable life strip; `?person=Name&play=1`.
 - **People** is now a searchable menu grouped by era (the marker toggle lives inside it); the About card follows the UI language.
