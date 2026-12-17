@@ -17,7 +17,7 @@ Eine statische Seite: eine HTML-Datei, ein Ordner JSON, [d3-geo](https://github.
 | **Grenzen** | 30 Schnitte zwischen 500 v. Chr. und 1945, dem Ende des Zweiten Weltkriegs. Die beiden Schnitte des 20. Jahrhunderts (1920, 1945) zeigen die faktische Kontrolle während Bürgerkriegen und Besatzungen, so wie der Quelldatensatz sie zeichnet, mit einem Hinweis auf der Schnittkarte. Der vorige Schnitt bleibt gestrichelt sichtbar, so dass Gewinne und Verluste auf einen Blick erkennbar sind. |
 | **Relief** | Schummerung, Flüsse, Seen, Gebirge, Wüsten und Gipfel unter allem — ein Reich liegt auf den Bergen und Wüsten, die es geformt haben. |
 | **Städte** | 128 Städte mit allen Namen, die sie je trugen, in der Schrift ihrer jeweiligen Herrscher (Byzantion → Konstantinopel → Qusṭanṭīniyya → İstanbul), ihren Hauptstadtzeiten und für die wichtigsten eine Kennzeile und eine kurze Geschichte. |
-| **Personen** | 62 Gestalten, dort gezeigt, wo sie zur gewählten Zeit lebten. Jede mit Biografie und einem *Lebensweg*-Knopf, der ihre Wege zeichnet: Alexander bis zum Indus, Xuanzang bis Nalanda, Ibn Battuta bis Hangzhou. |
+| **Personen** | 74 Gestalten, dort gezeigt, wo sie zur gewählten Zeit lebten. Jede mit Biografie und einem *Lebensweg*-Knopf, der ihre Wege zeichnet: Alexander bis zum Indus, Xuanzang bis Nalanda, Ibn Battuta bis Hangzhou. |
 | **Ereignisse** | 168 Ereignisse in sechs farbcodierten Kategorien: Politik, Wissenschaft, Technik, Denken, Religion, Kunst. Auf der Karte, auf der Zeitleiste und in einer nach Epochen gegliederten Chronik. |
 | **Rundgang** | Ein Knopf fliegt durch jede Epoche und landet auf ihrem Schlüsselereignis. |
 | **Sprachen** | Englisch, Französisch, Deutsch, Italienisch, Spanisch, Chinesisch. Jede Karte verlinkt auf Wikipedia. |

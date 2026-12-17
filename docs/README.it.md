@@ -17,7 +17,7 @@ Un sito statico: un file HTML, una cartella di JSON, [d3-geo](https://github.com
 | **Confini** | 30 sezioni tra il 500 a.C. e il 1945, fine della Seconda guerra mondiale. Le due sezioni del Novecento (1920, 1945) mostrano il controllo di fatto durante guerre civili e occupazioni, così come le disegna il dataset di origine, con un avviso sulla scheda della sezione. La sezione precedente resta tratteggiata, così guadagni e perdite si vedono a colpo d'occhio. |
 | **Rilievo** | Ombreggiatura del terreno, fiumi, laghi, catene, deserti e cime sotto tutto il resto: un impero poggia sulle montagne e sui deserti che lo hanno plasmato. |
 | **Città** | 128 città con tutti i nomi che hanno portato, nella scrittura di chi le governava (Byzantion → Costantinopoli → Qusṭanṭīniyya → İstanbul), i periodi da capitale e, per le principali, un motto e una breve storia. |
-| **Personaggi** | 62 figure, mostrate dove vivevano nell'anno scelto. Ognuna ha una biografia e un pulsante *Percorso di vita* che ne traccia gli spostamenti: Alessandro fino all'Indo, Xuanzang fino a Nālandā, Ibn Battuta fino a Hangzhou. |
+| **Personaggi** | 74 figure, mostrate dove vivevano nell'anno scelto. Ognuna ha una biografia e un pulsante *Percorso di vita* che ne traccia gli spostamenti: Alessandro fino all'Indo, Xuanzang fino a Nālandā, Ibn Battuta fino a Hangzhou. |
 | **Eventi** | 168 eventi in sei categorie colorate: politica, scienza, tecnologia, pensiero, religione, arte. Sulla mappa, sulla linea del tempo e in una cronaca ordinata per epoca. |
 | **Visita guidata** | Un pulsante sorvola ogni epoca e si ferma sul suo evento chiave. |
 | **Lingue** | Inglese, francese, tedesco, italiano, spagnolo, cinese. Ogni scheda rimanda a Wikipedia. |

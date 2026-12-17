@@ -1,6 +1,6 @@
 # Oikoumene · The Old World through time
 
-> An open, static historical atlas of Eurasia and North Africa, 500 BCE–1945: 30 border slices, 128 cities with their names through time, 62 people with life traces, 168 dated events in six categories, and nine walkable themes. Seven UI languages (en, zh, fr, de, es, it, ja); content in English and Chinese. Built by Yuexiang with Claude; MIT code, CC BY 4.0 data. No backend, no tracking.
+> An open, static historical atlas of Eurasia and North Africa, 500 BCE–1945: 30 border slices, 128 cities with their names through time, 74 people with life traces, 168 dated events in six categories, and nine walkable themes. Seven UI languages (en, zh, fr, de, es, it, ja); content in English and Chinese. Built by Yuexiang with Claude; MIT code, CC BY 4.0 data. No backend, no tracking.
 
 ## How to cite or link
 
