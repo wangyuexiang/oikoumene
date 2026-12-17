@@ -389,6 +389,14 @@ footer{grid-area:tl;border-top:1px solid var(--rule);background:var(--panel-soli
   footer{gap:4px 6px;padding-top:4px}
   #yrbox{gap:6px}
 }
+
+.shrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:8px 0 0}.shrow>span{font:11px var(--mono);color:var(--ink-soft);min-width:3.5em}
+.shc{display:inline-flex;align-items:center;gap:5px}.shc[aria-pressed=true]{background:var(--ink);color:var(--panel-solid)}.shc i{width:12px;height:12px;border-radius:50%;background:var(--sw);border:1px solid var(--rule)}
+.shimg{display:block;width:100%;max-height:52vh;object-fit:contain;border:1px solid var(--rule);margin:10px 0 4px;cursor:zoom-in;background:var(--rule)}
+.shhint{color:var(--ink-soft);font-size:11px;margin-bottom:8px}
+#lightbox{position:fixed;inset:0;z-index:60;background:rgba(10,8,6,.88);display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));cursor:zoom-out}
+#lightbox[hidden]{display:none}#lightbox img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+#lightbox button{position:absolute;top:max(10px,env(safe-area-inset-top,0px));right:max(10px,env(safe-area-inset-right,0px));width:44px;height:44px;border-radius:22px;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:24px;cursor:pointer}
 @media (prefers-reduced-motion:reduce){.layer,.pol,#side{transition:none}.jr path.draw{animation:none;stroke-dashoffset:0}.jr circle.pulse{animation:none}}
 </style>
 </head>
@@ -754,23 +762,51 @@ function showQ(){const t=T[lang],q=QUIZ[qi];$('quiz').innerHTML=`<div class="sm"
 function finishQuiz(){const st=LS.get('oik-quiz',{days:[]});st.days=(st.days||[]).filter(d=>d.d!==todayKey());st.days.push({d:todayKey(),s:qs});st.best=Math.max(st.best||0,qs);LS.set('oik-quiz',st);showQuizEnd(qs,false)}
 function showQuizEnd(score,already){const t=T[lang],st=LS.get('oik-quiz',{days:[]});$('quiz').innerHTML=`<div class="sm" style="font-family:var(--mono);color:var(--ink-soft)">${esc(todayKey())}${already?' · '+esc(t.qAgain):''}</div><div class="big">${score} <small style="font-size:14px;font-weight:400;color:var(--ink-soft)">/ 100</small></div><div class="res">${t.qBest} ${st.best||score} · ${t.qStreak} ${quizStreak()}</div><div class="btns"><button class="sm" id="q-share">${t.share}</button><button class="sm" id="q-back">‹ ${t.my}</button></div>`;$('q-share').onclick=shareCard;$('q-back').onclick=renderMy}
 function badgesHTML(){const t=T[lang];return `<h4>${t.badges}</h4><div class="bd">`+BADGES.map(b=>{const{v,t:tier}=badgeTier(b);const nm=b.n[lang]||b.n.en;const next=b.tiers[Math.min(tier,b.tiers.length-1)];return `<div class="${tier?'on':''}" title="${esc(nm)} · ${v}/${next}"><b>${b.g}</b>${esc(nm)}${tier?' '+'I'.repeat(Math.min(tier,3)).replace('III','III'):''}<small>${v}/${next}</small></div>`}).join('')+'</div>'}
-function shareCard(){const t=T[lang];const W=1200,H=630;const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
- const cs=getComputedStyle(document.documentElement);const bg=cs.getPropertyValue('--paper').trim()||'#f4efe4',ink=cs.getPropertyValue('--ink').trim()||'#2a2420',soft=cs.getPropertyValue('--ink-soft').trim()||'#6b625a',acc=cs.getPropertyValue('--accent').trim()||'#9b3b2a',rule=cs.getPropertyValue('--rule').trim()||'#d9d0c0';
- x.fillStyle=bg;x.fillRect(0,0,W,H);x.fillStyle=acc;x.fillRect(0,0,W,8);
+const QR_HOME='1fc4f7f,1054741,174245d,174c65d,175a25d,1043241,1fd557f,000ed00,1541b12,1497dc1,1acd427,0024b12,1bd59cb,009b9c9,16cb427,0935f52,17eebf8,001eb1b,1fccf5b,1046d19,17519fb,174383c,175f311,1049d5a,1fd77a3'.split(',').map(h=>parseInt(h,16).toString(2).padStart(25,'0'));
+const SH_STY={paper:{n:{en:'Parchment',zh:'宣紙',ja:'和紙',fr:'Parchemin',de:'Pergament',es:'Pergamino',it:'Pergamena'},bg:'#f4efe4',ink:'#2a2420',soft:'#6b625a',acc:'#9b3b2a',rule:'#d9d0c0',sea:'#dde3db',land:'#ebe2cd',pa:.55},
+ night:{n:{en:'Night',zh:'墨夜',ja:'夜',fr:'Nuit',de:'Nacht',es:'Noche',it:'Notte'},bg:'#16181d',ink:'#efe6d4',soft:'#a59c8c',acc:'#d9a441',rule:'#34363c',sea:'#1d232d',land:'#2e2c28',pa:.5},
+ seal:{n:{en:'Vermilion',zh:'朱印',ja:'朱印',fr:'Vermillon',de:'Zinnober',es:'Bermellón',it:'Vermiglio'},bg:'#8f2f22',ink:'#fbf3e4',soft:'#f0cdb8',acc:'#f6d28b',rule:'#ad5345',sea:'#7c281d',land:'#a3463a',pa:.42},
+ celadon:{n:{en:'Celadon',zh:'青瓷',ja:'青磁',fr:'Céladon',de:'Seladon',es:'Celadón',it:'Celadon'},bg:'#e3ebe4',ink:'#1f3a32',soft:'#4f6b62',acc:'#2f6b5a',rule:'#c5d3c8',sea:'#cfdcd4',land:'#f0f2e8',pa:.5}};
+const SH_FMT={story:{n:{en:'Phone',zh:'豎版',ja:'縦長',fr:'Portrait',de:'Hochformat',es:'Vertical',it:'Verticale'},W:1080,H:1350},square:{n:{en:'Square',zh:'方形',ja:'正方形',fr:'Carré',de:'Quadrat',es:'Cuadrado',it:'Quadrato'},W:1080,H:1080},wide:{n:{en:'Wide',zh:'橫版',ja:'横長',fr:'Paysage',de:'Querformat',es:'Horizontal',it:'Orizzontale'},W:1200,H:630}};
+const SH_L={style:{en:'Style',zh:'風格',ja:'スタイル',fr:'Style',de:'Stil',es:'Estilo',it:'Stile'},fmt:{en:'Format',zh:'尺寸',ja:'サイズ',fr:'Format',de:'Format',es:'Formato',it:'Formato'},zoom:{en:'Tap to enlarge',zh:'點擊放大',ja:'タップで拡大',fr:'Toucher pour agrandir',de:'Tippen zum Vergrößern',es:'Toca para ampliar',it:'Tocca per ingrandire'},hold:{en:'On a phone, long-press the image to save it.',zh:'手機上可長按圖片保存。',ja:'スマホでは画像を長押しして保存できます。',fr:'Sur téléphone, appui long sur l’image pour l’enregistrer.',de:'Auf dem Handy: Bild lange drücken zum Speichern.',es:'En el móvil, mantén pulsada la imagen para guardarla.',it:'Sul telefono, tieni premuta l’immagine per salvarla.'},copy:{en:'Copy link',zh:'複製連結',ja:'リンクをコピー',fr:'Copier le lien',de:'Link kopieren',es:'Copiar enlace',it:'Copia link'},copied:{en:'Link copied',zh:'已複製',ja:'コピーしました',fr:'Lien copié',de:'Kopiert',es:'Copiado',it:'Copiato'},scan:{en:'Scan to open the atlas',zh:'掃碼打開地圖',ja:'読み取って地図を開く',fr:'Scannez pour ouvrir l’atlas',de:'Scannen, um den Atlas zu öffnen',es:'Escanea para abrir el atlas',it:'Scansiona per aprire l’atlante'}};
+const shL=k=>SH_L[k][lang]||SH_L[k].en;const SITE='https://oikoumene.space';
+function drawShare(sty,fmt){const t=T[lang],S=SH_STY[sty],{W,H}=SH_FMT[fmt];const cv=document.createElement('canvas');cv.width=W;cv.height=H;const x=cv.getContext('2d');
  const F=(sz,w='400')=>`${w} ${sz}px "EB Garamond","Noto Serif TC",Georgia,serif`,M=sz=>`${sz}px "IBM Plex Mono",ui-monospace,Menlo,monospace`;
- x.fillStyle=ink;x.font=F(56,'600');x.fillText('Oikoumene',64,110);x.fillStyle=soft;x.font=F(26);x.fillText(t.sub,64,150);
- x.fillStyle=acc;x.font=M(16);x.fillText((t.my+' · '+todayKey()).toUpperCase(),64,196);
+ const P0=64,wide=fmt==='wide';x.fillStyle=S.bg;x.fillRect(0,0,W,H);x.fillStyle=S.acc;x.fillRect(0,0,W,8);
+ // header
+ x.fillStyle=S.ink;x.font=F(wide?56:64,'600');x.fillText('Oikoumene',P0,wide?110:126);x.fillStyle=S.soft;x.font=F(wide?26:30);x.fillText(t.sub,P0,wide?150:172);
+ x.fillStyle=S.acc;x.font=M(wide?16:18);x.fillText((t.my+' · '+todayKey()).toUpperCase(),P0,wide?190:214);
+ // map panel
+ const mp=wide?{x:660,y:64,w:476,h:360}:fmt==='story'?{x:P0,y:250,w:W-2*P0,h:560}:{x:P0,y:244,w:W-2*P0,h:360};
+ x.save();x.beginPath();x.rect(mp.x,mp.y,mp.w,mp.h);x.clip();x.fillStyle=S.sea;x.fillRect(mp.x,mp.y,mp.w,mp.h);
+ const sc=Math.max(mp.w/1000,mp.h/480),fx=Math.min(1000,Math.max(0,(wide?520:470)-mp.w/sc/2)),fyy=350-mp.h/sc/2;x.translate(mp.x-fx*sc,mp.y-fyy*sc);x.scale(sc,sc);
+ try{x.fillStyle=S.land;PHYS.land.forEach(f=>x.fill(new Path2D(path(f.geometry))));const d=cache[INDEX[idx].file];if(d){x.globalAlpha=S.pa;d.features.forEach(f=>{const nmn=f.properties.en||'';if(!nmn||!f.geometry)return;x.fillStyle=tint(nmn);x.fill(new Path2D(path(f.geometry)))});x.globalAlpha=1;x.strokeStyle=S.soft;x.lineWidth=.6/sc*1.2;d.features.forEach(f=>{if(f.geometry)x.stroke(new Path2D(path(f.geometry)))})}}catch(e){}
+ x.restore();x.strokeStyle=S.rule;x.lineWidth=2;x.strokeRect(mp.x,mp.y,mp.w,mp.h);
+ const e=INDEX[idx];if(e){const lbl=fy(e.year)+(eraOf(e.year)?' · '+eraOf(e.year).n[lang]:'');x.font=M(wide?15:18);const tw=x.measureText(lbl).width;x.fillStyle=S.bg;x.globalAlpha=.88;x.fillRect(mp.x+12,mp.y+mp.h-(wide?38:46),tw+24,wide?28:34);x.globalAlpha=1;x.fillStyle=S.ink;x.fillText(lbl,mp.x+24,mp.y+mp.h-(wide?19:23))}
+ // stats
  const st=LS.get('oik-quiz',{days:[]});const rows=[[t.people,cntSeen('person:'),PEOPLE.length],[t.cities,cntSeen('city:'),GAZ.length],[{en:'Events',zh:'事件',ja:'出来事',fr:'Événements',de:'Ereignisse',es:'Eventos',it:'Eventi'}[lang]||'Events',cntSeen('event:'),EVENTS.length],[t.themes,cntSeen('stop:'),THEMES.reduce((a,b)=>a+(b.n||0),0)]];
- rows.forEach((r,i)=>{const y=250+i*58;x.fillStyle=ink;x.font=F(26);x.fillText(r[0],64,y);x.fillStyle=rule;x.fillRect(300,y-14,420,10);x.fillStyle=acc;x.fillRect(300,y-14,Math.min(420,420*r[1]/Math.max(1,r[2])),10);x.fillStyle=soft;x.font=M(18);x.fillText(`${r[1]} / ${r[2]}`,736,y)});
- const got=BADGES.map(b=>({b,...badgeTier(b)})).filter(z=>z.t>0);x.fillStyle=soft;x.font=M(15);x.fillText(t.badges.toUpperCase(),64,500);
- got.slice(0,8).forEach((z,i)=>{const bx=64+i*130;x.font='40px serif';x.fillText(z.b.g,bx,556);x.fillStyle=ink;x.font=F(20);x.fillText((z.b.n[lang]||z.b.n.en)+' '+'I'.repeat(z.t),bx,588);x.fillStyle=soft});
- if(!got.length){x.fillStyle=soft;x.font=F(22);x.fillText('—',64,556)}
- if(st.best){x.fillStyle=ink;x.font=F(22);x.textAlign='right';x.fillText(`${t.quiz} · ${t.qBest} ${st.best} · ${t.qStreak} ${quizStreak()}`,W-64,196);x.textAlign='left'}
+ const sy=wide?250:mp.y+mp.h+(fmt==='story'?70:56),gap=wide?52:(fmt==='story'?60:50),lx=wide?P0+170:P0+240,bw=wide?250:W-2*P0-240-130;
+ rows.forEach((r,i)=>{const y=sy+i*gap;x.fillStyle=S.ink;x.font=F(wide?24:28);x.fillText(r[0],P0,y);x.fillStyle=S.rule;x.fillRect(lx,y-14,bw,10);x.fillStyle=S.acc;x.fillRect(lx,y-14,Math.min(bw,bw*r[1]/Math.max(1,r[2])),10);x.fillStyle=S.soft;x.font=M(wide?17:20);x.fillText(`${r[1]} / ${r[2]}`,lx+bw+16,y)});
+ // QR + badges row
+ const qs=wide?132:fmt==='story'?176:150,qx=W-P0-qs,qy=H-P0-qs-(wide?0:10);
+ x.fillStyle='#fffdf7';x.fillRect(qx,qy,qs,qs);const n=25,cell=Math.floor((qs-12)/n),off=Math.round((qs-cell*n)/2);x.fillStyle='#1a1714';QR_HOME.forEach((row,ry)=>{for(let cx2=0;cx2<n;cx2++)if(row[cx2]==='1')x.fillRect(qx+off+cx2*cell,qy+off+ry*cell,cell,cell)});
+ x.fillStyle=S.soft;x.font=M(wide?13:16);x.textAlign='right';x.fillText(shL('scan'),qx-16,qy+qs-28);x.fillStyle=S.ink;x.font=M(wide?16:20);x.fillText('oikoumene.space',qx-16,qy+qs-4);x.textAlign='left';
+ const by=wide?H-P0-52:qy+(fmt==='story'?40:30);const got=BADGES.map(b=>({b,...badgeTier(b)})).filter(z=>z.t>0);x.fillStyle=S.soft;x.font=M(wide?14:16);x.fillText(t.badges.toUpperCase(),P0,by-(wide?34:44));
+ const bwid=wide?118:132,maxB=Math.max(1,Math.floor((qx-40-P0)/bwid));got.slice(0,maxB).forEach((z,i)=>{const bx=P0+i*bwid;x.fillStyle=S.ink;x.font=(wide?34:40)+'px serif';x.fillText(z.b.g,bx,by+8);x.font=F(wide?18:20);x.fillText((z.b.n[lang]||z.b.n.en)+' '+'I'.repeat(z.t),bx,by+(wide?36:44))});
+ if(!got.length){x.fillStyle=S.soft;x.font=F(22);x.fillText('—',P0,by+8)}
+ if(st.best){x.fillStyle=S.soft;x.font=M(wide?15:17);x.fillText(`${t.quiz} · ${t.qBest} ${st.best} · ${t.qStreak} ${quizStreak()}`,P0,wide?218:236)}
  // seal
- x.save();x.translate(W-150,330);x.rotate(-.12);x.strokeStyle=acc;x.lineWidth=5;x.beginPath();x.arc(0,0,78,0,Math.PI*2);x.stroke();x.beginPath();x.arc(0,0,66,0,Math.PI*2);x.stroke();x.fillStyle=acc;x.textAlign='center';x.font=F(30,'600');x.fillText('寰宇',0,-6);x.fillText('時序',0,30);x.restore();
- x.fillStyle=soft;x.font=M(16);x.textAlign='right';x.fillText(location.host+location.pathname.replace(/index\.html$/,''),W-64,H-40);x.textAlign='left';
- const url=cv.toDataURL('image/png');const w=$('my-b');w.innerHTML=`<div class="sm" style="color:var(--ink-soft)">${esc(t.shareT)}</div><img src="${url}" style="width:100%;border:1px solid var(--rule);margin:8px 0" alt=""><div class="btns"><a class="sm" id="sh-dl" href="${url}" download="oikoumene-my-atlas.png" style="text-decoration:none;display:inline-flex;align-items:center">${t.save}</a><button class="sm" id="sh-back">‹ ${t.my}</button></div>`;$('sh-back').onclick=renderMy;
- if(navigator.share&&navigator.canShare){cv.toBlob(bl=>{const f=new File([bl],'oikoumene.png',{type:'image/png'});if(navigator.canShare({files:[f]})){const b=document.createElement('button');b.className='sm';b.textContent=t.share;b.onclick=()=>navigator.share({files:[f],title:'Oikoumene'}).catch(()=>{});w.querySelector('.btns').prepend(b)}})}}
+ if(!wide){x.save();x.translate(W-P0-70,150);x.rotate(-.12);x.strokeStyle=S.acc;x.lineWidth=4;x.beginPath();x.arc(0,0,58,0,Math.PI*2);x.stroke();x.beginPath();x.arc(0,0,49,0,Math.PI*2);x.stroke();x.fillStyle=S.acc;x.textAlign='center';x.font=F(24,'600');x.fillText('寰宇',0,-4);x.fillText('時序',0,24);x.restore()}
+ return cv}
+function lightbox(src){let lb=$('lightbox');if(!lb){lb=document.createElement('div');lb.id='lightbox';lb.setAttribute('role','dialog');document.body.appendChild(lb);lb.onclick=()=>lb.hidden=true;document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.hidden=true})}lb.innerHTML=`<img src="${src}" alt=""><button type="button" aria-label="${esc(CLOSE_L[lang]||'Close')}">×</button>`;lb.hidden=false}
+function shareCard(){const t=T[lang],pref=LS.get('oik-share',{s:'paper',f:matchMedia('(max-width:759px)').matches?'story':'wide'});const sty=SH_STY[pref.s]?pref.s:'paper',fmt=SH_FMT[pref.f]?pref.f:'wide';
+ const cv=drawShare(sty,fmt);const url=cv.toDataURL('image/png');const w=$('my-b');
+ const chips=(o,cur,k)=>Object.keys(o).map(id=>`<button class="sm shc" data-${k}="${id}" aria-pressed="${id===cur}"${k==='s'?` style="--sw:${o[id].bg}"`:''}>${k==='s'?'<i></i>':''}${esc(o[id].n[lang]||o[id].n.en)}</button>`).join('');
+ w.innerHTML=`<div class="sm" style="color:var(--ink-soft)">${esc(t.shareT)}</div><div class="shrow"><span>${shL('style')}</span>${chips(SH_STY,sty,'s')}</div><div class="shrow"><span>${shL('fmt')}</span>${chips(SH_FMT,fmt,'f')}</div><img id="sh-img" src="${url}" class="shimg" alt="" title="${esc(shL('zoom'))}"><div class="sm shhint">${esc(shL('zoom'))}${matchMedia('(pointer:coarse)').matches?' · '+esc(shL('hold')):''}</div><div class="btns"><a class="sm" id="sh-dl" href="${url}" download="oikoumene-${sty}-${fmt}.png" style="text-decoration:none;display:inline-flex;align-items:center">${t.save}</a><button class="sm" id="sh-copy">${esc(shL('copy'))}</button><button class="sm" id="sh-back">‹ ${t.my}</button></div>`;
+ $('sh-back').onclick=renderMy;$('sh-img').onclick=()=>lightbox(url);
+ w.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{LS.set('oik-share',{s:b.dataset.s,f:fmt});shareCard()});w.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{LS.set('oik-share',{s:sty,f:b.dataset.f});shareCard()});
+ $('sh-copy').onclick=async()=>{try{await navigator.clipboard.writeText(SITE);$('sh-copy').textContent=shL('copied')}catch(e){prompt('',SITE)}};
+ if(navigator.share){cv.toBlob(bl=>{const f=new File([bl],`oikoumene-${fmt}.png`,{type:'image/png'});const withFile=navigator.canShare&&navigator.canShare({files:[f]});const b=document.createElement('button');b.className='sm';b.style.fontWeight='600';b.textContent=t.share;b.onclick=()=>navigator.share(withFile?{files:[f],title:'Oikoumene',text:SITE}:{title:'Oikoumene',text:t.sub,url:SITE}).catch(()=>{});w.querySelector('.btns').prepend(b)})}}
 function renderMy(){const t=T[lang],m=$('my');$('my-t').textContent=t.my;const cnt=pre=>Object.keys(SEEN).filter(k=>k.startsWith(pre)).length;
  const bar=(label,a,b)=>`<div class="bar">${esc(label)}<i><b style="width:${b?Math.min(100,a/b*100).toFixed(0):0}%"></b></i><span>${a}/${b}</span></div>`;
  let h=`<div class="top"><button class="sm" id="my-quiz">${t.quiz}</button><button class="sm" id="my-share">${t.share}</button></div>`+badgesHTML()+`<h4>${t.progress}</h4>`+bar(t.people,cnt('person:'),PEOPLE.length)+bar(t.cities,cnt('city:'),GAZ.length)+bar({en:'Events',zh:'事件',ja:'出来事',fr:'Événements',de:'Ereignisse',es:'Eventos',it:'Eventi'}[lang]||'Events',cnt('event:'),EVENTS.length);
