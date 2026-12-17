@@ -273,3 +273,7 @@ ZH = {
  '(Russian and Japanese claim)':'俄日爭議地',
  'Hövsgöl Nuur':'庫蘇古爾湖',
 }
+
+# filled 2026-12 (labels that had no Chinese name)
+ZH_ADD = {'Đại Việt': '大越', 'Chauhans': '喬漢王朝', 'Satavahanihara': '百乘王朝', 'Yamato': '大和', 'Zhou states': '周諸侯國', 'Tungus': '通古斯諸部', 'Malaysian Islamic states': '馬來伊斯蘭諸邦', 'Bidar': '比德爾', 'Thai Kingdoms': '泰人諸國', 'Kanauj': '曲女城', 'Kamarupa': '迦摩縷波', 'Yue': '越', 'Fivizzano': '菲維扎諾', 'Western Gangas': '西恆伽王朝', 'Luva': '盧瓦', 'minor Hindu and Buddhist kingdoms': '印度教與佛教小國', 'Yayoi': '彌生', 'Shaskanka': '設賞迦', 'Tokugawa shogunate': '德川幕府', 'Arakan (Indian princely state)': '阿拉干', 'Gondwana': '貢德瓦納', 'Berar': '貝拉爾', 'Kadambas': '迦陀姆波王朝', 'Vishnu-Kundins': '毗濕奴昆丁王朝', 'Lavo': '羅斛', 'Haripunjaya': '哈里奔猜', 'Sotho': '索托', 'Circars': '北瑟加爾', 'Ambur': '安布爾', 'Kanara': '卡納拉', 'Carnatic': '卡納蒂克', 'Gooty': '古蒂', 'Bundelkhand': '本德爾坎德', 'Saylan': '錫蘭', 'Kasi': '迦尸', 'Pancala': '般遮羅', 'Vatsa': '跋蹉', 'Malla': '末羅', 'Surasena': '蘇羅娑', 'Sultanate of Zanzibar': '桑給巴爾蘇丹國', 'Sultanate of Utetera': '烏特特拉蘇丹國', 'Lagos': '拉各斯', 'Cotonou': '科托努', 'Accra': '阿克拉', 'Ato trading confederacy': '阿托貿易聯盟', 'Spanish Guinea': '西屬幾內亞', 'Calabar': '卡拉巴爾', 'Opobo': '奧波博', 'Harapunchai': '哈里奔猜', 'Taiwanese Tribes': '臺灣原住民諸部', 'Tungusic Tribes': '通古斯諸部', 'Lambakannas': '蘭巴甘納王朝', 'Vengi': '文吉', 'Banas': '巴納王朝', 'Somvamsis': '月族王朝', 'Paramas': '波羅摩羅王朝', 'Chandellas': '旃德拉王朝', 'Klachuris': '迦羅朱利王朝', 'Lopburi Kingdom': '華富里王國'}
+for _k,_v in ZH_ADD.items(): ZH.setdefault(_k,_v)

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.1 — 2026-12-17
+
+- **Mobile and foldables**: the map's drawing area now follows the screen's shape. Portrait phones, folded and unfolded Galaxy Folds and upright tablets start closer in on Europe → India instead of a thin strip between empty sea; pinch out to see the whole map, and panning works at every zoom. Pointer, pinch and wheel maths were corrected for the new viewBox.
+- Phone footer is one timeline plus one control row (171 → 111 px); Population / GDP moved into the layers drawer. On 760–1099 px screens (Fold open in landscape, iPad mini landscape) header tools go into the drawer instead of running off-screen. Below 360 px the wordmark hides so search keeps its room. Minor year ticks hide below 1200 px.
+- Category chips at the top have an All / None toggle.
+- People tags: Politics is split into Rulers (帝王, 20), Generals & statesmen (將相, 3) and Travellers (旅行家, 3).
+- Fixed: 59 polities had no Chinese name and showed in English in the Chinese UI (e.g. Zhou states → 周諸侯國, Đại Việt → 大越, Yamato → 大和); names added to the data and to `scripts/names.py`.
+- Fixed: data files are fetched with a version query (`DV` in `index.html`), so a new release is not mixed with day-old cached JSON.
+
 ## 0.6.0 — 2026-12-17
 
 - **Chinese is now Traditional (繁體中文)** throughout: UI strings, polity, city, people, event and theme texts, the Dharma Roads essay, the Chinese README and THEMES, and the name dictionary in `scripts/names.py` so rebuilt slices stay Traditional (OpenCC s2tw, character-level; Japanese untouched). Fonts switched to Noto Serif TC; zh Wikipedia links open the zh-tw variant.

@@ -62,6 +62,10 @@ python3 scripts/build_physical.py ne public/data
 
 `scripts/names.py` holds spelling normalisation and the Chinese dictionary for polity names; the build prints any name still missing a translation.
 
+## Releasing data changes
+
+Data under `public/data/` is cached by browsers for a day. When you change any JSON there, bump `const DV='?v=YYYYMMDD'` in `public/index.html` so visitors get the new files with the new page.
+
 ## Languages
 
 UI strings live in the `T` object in `index.html`. Content fields are `zh` and `en`; the other UI languages fall back to English for content. A French, German or Spanish `desc` is welcome — add it as `"fr": "…"` next to `zh`/`en` and the card will use it.
