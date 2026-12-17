@@ -38,7 +38,7 @@ Ein Thema ist eine Geschichte, in die man eintritt: Die Karte verengt sich auf i
 
 ## Schwesterprojekt
 
-Vorbild ist [江山时序 jiangshan-map](https://github.com/DeanChensj/jiangshan-map) von Dean Chen, das dasselbe für China mit handgezeichneten Grenzen leistet. Beide teilen das Bedienkonzept und die `?year=`-Linkkonvention; Ziel ist, dass Ortslinks zwischen beiden springen.
+Vorbild ist [江山時序 jiangshan-map](https://github.com/DeanChensj/jiangshan-map) von Dean Chen, das dasselbe für China mit handgezeichneten Grenzen leistet. Beide teilen das Bedienkonzept und die `?year=`-Linkkonvention; Ziel ist, dass Ortslinks zwischen beiden springen.
 
 ## Bekannte Grenzen
 

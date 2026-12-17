@@ -38,7 +38,7 @@ Un thème est une histoire dans laquelle on entre : la carte se resserre sur ses
 
 ## Projet frère
 
-Oikoumene est conçu sur le modèle de [江山时序 jiangshan-map](https://github.com/DeanChensj/jiangshan-map) de Dean Chen, qui fait de même pour la Chine avec des frontières dessinées à la main. Les deux partagent une même interaction et la convention de lien `?year=` ; l'objectif est que les liens de lieux passent de l'un à l'autre.
+Oikoumene est conçu sur le modèle de [江山時序 jiangshan-map](https://github.com/DeanChensj/jiangshan-map) de Dean Chen, qui fait de même pour la Chine avec des frontières dessinées à la main. Les deux partagent une même interaction et la convention de lien `?year=` ; l'objectif est que les liens de lieux passent de l'un à l'autre.
 
 ## Limites connues
 

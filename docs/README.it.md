@@ -38,7 +38,7 @@ Un tema è una storia in cui si entra: la mappa si restringe ai suoi anni e ai s
 
 ## Progetto gemello
 
-Oikoumene è modellato su [江山时序 jiangshan-map](https://github.com/DeanChensj/jiangshan-map) di Dean Chen, che fa lo stesso per la Cina con confini disegnati a mano. I due condividono il modello di interazione e la convenzione di link `?year=`; l'obiettivo è che i link ai luoghi saltino dall'uno all'altro.
+Oikoumene è modellato su [江山時序 jiangshan-map](https://github.com/DeanChensj/jiangshan-map) di Dean Chen, che fa lo stesso per la Cina con confini disegnati a mano. I due condividono il modello di interazione e la convenzione di link `?year=`; l'obiettivo è che i link ai luoghi saltino dall'uno all'altro.
 
 ## Limiti noti
 

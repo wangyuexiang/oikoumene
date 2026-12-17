@@ -2,6 +2,8 @@
 
 ## 0.6.0 — 2026-12-17
 
+- **Chinese is now Traditional (繁體中文)** throughout: UI strings, polity, city, people, event and theme texts, the Dharma Roads essay, the Chinese README and THEMES, and the name dictionary in `scripts/names.py` so rebuilt slices stay Traditional (OpenCC s2tw, character-level; Japanese untouched). Fonts switched to Noto Serif TC; zh Wikipedia links open the zh-tw variant.
+- Themes menu: tag chips with counts and a tag filter; each theme lists its tags.
 - Three **Journeys** themes: a journey through classical music (1607–1913, 12 premieres from Mantua to the Rite of Spring), the Grand Tour (1670–1864, 12 stops from Dover to Thomas Cook), Ibn Battuta (1325–1355, 13 stops from Tangier to Timbuktu). Closes #2 and #6.
 - "Chan, Seon, Zen" is now titled "Zen".
 - People menu: category tags on each person and filter chips (politics, science, technology, thought, religion, art).

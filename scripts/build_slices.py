@@ -11,9 +11,9 @@ OCC={"1920","1945"}
 NORM20={"Pakistan":"India","Bangladesh":"India","Bengal":"India"}   # partition came in 1947; the basemap already splits it
 # Per-slice caveats shown in the phase card. The 20th-century basemaps record de facto control, not sovereignty.
 NOTES={1920:{"en":"Interwar snapshot. The dataset divides the former Qing lands into the warlord-era Republic, Manchuria, Xinjiang, Tibet and Mongolia, and the former Russian Empire into Soviet republics and White-held regions: de facto control during civil wars, not recognised sovereignty.",
-            "zh":"战间期快照。数据集把前清疆域分为军阀时期的中华民国、满洲、新疆、西藏与外蒙古，把前俄罗斯帝国分为苏维埃各国与白军控制区：这是内战期间的实际控制范围，不是被承认的主权。"},
+            "zh":"戰間期快照。數據集把前清疆域分為軍閥時期的中華民國、滿洲、新疆、西藏與外蒙古，把前俄羅斯帝國分為蘇維埃各國與白軍控制區：這是內戰期間的實際控制範圍，不是被承認的主權。"},
        1945:{"en":"End of the Second World War. Occupation zones in Germany, Japan and Korea, Soviet-held Manchuria, Xinjiang, Tibet and Taiwan are drawn as the dataset records them: wartime de facto control, much of it changed within months. Not a statement of sovereignty.",
-            "zh":"二战结束。德国、日本的占领区，美苏分占的朝鲜，苏军进驻的满洲，以及新疆、西藏、台湾都按数据集原样绘出：这是战时的实际控制状态，数月内多有变化，不代表主权归属。"}}
+            "zh":"二戰結束。德國、日本的佔領區，美蘇分佔的朝鮮，蘇軍進駐的滿洲，以及新疆、西藏、臺灣都按數據集原樣繪出：這是戰時的實際控制狀態，數月內多有變化，不代表主權歸屬。"}}
 def rnd(c):
     if isinstance(c[0],(int,float)): return [round(c[0],3),round(c[1],3)]
     return [rnd(x) for x in c]

@@ -3,11 +3,11 @@
   "id": "alexander",
   "title": {
    "en": "Alexander and the spread of Greek thought",
-   "zh": "亚历山大与希腊思想的传播"
+   "zh": "亞歷山大與希臘思想的傳播"
   },
   "subtitle": {
    "en": "343–30 BCE · a conquest that carried a philosophy",
-   "zh": "前343–前30 · 一场带着哲学走的征服"
+   "zh": "前343–前30 · 一場帶著哲學走的征服"
   },
   "span": [
    -343,
@@ -25,11 +25,11 @@
   "id": "migrations",
   "title": {
    "en": "The Barbarian Migrations",
-   "zh": "蛮族入侵"
+   "zh": "蠻族入侵"
   },
   "subtitle": {
    "en": "375–568 · the end of the Western empire as movement",
-   "zh": "375–568 · 作为「迁徙」的西罗马终结"
+   "zh": "375–568 · 作為「遷徙」的西羅馬終結"
   },
   "span": [
    375,
@@ -50,7 +50,7 @@
   },
   "subtitle": {
    "en": "1206–1294 · one power at both ends of the map",
-   "zh": "1206–1294 · 同时握住地图两端的唯一一次"
+   "zh": "1206–1294 · 同時握住地圖兩端的唯一一次"
   },
   "span": [
    1206,
@@ -66,11 +66,11 @@
   "id": "islam",
   "title": {
    "en": "The Rise of Islam",
-   "zh": "伊斯兰的形成"
+   "zh": "伊斯蘭的形成"
   },
   "subtitle": {
    "en": "610–750 · from a cave to an empire in five generations",
-   "zh": "610–750 · 五代人之间，从山洞到帝国"
+   "zh": "610–750 · 五代人之間，從山洞到帝國"
   },
   "span": [
    610,
@@ -88,11 +88,11 @@
   "id": "music",
   "title": {
    "en": "A journey through classical music",
-   "zh": "古典音乐之旅"
+   "zh": "古典音樂之旅"
   },
   "subtitle": {
    "en": "1607–1913 · twelve premieres, from a Mantuan court to a Paris riot",
-   "zh": "1607–1913 · 十二场首演，从曼托瓦宫廷到巴黎的骚乱"
+   "zh": "1607–1913 · 十二場首演，從曼託瓦宮廷到巴黎的騷亂"
   },
   "span": [
    1607,
@@ -110,11 +110,11 @@
   "id": "grandtour",
   "title": {
    "en": "The Grand Tour",
-   "zh": "欧洲壮游"
+   "zh": "歐洲壯遊"
   },
   "subtitle": {
    "en": "1670–1864 · how young Englishmen finished their education in Italy, and how tourism began",
-   "zh": "1670–1864 · 英国青年如何在意大利完成教育，旅游业又如何由此开始"
+   "zh": "1670–1864 · 英國青年如何在意大利完成教育，旅遊業又如何由此開始"
   },
   "span": [
    1670,
@@ -133,11 +133,11 @@
   "id": "ibnbattuta",
   "title": {
    "en": "Ibn Battuta",
-   "zh": "伊本·白图泰"
+   "zh": "伊本·白圖泰"
   },
   "subtitle": {
    "en": "1325–1355 · thirty years and 117,000 kilometres across the Islamic world and beyond",
-   "zh": "1325–1355 · 三十年，十一万七千公里，穿越伊斯兰世界及更远"
+   "zh": "1325–1355 · 三十年，十一萬七千公里，穿越伊斯蘭世界及更遠"
   },
   "span": [
    1325,
@@ -155,11 +155,11 @@
   "id": "ashoka",
   "title": {
    "en": "Aśoka and the first spread",
-   "zh": "阿育王与第一次外传"
+   "zh": "阿育王與第一次外傳"
   },
   "subtitle": {
    "en": "528 BCE–150 CE · from one tree in Magadha to Ceylon, Gandhāra and the Greeks",
-   "zh": "前528–150 · 从摩揭陀的一棵树到锡兰、犍陀罗与希腊人"
+   "zh": "前528–150 · 從摩揭陀的一棵樹到錫蘭、犍陀羅與希臘人"
   },
   "span": [
    -528,
@@ -178,11 +178,11 @@
   "id": "silkroad",
   "title": {
    "en": "The Dharma on the Silk Road",
-   "zh": "丝路入华"
+   "zh": "絲路入華"
   },
   "subtitle": {
    "en": "67–753 · how an Indian teaching became Chinese, then Korean, then Japanese",
-   "zh": "67–753 · 一种印度教法如何变成中国的、朝鲜的、日本的"
+   "zh": "67–753 · 一種印度教法如何變成中國的、朝鮮的、日本的"
   },
   "span": [
    67,
@@ -201,11 +201,11 @@
   "id": "theravada",
   "title": {
    "en": "Theravāda in Southeast Asia",
-   "zh": "上座部在东南亚"
+   "zh": "上座部在東南亞"
   },
   "subtitle": {
    "en": "247 BCE–1753 · the Elders' school, from Ceylon to Burma, Siam, Cambodia and Laos",
-   "zh": "前247–1753 · 上座部，从锡兰到缅甸、暹罗、柬埔寨与老挝"
+   "zh": "前247–1753 · 上座部，從錫蘭到緬甸、暹羅、柬埔寨與老撾"
   },
   "span": [
    -247,
@@ -224,11 +224,11 @@
   "id": "chan",
   "title": {
    "en": "Zen",
-   "zh": "禅的流转"
+   "zh": "禪的流轉"
   },
   "subtitle": {
    "en": "527–1661 · a Chinese school of Buddhism and its passage to Korea, Vietnam and Japan",
-   "zh": "527–1661 · 一个中国佛教宗派及其向朝鲜、越南、日本的传递"
+   "zh": "527–1661 · 一箇中國佛教宗派及其向朝鮮、越南、日本的傳遞"
   },
   "span": [
    527,
@@ -247,11 +247,11 @@
   "id": "dharma-india",
   "title": {
    "en": "Buddhism and Hinduism in India",
-   "zh": "佛教与印度教在印度"
+   "zh": "佛教與印度教在印度"
   },
   "subtitle": {
    "en": "350–1203 · eight centuries of rivalry, borrowing and absorption, ending at Nālandā",
-   "zh": "350–1203 · 八个世纪的竞争、借用与吸收，终于那烂陀"
+   "zh": "350–1203 · 八個世紀的競爭、借用與吸收，終於那爛陀"
   },
   "span": [
    350,
