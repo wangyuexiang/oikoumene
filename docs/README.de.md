@@ -46,7 +46,7 @@ Die Grenzen stammen aus [historical-basemaps](https://github.com/aourednik/histo
 
 ## Mit Claude gebaut
 
-Entworfen und gebaut im Dialog mit [Claude](https://claude.ai) (Anthropic) an zwei Tagen im November 2026: Datenpipeline, Seite, Biografien, Stadtgeschichten und dieser Text. Richtung, redaktionelle Entscheidungen und Name stammen von Yuexiang Wang; die meisten Tastenanschläge von Claude. Der Cursor-Agent ergänzte Deployment-Konfiguration und die Telefon-Werkzeugleiste (PR #27). Jeder Commit trägt einen `Co-authored-by`-Trailer, der sagt, welcher Assistent was getan hat.
+Entworfen und gebaut im Dialog mit [Claude](https://claude.ai) (Anthropic) an zwei Tagen im November 2026: Datenpipeline, Seite, Biografien, Stadtgeschichten und dieser Text. Richtung, redaktionelle Entscheidungen und Name stammen von Yuexiang; die meisten Tastenanschläge von Claude. Der Cursor-Agent ergänzte Deployment-Konfiguration und die Telefon-Werkzeugleiste (PR #27). Jeder Commit trägt einen `Co-authored-by`-Trailer, der sagt, welcher Assistent was getan hat.
 
 ## Quellen und Lizenz
 

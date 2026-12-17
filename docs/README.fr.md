@@ -46,7 +46,7 @@ Les frontières viennent de [historical-basemaps](https://github.com/aourednik/h
 
 ## Réalisé avec Claude
 
-Conçu et construit en dialogue avec [Claude](https://claude.ai) (Anthropic) sur deux jours de novembre 2026 : pipeline de données, page, biographies, histoires de villes et ce texte. La direction, les choix éditoriaux et le nom sont de Yuexiang Wang ; la plupart des frappes sont de Claude. L'agent Cursor a ajouté la configuration de déploiement et la barre d'outils mobile (PR #27). Chaque commit porte un trailer `Co-authored-by` qui dit quel assistant a fait quoi.
+Conçu et construit en dialogue avec [Claude](https://claude.ai) (Anthropic) sur deux jours de novembre 2026 : pipeline de données, page, biographies, histoires de villes et ce texte. La direction, les choix éditoriaux et le nom sont de Yuexiang ; la plupart des frappes sont de Claude. L'agent Cursor a ajouté la configuration de déploiement et la barre d'outils mobile (PR #27). Chaque commit porte un trailer `Co-authored-by` qui dit quel assistant a fait quoi.
 
 ## Crédits et licence
 

@@ -34,6 +34,6 @@
 
 ## 用 Claude 製作
 
-本項目由王悅翔與 Anthropic 的 Claude 在 2026 年 11 月的兩天對話中設計並構建：數據管道、頁面、傳記、城市簡史和 README 均如此。方向、取捨和名字是悅翔的，鍵盤大多是 Claude 敲的。Cursor agent 補了部署配置和手機工具欄（PR #27）。每個 commit 都帶 `Co-authored-by` 標記，說明是哪個助手做的。
+本項目由 Yuexiang 與 Anthropic 的 Claude 在 2026 年 11 月的兩天對話中設計並構建：數據管道、頁面、傳記、城市簡史和 README 均如此。方向、取捨和名字是 Yuexiang 的，鍵盤大多是 Claude 敲的。Cursor agent 補了部署配置和手機工具欄（PR #27）。每個 commit 都帶 `Co-authored-by` 標記，說明是哪個助手做的。
 
 詳細的數據格式和貢獻方法見英文 [README](../README.md) 與 [CONTRIBUTING](../CONTRIBUTING.md)。

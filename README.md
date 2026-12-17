@@ -96,7 +96,7 @@ Oikoumene is modelled on [江山時序 jiangshan-map](https://github.com/DeanChe
 
 ## Built with AI assistants
 
-The direction, the editorial choices and the name are Yuexiang Wang's. Most of the keystrokes are not. Which assistant did what is recorded where it belongs — in the git history, as `Co-authored-by` trailers on each commit — and summarised here:
+The direction, the editorial choices and the name are Yuexiang's. Most of the keystrokes are not. Which assistant did what is recorded where it belongs — in the git history, as `Co-authored-by` trailers on each commit — and summarised here:
 
 | Assistant | What it did |
 |---|---|
