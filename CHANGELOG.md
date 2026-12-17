@@ -5,6 +5,7 @@
 - **Share card, redone**: four styles (Parchment 宣紙, Night 墨夜, Vermilion 朱印, Celadon 青瓷) and three formats (Phone 1080×1350, Square 1080×1080, Wide 1200×630; phones default to Phone). Each card carries a map of the year you are looking at, your progress, badges, and a QR code to oikoumene.space (pre-computed, no extra library). Tap the preview to view it full-screen; Share uses the phone's share sheet with the image (falls back to sharing the link), plus Save and Copy link. Your choice of style and format is remembered.
 - **People**: the Buddha, Kumārajīva, Faxian, Zhang Qian, Jianzhen, Yijing, Ennin, Ibn Fadlan, Rabban Bar Sauma, Vasco da Gama, Evliya Çelebi and Herodotus, each with a traced route (74 people). People can carry a second tag: the pilgrim monks and Xuanzang are under both Religion and Travellers (15 travellers).
 - The maker is credited as Yuexiang.
+- **Start over**: a ↺ button above ⌂, and clicking the logo, bring the atlas back to its opening state (323 BCE, all categories, no theme, trace or panel open, full view).
 
 ## 0.6.1 — 2026-12-17
 

@@ -28,6 +28,7 @@ html,body{height:100%;height:100dvh}
 body{margin:0;background:var(--sea);color:var(--ink);font-family:var(--display);font-size:15px;overflow:hidden;overscroll-behavior:none}
 #app{position:relative;height:100%;height:100dvh;display:grid;grid-template-rows:auto 1fr auto;grid-template-columns:1fr 330px;grid-template-areas:"hd hd" "map side" "tl tl";overflow:hidden}
 header{grid-area:hd;position:relative;display:grid;grid-template-columns:auto minmax(150px,240px) minmax(0,1fr) auto auto;grid-template-areas:"brand search . tools side" "kinds kinds kinds kinds kinds";align-items:center;column-gap:10px;row-gap:3px;padding:4px max(14px,env(safe-area-inset-right,0px)) 4px max(16px,env(safe-area-inset-left,0px));padding-top:max(4px,env(safe-area-inset-top,0px));border-bottom:1px solid var(--rule);background:var(--panel-solid);z-index:6;min-width:0}
+.brand{cursor:pointer;-webkit-tap-highlight-color:transparent}.brand:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .brand{grid-area:brand;display:flex;flex-direction:row;align-items:baseline;gap:8px;min-width:0;max-width:22rem;line-height:1}
 .brand .mark{width:22px;height:22px;flex:none;align-self:center;color:var(--ink)}
 header h1{margin:0;font-size:22px;font-weight:700;letter-spacing:.02em;white-space:nowrap;color:var(--accent);line-height:1}
@@ -403,7 +404,7 @@ footer{grid-area:tl;border-top:1px solid var(--rule);background:var(--panel-soli
 <body>
 <div id="app">
 <header id="top">
-  <div class="brand">
+  <div class="brand" id="brand" role="button" tabindex="0">
     <svg class="mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M8 32a24 24 0 0 1 48 0z" fill="#9b3b2a"/><path d="M32 32H8a24 24 0 0 0 24 24z" fill="#c8893a"/><path d="M32 32h24a24 24 0 0 1-24 24z" fill="#5e7b4c"/><path d="M7 32h50M32 32v25" stroke="var(--panel-solid,#f4efe4)" stroke-width="4.5"/><circle cx="32" cy="32" r="25" fill="none" stroke="currentColor" stroke-width="3"/></svg>
     <h1>Oikoumene</h1>
     <small id="sub"></small>
@@ -435,7 +436,7 @@ footer{grid-area:tl;border-top:1px solid var(--rule);background:var(--panel-soli
   <div id="themecard" hidden></div>
   <div id="card" hidden></div>
 <aside id="my" hidden><div class="myh"><b id="my-t"></b><span class="x" id="my-x">✕</span></div><div id="my-b"></div></aside>
-  <div id="zoomc"><button id="z-in" aria-label="zoom in">+</button><button id="z-out" aria-label="zoom out">−</button><button id="z-0" aria-label="reset">⌂</button></div>
+  <div id="zoomc"><button id="z-in" aria-label="zoom in">+</button><button id="z-out" aria-label="zoom out">−</button><button id="z-reset" aria-label="start over">↺</button><button id="z-0" aria-label="reset">⌂</button></div>
 </div>
 <aside id="side"><h4><span id="side-t"></span><span class="side-meta"><span id="side-n"></span><button type="button" id="side-x" aria-label="Close">✕</button></span></h4><div id="chron"></div></aside>
 <footer>
@@ -647,7 +648,7 @@ function renderThemeMenu(){let last=null;const cnt={};THEMES.forEach(th=>(th.tag
  $('thtags').querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();thTag=b.dataset.g||null;renderThemeMenu()});
  $('thlist').innerHTML=THEMES.filter(th=>!thTag||(th.tags||[]).includes(thTag)).map(th=>(th.series!==last&&(last=th.series)&&TSERIES[th.series]?`<div class="ths">${esc(tt(TSERIES[th.series]))}</div>`:'')+`<div class="th" data-t="${th.id}" role="button" aria-pressed="${THEME&&THEME.id===th.id}"><b>${esc(tt(th.title))}</b><small>${esc(tt(th.subtitle))} · ${th.n} ${{en:'stops',zh:'站',ja:'地点',fr:'étapes',de:'Stationen',es:'paradas',it:'tappe'}[lang]||'stops'}</small><span class="tgs">${(th.tags||[]).map(g=>`<i>${esc(ttag(g))}</i>`).join('')}</span></div>`).join('')}
 function renderChrome(){const t=T[lang];
-  $('sub').textContent=t.sub;syncSearch();$('b-themes').textContent=t.themes;$('th-more').textContent=t.more;$('b-people').textContent=t.people;$('b-people').setAttribute('aria-pressed',people);$('b-my').textContent=t.my+(MARKS.length?' ★'+MARKS.length:'');$('b-about').title=t.about;$('b-about').setAttribute('aria-label',t.about);$('side-t').textContent=t.chron;$('hint').textContent=t.hint;$('notetxt').textContent=t.note+' · '+t.by;$('notetxt').title=t.note;$('b-pop').textContent=t.pop;$('b-gdp').textContent=t.gdp;drawSeries();$('lang').value=lang;
+  $('sub').textContent=t.sub;syncSearch();$('b-themes').textContent=t.themes;$('th-more').textContent=t.more;$('b-people').textContent=t.people;$('b-people').setAttribute('aria-pressed',people);$('b-my').textContent=t.my+(MARKS.length?' ★'+MARKS.length:'');$('b-about').title=t.about;$('b-about').setAttribute('aria-label',t.about);$('side-t').textContent=t.chron;$('hint').textContent=t.hint;$('notetxt').textContent=t.note+' · '+t.by;$('notetxt').title=t.note;$('b-pop').textContent=t.pop;$('b-gdp').textContent=t.gdp;drawSeries();$('lang').value=lang;syncResetLabel();
   $('b-menu').setAttribute('aria-label',MENU_L[lang]||MENU_L.en);$('b-side').setAttribute('aria-label',t.chron);$('side-x').setAttribute('aria-label',CLOSE_L[lang]||CLOSE_L.en);
   $('kinds').innerHTML=Object.entries(KINDS).map(([k,v])=>`<button class="chip" data-k="${k}" style="--c:var(--k-${k})" aria-pressed="${kinds.has(k)}" title="${esc(t.solo)}"><i></i>${v[lang]}</button>`).join('')+(()=>{const all=kinds.size===Object.keys(KINDS).length,L=all?{en:'None',zh:'全不選',ja:'すべて解除',fr:'Aucun',de:'Keine',es:'Ninguno',it:'Nessuno'}:{en:'All',zh:'全選',ja:'すべて選択',fr:'Tous',de:'Alle',es:'Todos',it:'Tutti'};return `<button class="chip chip-all" data-all="1" aria-label="${esc(L[lang]||L.en)}">${esc(L[lang]||L.en)}</button>`})();
   $('eras').innerHTML=ERAS.map(e=>`<div style="--c:${e.c};width:${((e.to-e.from)/(Y1-Y0)*100).toFixed(2)}%" title="${esc(e.n[lang])}"><span>${esc(e.n[lang])}</span></div>`).join('');
@@ -882,6 +883,14 @@ function revealChron(el){const box=$('chron');if(!el||!box)return;const er=el.ge
 function syncSearch(){if(!$('q'))return;$('q').placeholder=window.matchMedia('(max-width:759px)').matches?(SEARCH_S[lang]||'Search'):T[lang].search}
 function onResize(){fitPortrait();syncChrome();syncSearch();if(window.innerWidth>900)closeSide()}
 window.addEventListener('resize',onResize);onResize();
+const RESET_L={en:'Start over: 323 BCE, all categories, nothing open',zh:'回到初始狀態：公元前 323 年、全部分類、關閉所有面板',ja:'最初の状態に戻す',fr:'Recommencer : 323 av. J.-C., toutes catégories',de:'Neu beginnen: 323 v. Chr., alle Kategorien',es:'Empezar de nuevo: 323 a. C., todas las categorías',it:'Ricomincia: 323 a.C., tutte le categorie'};
+function resetAll(){stopTimeline();try{stopLife()}catch(e){}if(tour){tour=null;tourToken++;try{syncPlayback()}catch(e){}}if(THEME)exitTheme();
+ civ=null;traced=null;kinds=new Set(Object.keys(KINDS));pTag=null;
+ ['card','my','pmenu','thmenu','sug','lightbox'].forEach(id=>{const e=$(id);if(e)e.hidden=true});const q=$('q');if(q)q.value='';closeMenu();closeSide();
+ if($('g-tr'))$('g-tr').innerHTML='';renderChrome();jumpYear(-323);home()}
+$('z-reset').onclick=resetAll;$('brand').onclick=resetAll;$('brand').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();resetAll()}};
+function syncResetLabel(){const l=RESET_L[lang]||RESET_L.en;$('z-reset').title=l;$('z-reset').setAttribute('aria-label',l);$('brand').title=l}
+
 const _stHome=()=>$('note');const mqPhone=window.matchMedia('(max-width:759px)');
 function placeToggles(){const st=$('stoggles');if(!st)return;const want=mqPhone.matches?$('drawer'):_stHome();if(want&&st.parentElement!==want)want.appendChild(st)}
 mqPhone.addEventListener('change',placeToggles);placeToggles();
@@ -895,7 +904,7 @@ $('yrin').addEventListener('change',e=>{const v=parseInt(String(e.target.value).
 $('b-prev').onclick=()=>{idx=Math.max(0,idx-1);render()};$('b-next').onclick=()=>{idx=Math.min(INDEX.length-1,idx+1);render()};
 $('thlist').addEventListener('click',e=>{const d=e.target.closest('[data-t]');if(!d)return;if(THEME&&THEME.id===d.dataset.t)exitTheme();else enterTheme(d.dataset.t)});
 $('b-themes').onclick=e=>{e.stopPropagation();$('pmenu').hidden=true;$('thmenu').hidden=!$('thmenu').hidden};document.addEventListener('click',e=>{if(!e.target.closest('#themes'))$('thmenu').hidden=true;if(!e.target.closest('#peoples'))$('pmenu').hidden=true;if(!e.target.closest('header'))closeMenu()});
-$('lang').onchange=e=>{lang=e.target.value;LS.set('oik-lang',lang);document.documentElement.lang=lang==='zh'?'zh-Hant':lang;renderChrome();drawStatic();render();if(THEME)stopCard(THEME.stops[tIdx]);if(!$('card').hidden&&$('card').dataset.kind==='about')aboutCard();if(!$('pmenu').hidden)renderPeopleMenu($('p-q').value);if(!$('my').hidden)renderMy()};
+$('lang').onchange=e=>{lang=e.target.value;syncResetLabel();LS.set('oik-lang',lang);document.documentElement.lang=lang==='zh'?'zh-Hant':lang;renderChrome();drawStatic();render();if(THEME)stopCard(THEME.stops[tIdx]);if(!$('card').hidden&&$('card').dataset.kind==='about')aboutCard();if(!$('pmenu').hidden)renderPeopleMenu($('p-q').value);if(!$('my').hidden)renderMy()};
 $('b-tour').onclick=()=>{closeMenu();runTour()};$('b-pop').onclick=()=>{showPop=!showPop;$('b-pop').setAttribute('aria-pressed',showPop);drawSeries()};$('b-gdp').onclick=()=>{showGdp=!showGdp;$('b-gdp').setAttribute('aria-pressed',showGdp);drawSeries()};let pTag=null;
 const PROLE={ruler:{en:'Rulers',zh:'帝王',ja:'君主',fr:'Souverains',de:'Herrscher',es:'Soberanos',it:'Sovrani'},leader:{en:'Generals & statesmen',zh:'將相',ja:'将軍・政治家',fr:'Généraux et hommes d’État',de:'Feldherren & Staatsmänner',es:'Generales y estadistas',it:'Generali e statisti'},travel:{en:'Travellers',zh:'旅行家',ja:'旅行家',fr:'Voyageurs',de:'Reisende',es:'Viajeros',it:'Viaggiatori'}};
 const PTAGS=['ruler','leader','travel','sci','tec','tho','rel','art'];
