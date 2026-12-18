@@ -52,6 +52,7 @@ Also proposed as a **layer**, not a story: the Silk Road network as a permanent 
 | **Alexander and the spread of Greek thought** | war, ideas, travel | 343–30 BCE | `?theme=alexander` |
 | **The Barbarian Migrations** | war, travel | 375–568 | `?theme=migrations` |
 | **The Mongol Invasions** | war | 1206–1294 | `?theme=mongols` |
+| **The Journey of a Sheet of Paper** | technology, ideas, travel | 2nd c. BCE–1517 | `?theme=paper` (`&dir=rev` to walk it backwards) |
 | **The Rise of Islam** | religion, war, ideas | 610–750 | `?theme=islam` |
 | **A journey through classical music** · _Journeys_ | art, ideas | 1607–1913 | `?theme=music` |
 | **The Grand Tour** · _Journeys_ | travel, art, ideas | 1670–1864 | `?theme=grandtour` |

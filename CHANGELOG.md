@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.9.0 — 2026-12-18
+
+- **New theme: The Journey of a Sheet of Paper** (`?theme=paper`, 2nd c. BCE–1517, 8 stops: Luoyang, Samarkand, Baghdad, Dunhuang as an interlude, Xàtiva, Fabriano, Mainz, Wittenberg). Every statement is backed by a source named in the theme; unverifiable claims were left out, and the Talas prisoner story is presented as the legend historians reject. Source of truth: `scripts/paper_theme.py`. Closes #14.
+- **Stop images**: a stop may carry `img` {src, page, cap, credit, lic}. Shown on the stop card with caption, credit and licence, opens full-screen on tap, and removes itself if it fails to load. Paper uses six Wikimedia Commons files whose licences were checked (CC0, public domain, one CC BY-SA 4.0).
+- **Walk a theme backwards**: ⇄ on the theme card; `?theme=ID&dir=rev` (stop N counts from the end). Optional `summaryRev` and per-stop `next` / `back` bridge lines; themes without them simply reverse.
+- **Deep links**: Copy link on every card and on the theme card. City, person and event cards are now in the URL as `card=city:Name`, `card=person:Name`, `card=event:Wikipedia_title~YEAR` and reopen on load; closing the card removes it. Saved stop refs keep the forward index, so marks survive a direction change.
+- Fixed: city cards passed their ref to `Array.map` instead of `card()`, so cities could not be saved or counted as seen.
+- Static pages (`/p/`): Open Graph and Twitter tags on every page (themes use their first stop image), stop anchors (`#stop-N`), a "walk it backwards" link per theme and stop, stop images with credits. `llms.txt` documents `dir=rev` and `card=`.
+
 ## 0.8.0 — 2026-12-18
 
 - **Simplified Chinese** as its own option (`?lang=zh-hans`). Data stays in Traditional; `public/hans.js` converts what is on screen with a character map generated from the site's own text (OpenCC t2s, 754 characters) plus whole-word fixes (畢昇 → 毕昇, 乾隆, 反覆 → 反复). Default: CN visitors and zh-CN/zh-SG browsers get Simplified, TW/HK/MO Traditional. Also on `/dharma/` and `/changelog/`, on the share card, and with Noto Serif SC. Search folds both scripts, so 造纸术 finds 造紙術.

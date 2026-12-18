@@ -1,5 +1,25 @@
 [
  {
+  "v": "0.9.0",
+  "date": "2026-12-18",
+  "title": {
+   "en": "The Journey of a Sheet of Paper, both ways, and links to everything",
+   "zh": "一張紙的旅行：可以順著走，也可以倒著走；每個畫面都有連結"
+  },
+  "items": {
+   "en": [
+    "New theme: The Journey of a Sheet of Paper. Eight stops from Han China to Luther's Wittenberg, through Samarkand, Baghdad, Dunhuang, Xàtiva, Fabriano and Mainz, with rights-cleared pictures and their credits.",
+    "Every theme can now be walked backwards: press ⇄ on the theme card. Paper has its own lines for each direction.",
+    "Copy link on every card: the link reopens the same theme stop, direction, city, person or event, in the same year and language."
+   ],
+   "zh": [
+    "新主題：一張紙的旅行。八站，從漢代中國到路德的維滕貝格，經過撒馬爾罕、巴格達、敦煌、哈蒂瓦、法布里亞諾和美因茨，配有已確認版權的圖片和出處。",
+    "所有主題都可以倒著走：點主題卡上的 ⇄。「紙」這個主題為兩個方向各寫了一套過渡語。",
+    "每張卡片都有「複製連結」：打開連結，會回到同一個主題站點、同一方向、同一座城市、人物或事件，年份和語言也一樣。"
+   ]
+  }
+ },
+ {
   "v": "0.8.0",
   "date": "2026-12-18",
   "title": {

@@ -63,6 +63,28 @@
   "n": 14
  },
  {
+  "id": "paper",
+  "title": {
+   "en": "The Journey of a Sheet of Paper",
+   "zh": "一張紙的旅行"
+  },
+  "subtitle": {
+   "en": "2nd century BCE–1517 · from Chinese wrapping material to Luther's pamphlets",
+   "zh": "前二世紀–1517 · 從中國的包裝材料到路德的小冊子"
+  },
+  "span": [
+   -179,
+   1517
+  ],
+  "kind": "route",
+  "tags": [
+   "technology",
+   "ideas",
+   "travel"
+  ],
+  "n": 8
+ },
+ {
   "id": "islam",
   "title": {
    "en": "The Rise of Islam",

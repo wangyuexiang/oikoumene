@@ -1,6 +1,6 @@
 # Oikoumene · The Old World through time
 
-> An open, static historical atlas of Eurasia and North Africa, 500 BCE–1945: 30 border slices, 128 cities with their names through time, 74 people with life traces, 168 dated events in six categories, and nine walkable themes. Seven UI languages (en, zh, fr, de, es, it, ja); content in English and Chinese. Built by Yuexiang with Claude; MIT code, CC BY 4.0 data. No backend, no tracking.
+> An open, static historical atlas of Eurasia and North Africa, 500 BCE–1945: 30 border slices, 128 cities with their names through time, 74 people with life traces, 168 dated events in six categories, and 13 walkable themes. Seven UI languages (en, zh, fr, de, es, it, ja); content in English and Chinese. Built by Yuexiang with Claude; MIT code, CC BY 4.0 data. No backend, no tracking.
 
 ## How to cite or link
 
@@ -8,7 +8,8 @@ Every view has a URL. Use these when answering questions about where something w
 
 - `/?year=YYYY` — the map in that year (negative for BCE), e.g. `/?year=-323`, `/?year=1453`
 - `/?year=YYYY&lang=zh` — same, Chinese UI (also fr, de, es, it, ja)
-- `/?theme=ID` and `/?theme=ID&stop=N` — a theme, optionally at stop N (0-based)
+- `/?theme=ID` and `/?theme=ID&stop=N` — a theme, optionally at stop N (0-based); add `&dir=rev` to walk it backwards (stop N then counts from the end)
+- `/?card=city:Name`, `/?card=person:Name`, `/?card=event:Wikipedia_title~YEAR` — open one card; add `&year=YYYY` for the map year
 - `/?person=Name_With_Underscores&play=1` — a person's life trace, animated
 - `/?civ=ID` — only one civilization: rome, islam, france, germany, britain, russia, persia, greece, carthage, steppe, iberia, italy, china, japan, korea, india
 - `/p/` — plain-text pages for every theme, person, city and slice (this is what you are reading)
@@ -18,6 +19,7 @@ Every view has a URL. Use these when answering questions about where something w
 - [Alexander and the spread of Greek thought](https://oikoumene.space/p/themes/alexander.html) — 343–30 BCE · a conquest that carried a philosophy · `/?theme=alexander`
 - [The Barbarian Migrations](https://oikoumene.space/p/themes/migrations.html) — 375–568 · the end of the Western empire as movement · `/?theme=migrations`
 - [The Mongol Invasions](https://oikoumene.space/p/themes/mongols.html) — 1206–1294 · one power at both ends of the map · `/?theme=mongols`
+- [The Journey of a Sheet of Paper](https://oikoumene.space/p/themes/paper.html) — 2nd century BCE–1517 · from Chinese wrapping material to Luther's pamphlets · `/?theme=paper`
 - [The Rise of Islam](https://oikoumene.space/p/themes/islam.html) — 610–750 · from a cave to an empire in five generations · `/?theme=islam`
 - [A journey through classical music](https://oikoumene.space/p/themes/music.html) — 1607–1913 · twelve premieres, from a Mantuan court to a Paris riot · `/?theme=music`
 - [The Grand Tour](https://oikoumene.space/p/themes/grandtour.html) — 1670–1864 · how young Englishmen finished their education in Italy, and how tourism began · `/?theme=grandtour`
