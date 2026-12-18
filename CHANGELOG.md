@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.8.0 — 2026-12-18
+
+- **Simplified Chinese** as its own option (`?lang=zh-hans`). Data stays in Traditional; `public/hans.js` converts what is on screen with a character map generated from the site's own text (OpenCC t2s, 754 characters) plus whole-word fixes (畢昇 → 毕昇, 乾隆, 反覆 → 反复). Default: CN visitors and zh-CN/zh-SG browsers get Simplified, TW/HK/MO Traditional. Also on `/dharma/` and `/changelog/`, on the share card, and with Noto Serif SC. Search folds both scripts, so 造纸术 finds 造紙術.
+- **Life routes**: 50 people with no or very short routes now have dated stops from birth to death; birthplaces made explicit where the trace used the home city (13 were wrong); unknown births (Euclid, Ibn Fadlan) are no longer invented. Gutenberg's Strasbourg was plotted on Basel.
+- **Life on the timeline**: playback shows each stop's real year (it stayed on the slice year); a traced person's lifespan and stops are drawn on the timeline.
+
 ## 0.7.0 — 2026-12-17
 
 - **Share card, redone**: four styles (Parchment 宣紙, Night 墨夜, Vermilion 朱印, Celadon 青瓷) and three formats (Phone 1080×1350, Square 1080×1080, Wide 1200×630; phones default to Phone). Each card carries a map of the year you are looking at, your progress, badges, and a QR code to oikoumene.space (pre-computed, no extra library). Tap the preview to view it full-screen; Share uses the phone's share sheet with the image (falls back to sharing the link), plus Save and Copy link. Your choice of style and format is remembered.

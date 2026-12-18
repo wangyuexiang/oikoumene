@@ -1,0 +1,16 @@
+/* Oikoumene · Simplified Chinese. The atlas stores Chinese once, in Traditional; with 简体中文 chosen,
+   this converts what is on screen (text, titles, placeholders) character by character, plus a few
+   names that need the whole word (畢昇 → 毕昇, 乾隆 stays). Map generated from the site's own text with OpenCC t2s. */
+(function(){
+var P="丟並乾亂亞佈佔併來侶倉個們倖倫偉偵偽傑傳債僅僕儀償優兒內兩冊凍凱別則剋剛創劃劇劍劑動勝勢匯區協卻厭參吒吳呂員唄問啟喬單嗎嘗噴嚴囑國圍園圓圖團執堅報場塊塵墮壇壓壘壞壩壯夠夢夥夾奧奪婁婦孃孫學宮實寧審寫寬寵寶將專尋對導屆屍層屬岡島峽崑崗崙嶗嶺嶼嶽巖帥師帳帶幣幹幾庫廟廠廢廣廳張強彈彌彙彥後徑從復徵徹恆悅愛愴態慮慶憐憑憤憫憲憶應懲懷懺戀戰戲戶捨捱捲掃掛採揚換揮撐撣撾擁擄擇擊擋擔據擠擴擺攔攜攬敗敘敵數斷於昇時晉暈暫曆曇曉書會東桿條棄業極榮構槓樂樑樓標樞樣樹橋機橫檳權欽歎歐歡歲歷歸殘殤殲殺毀氣決沒沖況涼淨淵減測準溫溼滄滅滯滾滿漁漢漸潤潰澤濕濟瀏瀝瀾灣為烏無煉熱燈燒營燬燭爛爭爾牆牽狀狹猶獄獅獨獲獵獸獻現瑪環產畢畫異當疊瘋療發盜盡監盤盧眾確碼磚磯礦祿禪禮禱稅種稱穌積穫窩窮競筆箇節範築篩簡籤糧糾紀約紅紋納紐純紙級細紳紹終絃組結絕絞絡給統絲經綜綠綢維綱網緊線緣編緬緯緱縣縮縷總繆繞繩繪繫繳繼續纏缽罰羅羈義習聖聞聯聰聲聶聽聾脈脫腳膩臉臘臥臨臺與興舉舊艦茲莊華萊萬葉蓋蓮蔭薊薩藍藝藥蘇蘭處虛虜號虧蝕蠟蠻術衛衝補裝裡製複襲見規視親覲覺覽觀觸訂計討訓託記訥訪設許訴訶診註詔評詞試詩詰話該詳誇誌認誕語誤誦說誰課調談請諒論諦諫諭諷諸諺諾謀謊講謝謨證識譜譯議護譽讀變讓讚豎豐豬貝貞財貢貫貴貶買費貼貿資賈賓賜賞賠賢賣賦賬賭賴賽贈贊贏贖趙跡蹟躋軀車軌軍軟軸軾較載輔輕輩輪輯輸輾轉轎辯農迴這連週進遊運過達遜遞遠適遷選遺遼邁還邊邏郵鄉鄔鄭鄰鄲醫釋釐釘針鈕鈴銀銅銘銳鋒鋪鋼錄錢錫錯錶鍵鎌鎖鎧鎬鎮鏈鏡鐘鐵鐸鑄鑑鑒鑰鑲鑿長門閉開間閥閩閱闊闍闐關闢陣陰陳陸陽隊階際隨隱隸隻雙雛雜離難雲電靈靜韋韓響頁頂項順須預頒頓頗領頭題顛類顯風颱飄飛飯飲飾養餓餘館饋饑饒馬馱馳駕駝駱騎騫騰騷騾驃驅驗驚驛驪體髮鬆鬍鬚鬥魚魯鮮鳥鳩鳴鴆鴉鵝鶻鹹鹽麗麥麵麼黃點黨齊齋龍龐龜",S="丢并干乱亚布占并来侣仓个们幸伦伟侦伪杰传债仅仆仪偿优儿内两册冻凯别则克刚创划剧剑剂动胜势汇区协却厌参咤吴吕员呗问启乔单吗尝喷严嘱国围园圆图团执坚报场块尘堕坛压垒坏坝壮够梦伙夹奥夺娄妇娘孙学宫实宁审写宽宠宝将专寻对导届尸层属冈岛峡昆岗仑崂岭屿岳岩帅师帐带币干几库庙厂废广厅张强弹弥汇彦后径从复征彻恒悦爱怆态虑庆怜凭愤悯宪忆应惩怀忏恋战戏户舍挨卷扫挂采扬换挥撑掸挝拥掳择击挡担据挤扩摆拦携揽败叙敌数断于升时晋晕暂历昙晓书会东杆条弃业极荣构杠乐梁楼标枢样树桥机横槟权钦叹欧欢岁历归残殇歼杀毁气决没冲况凉净渊减测准温湿沧灭滞滚满渔汉渐润溃泽湿济浏沥澜湾为乌无炼热灯烧营毁烛烂争尔墙牵状狭犹狱狮独获猎兽献现玛环产毕画异当叠疯疗发盗尽监盘卢众确码砖矶矿禄禅礼祷税种称稣积获窝穷竞笔个节范筑筛简签粮纠纪约红纹纳纽纯纸级细绅绍终弦组结绝绞络给统丝经综绿绸维纲网紧线缘编缅纬缑县缩缕总缪绕绳绘系缴继续缠钵罚罗羁义习圣闻联聪声聂听聋脉脱脚腻脸腊卧临台与兴举旧舰兹庄华莱万叶盖莲荫蓟萨蓝艺药苏兰处虚虏号亏蚀蜡蛮术卫冲补装里制复袭见规视亲觐觉览观触订计讨训托记讷访设许诉诃诊注诏评词试诗诘话该详夸志认诞语误诵说谁课调谈请谅论谛谏谕讽诸谚诺谋谎讲谢谟证识谱译议护誉读变让赞竖丰猪贝贞财贡贯贵贬买费贴贸资贾宾赐赏赔贤卖赋账赌赖赛赠赞赢赎赵迹迹跻躯车轨军软轴轼较载辅轻辈轮辑输辗转轿辩农回这连周进游运过达逊递远适迁选遗辽迈还边逻邮乡邬郑邻郸医释厘钉针钮铃银铜铭锐锋铺钢录钱锡错表键镰锁铠镐镇链镜钟铁铎铸鉴鉴钥镶凿长门闭开间阀闽阅阔阇阗关辟阵阴陈陆阳队阶际随隐隶只双雏杂离难云电灵静韦韩响页顶项顺须预颁顿颇领头题颠类显风台飘飞饭饮饰养饿余馆馈饥饶马驮驰驾驼骆骑骞腾骚骡骠驱验惊驿骊体发松胡须斗鱼鲁鲜鸟鸠鸣鸩鸦鹅鹘咸盐丽麦面么黄点党齐斋龙庞龟",M={},i;for(i=0;i<P.length;i++)M[P[i]]=S[i];
+var FIX=[["毕升","毕昇"],["干隆","乾隆"],["反覆","反复"]];
+function t2s(s){if(!s)return s;var o="",c,k;for(k=0;k<s.length;k++){c=s[k];o+=M[c]||c}for(k=0;k<FIX.length;k++)o=o.split(FIX[k][0]).join(FIX[k][1]);return o}
+var ATTR=["title","placeholder","aria-label","alt","content"],obs=null;
+function convEl(el){for(var a=0;a<ATTR.length;a++){var v=el.getAttribute&&el.getAttribute(ATTR[a]);if(v){var w=t2s(v);if(w!==v)el.setAttribute(ATTR[a],w)}}}
+function conv(root){if(!root)return;if(root.nodeType===3){var w=t2s(root.data);if(w!==root.data)root.data=w;return}if(root.nodeType!==1)return;var tag=root.tagName;if(tag==="SCRIPT"||tag==="STYLE")return;convEl(root);
+ var tw=document.createTreeWalker(root,5,null),n;while((n=tw.nextNode())){if(n.nodeType===3){var p=n.parentNode&&n.parentNode.tagName;if(p==="SCRIPT"||p==="STYLE")continue;var x=t2s(n.data);if(x!==n.data)n.data=x}else convEl(n)}}
+function on(){conv(document.documentElement);document.title=t2s(document.title);if(obs)return;obs=new MutationObserver(function(ms){for(var i=0;i<ms.length;i++){var m=ms[i];if(m.type==="characterData")conv(m.target);else if(m.type==="attributes")convEl(m.target);else for(var j=0;j<m.addedNodes.length;j++)conv(m.addedNodes[j])}});
+ obs.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR})}
+function off(){if(obs){obs.disconnect();obs=null}}
+window.OIK_HANS={t2s:t2s,on:on,off:off,conv:conv};
+})();

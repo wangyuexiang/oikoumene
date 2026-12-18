@@ -7,7 +7,7 @@
 <link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <title>The Dharma Roads · Oikoumene</title>
 <meta name="description" content="How Buddhism left India: five illustrated chapters from the Oikoumene atlas — Aśoka, the Silk Road, Theravāda in Southeast Asia, Chan and Zen, and the long argument with Hinduism — and how the teaching came back out of China.">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+TC:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Noto+Serif+SC:wght@400;600&family=Noto+Serif+TC:wght@400;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
 :root{--bg:#f4efe4;--paper:#fbf8f1;--ink:#2a2420;--ink-soft:#6b625a;--line:#d9d0c0;--accent:#9b3b2a;--serif:"EB Garamond","Noto Serif TC",Georgia,serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#1a1713;--paper:#221e19;--ink:#ece4d6;--ink-soft:#a79d90;--line:#3a332b;--accent:#d9755f}}
@@ -47,14 +47,14 @@ p{margin:0 0 1em;max-width:46em}
 .note{font-family:var(--mono);font-size:12.5px;color:var(--ink-soft);line-height:1.55;margin-top:40px;max-width:60em}
 [data-l]{display:none}html[data-lang=en] [data-l=en],html[data-lang=zh] [data-l=zh]{display:block}
 span[data-l],a[data-l],b[data-l]{display:none}html[data-lang=en] span[data-l=en],html[data-lang=zh] span[data-l=zh]{display:inline}
-html[data-lang=zh] body{font-family:"Noto Serif TC",var(--serif);font-size:17.5px;line-height:1.8}
+html[lang=zh-Hans][data-lang=zh] body{font-family:"Noto Serif SC","Noto Serif TC",var(--serif)}html[data-lang=zh] body{font-family:"Noto Serif TC",var(--serif);font-size:17.5px;line-height:1.8}
 html[data-lang=zh] h1,html[data-lang=zh] .ch h2{font-weight:600}
 </style>
 </head>
 <body>
 <header>
   <a class="brand" href="../"><b>Oikoumene</b> · <span data-l="en">the Old World through time</span><span data-l="zh">寰宇時序</span></a>
-  <div class="lang" role="group" aria-label="Language"><button data-set="en">English</button><button data-set="zh">中文</button></div>
+  <div class="lang" role="group" aria-label="Language"><button data-set="en">English</button><button data-set="zh-hans">简体</button><button data-set="zh">繁體</button></div>
 </header>
 <main>
 
@@ -204,11 +204,15 @@ html[data-lang=zh] h1,html[data-lang=zh] .ch h2{font-weight:600}
   <span data-l="zh">截圖取自地圖上標註的站點；邊界是該切片的示意性底圖，適用地圖的一貫說明。各章來源列在地圖的主題卡上：阿育王詔書、《大史》、《彌蘭陀王問經》；《高僧傳》、法顯、玄奘；《小史》、《琉璃宮史》、周達觀；《壇經》、《景德傳燈錄》、《正法眼藏》；多羅那他；以及 Thapar、Gombrich、Neelis、Zürcher、Sen、Coedès、Aung-Thwin、McRae、Dumoulin、Buswell、Warder、Verardi、Flood 的現代研究。勘誤請在 GitHub 開 issue。</span>
 </div>
 </main>
+<script src="../hans.js"></script>
 <script>
 (async function(){const q=new URLSearchParams(location.search);let l=q.get('lang');try{l=l||JSON.parse(localStorage.getItem('oik-lang'))}catch(e){}
- if(!l){try{const j=await Promise.race([fetch('/cf.json',{cache:'no-store'}).then(r=>r.json()),new Promise(r=>setTimeout(()=>r(null),700))]);if(j&&['CN','TW','HK','MO'].includes(j.country))l='zh'}catch(e){}if(!l&&(navigator.language||'').startsWith('zh'))l='zh'}
- if(l!=='zh')l='en';const set=v=>{document.documentElement.setAttribute('data-lang',v);document.documentElement.lang=v==='zh'?'zh-Hant':'en';document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===v));document.querySelectorAll('a.open').forEach(a=>{a.href=a.href.replace(/([?&])lang=\w+/,'$1')+(v==='zh'?'&lang=zh':'')});};
- set(l);document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{set(b.dataset.set);try{localStorage.setItem('oik-lang',JSON.stringify(b.dataset.set))}catch(e){}});})();
+ const H=['zh-hans','zh-cn','zh-sg','zhs'];if(l&&H.includes(String(l).toLowerCase()))l='zh-hans';
+ if(!l){try{const j=await Promise.race([fetch('/cf.json',{cache:'no-store'}).then(r=>r.json()),new Promise(r=>setTimeout(()=>r(null),700))]);if(j&&j.country==='CN')l='zh-hans';else if(j&&['TW','HK','MO'].includes(j.country))l='zh'}catch(e){}
+  const nl=(navigator.language||'').toLowerCase();if(!l&&nl.startsWith('zh'))l=/^zh-(cn|sg|hans)/.test(nl)?'zh-hans':'zh'}
+ if(l!=='zh'&&l!=='zh-hans')l='en';let cur=null;
+ const set=v=>{if(cur==='zh-hans'&&v!=='zh-hans'){try{localStorage.setItem('oik-lang',JSON.stringify(v))}catch(e){}const u=new URL(location);u.searchParams.set('lang',v);location.replace(u);return}cur=v;const zh=v!=='en';document.documentElement.setAttribute('data-lang',zh?'zh':'en');document.documentElement.lang=v==='zh-hans'?'zh-Hans':zh?'zh-Hant':'en';document.querySelectorAll('.lang button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.set===v));document.querySelectorAll('a.open').forEach(a=>{a.href=a.href.replace(/([?&])lang=[\w-]+/,'$1')+(zh?'&lang='+v:'')});if(v==='zh-hans'&&window.OIK_HANS)OIK_HANS.on()};
+ set(l);document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>{try{localStorage.setItem('oik-lang',JSON.stringify(b.dataset.set))}catch(e){}set(b.dataset.set)});})();
 </script>
 </body>
 </html>

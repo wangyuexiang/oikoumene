@@ -33,7 +33,7 @@ It is a static site. One HTML file, a folder of JSON, [d3-geo](https://github.co
 | **My atlas** | ☆ on any card saves it; the panel shows what you have explored (people, cities, events, every theme's stops), saved and recent items, with export/import as JSON. A **daily quiz** (five questions generated from the data, same for everyone that day), eight **badges** and a **share card** image. Stored in your browser only. |
 | **Tour** | One button flies through every period and lands on its defining event. |
 | **Population & GDP** | Two toggles under the timeline draw world population and world GDP (log scale) across the era bands, so the Black Death dip and the post-1800 hockey stick sit right under the borders. Sources in `data/series.json`. |
-| **Languages** | English, French, German, Italian, Spanish, Chinese, Japanese. Every card links to Wikipedia. |
+| **Languages** | English, French, German, Italian, Spanish, Chinese (Simplified and Traditional), Japanese. Every card links to Wikipedia. |
 | **For crawlers and agents** | `/p/` has a plain page for every theme, person, city and slice (JSON-LD, deep links); `/llms.txt` explains the link grammar; `skills/oikoumene/SKILL.md` drops into Claude Code. Regenerate with `python3 scripts/build_pages.py --base https://your.domain`. |
 
 ## Try these

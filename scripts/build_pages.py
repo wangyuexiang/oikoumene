@@ -64,11 +64,11 @@ for i,sl in enumerate(INDEX):
 NEWS=J('changelog.json')
 def news_html(l):
     return ''.join(f'<section><div class="k">v{E(n["v"])} · {E(n["date"])}</div><h2 style="margin-top:.2em">{E(n["title"][l])}</h2><ul>'+''.join(f'<li>{E(i)}</li>' for i in n["items"][l])+'</ul></section>' for n in NEWS)
-body=('<div class="sm"><a href="#" onclick="sw(\'en\');return false">English</a> · <a href="#" onclick="sw(\'zh\');return false">繁體中文</a></div>'
+body=('<div class="sm"><a href="#" onclick="sw(\'en\');return false">English</a> · <a href="#" onclick="sw(\'zh-hans\');return false">简体中文</a> · <a href="#" onclick="sw(\'zh\');return false">繁體中文</a></div>'
  +'<div data-l="en"><h1>What&#39;s new</h1><p>Main updates to the atlas, newest first. The detailed developer log is <a href="https://github.com/wangyuexiang/oikoumene/blob/main/CHANGELOG.md">CHANGELOG.md</a>.</p>'+news_html('en')+'</div>'
  +'<div data-l="zh" class="zh" hidden><h1>更新日誌</h1><p>地圖的主要更新，最新的在前。更詳細的開發記錄見 <a href="https://github.com/wangyuexiang/oikoumene/blob/main/CHANGELOG.md">CHANGELOG.md</a>。</p>'+news_html('zh')+'</div>'
  +'<p><a class="open" href="/">Open the atlas ↗</a></p>'
- +'<script>function sw(l){document.querySelectorAll("[data-l]").forEach(d=>d.hidden=d.dataset.l!==l);document.documentElement.lang=l==="zh"?"zh-Hant":"en"}var q=new URLSearchParams(location.search).get("lang");if(q==="zh"||(!q&&/^zh/.test(navigator.language||"")))sw("zh")</script>')
+ +'<script src="/hans.js"></script><script>var H=0;function sw(l){if(H&&l!=="zh-hans"){location.search="?lang="+l;return}var z=l!=="en";document.querySelectorAll("[data-l]").forEach(function(d){d.hidden=d.dataset.l!==(z?"zh":"en")});document.documentElement.lang=l==="zh-hans"?"zh-Hans":z?"zh-Hant":"en";if(l==="zh-hans"){H=1;OIK_HANS.on()}}var q=(new URLSearchParams(location.search).get("lang")||"").toLowerCase(),n=(navigator.language||"").toLowerCase();if(/^zh-(hans|cn|sg)$|^zhs$/.test(q))sw("zh-hans");else if(q==="zh")sw("zh");else if(!q&&/^zh/.test(n))sw(/^zh-(cn|sg|hans)/.test(n)?"zh-hans":"zh")</script>')
 page('changelog/index.html',"What's new",f'Main updates to the Oikoumene atlas, newest first. Latest: v{NEWS[0]["v"]} ({NEWS[0]["date"]}).',body)
 # index
 body='<h1>Oikoumene · index</h1><p>Every page of the atlas as plain text: themes, people, cities and slices. Each links back into the interactive map.</p>'

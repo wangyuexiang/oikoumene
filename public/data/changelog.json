@@ -1,94 +1,194 @@
 [
- {"v":"0.7.0","date":"2026-12-17",
-  "title":{"en":"Share cards and travellers","zh":"分享卡與旅行者"},
-  "items":{"en":[
+ {
+  "v": "0.8.0",
+  "date": "2026-12-18",
+  "title": {
+   "en": "Simplified Chinese and full life routes",
+   "zh": "簡體中文與完整的人物行跡"
+  },
+  "items": {
+   "en": [
+    "Simplified Chinese (简体中文) alongside Traditional. Visitors from mainland China, or with a zh-CN browser, get Simplified by default; Taiwan, Hong Kong and Macau get Traditional. Search finds Chinese names whichever script you type in.",
+    "Every person now has a route from birth to death: 50 people who had none or only one or two places (Socrates, Confucius, Qin Shi Huang, Tang Taizong, Kant, Rembrandt…) got full routes, and wrong birthplaces were fixed (Napoleon at Ajaccio, Paul at Tarsus…).",
+    "Playing a life now moves the timeline to each stop's real year, and a traced person's lifespan and stops show on the timeline, as themes do. The Buddha's life no longer sits at 500 BCE."
+   ],
+   "zh": [
+    "新增簡體中文，與繁體並列。來自中國大陸、或瀏覽器語言為 zh-CN 的訪客默認看到簡體；台灣、香港、澳門默認繁體。不管用簡體還是繁體輸入，都能搜到中文名稱。",
+    "每位人物都有了從出生到去世的路線：50 位原本沒有或只有一兩個地點的人物（蘇格拉底、孔子、秦始皇、唐太宗、康德、倫勃朗……）補全了行跡；修正了錯誤的出生地（拿破崙生於阿雅克肖、保羅生於大數……）。",
+    "播放生平時，時間軸會走到每一站的真實年份；描出人物行跡時，時間軸上會顯示他的生卒區間和各站，和主題一樣。釋迦牟尼的生平不再停在公元前 500 年。"
+   ]
+  }
+ },
+ {
+  "v": "0.7.0",
+  "date": "2026-12-17",
+  "title": {
+   "en": "Share cards and travellers",
+   "zh": "分享卡與旅行者"
+  },
+  "items": {
+   "en": [
     "New share card: four styles (Parchment, Night, Vermilion, Celadon), three sizes (phone, square, wide), a map of the year you are viewing, and a QR code back to the atlas. Tap to enlarge; share straight from your phone.",
     "Twelve new people, each with a route you can trace: the Buddha, Kumārajīva, Faxian, Zhang Qian, Jianzhen, Yijing, Ennin, Ibn Fadlan, Rabban Bar Sauma, Vasco da Gama, Evliya Çelebi, Herodotus.",
     "People tags: Rulers, Generals & statesmen, Travellers. Pilgrim monks appear under both Religion and Travellers.",
     "Start over: the ↺ button, or a click on the logo, takes the atlas back to its opening state.",
-    "This What's new page."],
-   "zh":[
+    "This What's new page."
+   ],
+   "zh": [
     "全新分享卡：宣紙、墨夜、朱印、青瓷四種風格，豎版、方形、橫版三種尺寸；卡上有你正在看的那一年的地圖，以及回到地圖的二維碼。點擊可放大，手機上可直接分享。",
     "新增 12 位人物，都能畫出路線：釋迦牟尼、鳩摩羅什、法顯、張騫、鑒真、義淨、圓仁、伊本·法德蘭、拉班·掃馬、達伽馬、艾弗里雅·切萊比、希羅多德。",
     "人物標籤：帝王、將相、旅行家。求法僧同時出現在「宗教」和「旅行家」下。",
     "回到初始狀態：點 ↺ 按鈕或左上角 logo，地圖一鍵復原。",
-    "就是這個「更新日誌」頁面。"]}},
- {"v":"0.6.1","date":"2026-12-17",
-  "title":{"en":"Phones and foldables","zh":"手機與折疊屏"},
-  "items":{"en":[
+    "就是這個「更新日誌」頁面。"
+   ]
+  }
+ },
+ {
+  "v": "0.6.1",
+  "date": "2026-12-17",
+  "title": {
+   "en": "Phones and foldables",
+   "zh": "手機與折疊屏"
+  },
+  "items": {
+   "en": [
     "On portrait screens (iPhone, Galaxy Fold, upright iPad) the map now fills the screen; pinch out to see the whole Old World. The timeline bar on phones is shorter.",
     "All / None switch for the category chips.",
     "59 polities that showed in English in the Chinese interface now have Chinese names (Zhou states → 周諸侯國, Đại Việt → 大越…).",
-    "After each release you get fresh data, never a mix of old and new."],
-   "zh":[
+    "After each release you get fresh data, never a mix of old and new."
+   ],
+   "zh": [
     "豎屏（iPhone、Galaxy Fold、豎放的 iPad）上地圖鋪滿屏幕，雙指捏合可縮小看整個舊大陸；手機底部時間軸更矮。",
     "分類標籤加了「全選 / 全不選」。",
     "59 個在中文界面裡顯示英文的政權補上了中文名（Zhou states → 周諸侯國、Đại Việt → 大越……）。",
-    "每次更新後都會拿到最新數據，不會新舊混雜。"]}},
- {"v":"0.6.0","date":"2026-12-17",
-  "title":{"en":"Traditional Chinese and Journeys","zh":"繁體中文與「行旅」系列"},
-  "items":{"en":[
+    "每次更新後都會拿到最新數據，不會新舊混雜。"
+   ]
+  }
+ },
+ {
+  "v": "0.6.0",
+  "date": "2026-12-17",
+  "title": {
+   "en": "Traditional Chinese and Journeys",
+   "zh": "繁體中文與「行旅」系列"
+  },
+  "items": {
+   "en": [
     "All Chinese text is now in Traditional characters.",
     "Three Journeys themes: classical music (Monteverdi to Stravinsky), the Grand Tour, and Ibn Battuta.",
     "Tags and filters in the Themes and People menus.",
-    "A new logo (the medieval T-O map), and the interface language follows your country."],
-   "zh":[
+    "A new logo (the medieval T-O map), and the interface language follows your country."
+   ],
+   "zh": [
     "所有中文改為繁體。",
     "「行旅」系列三個主題：古典音樂之旅（從蒙特威爾第到斯特拉文斯基）、歐洲壯遊、伊本·白圖泰。",
     "主題和人物菜單加了標籤與篩選。",
-    "新 logo（中世紀的 T-O 地圖）；界面語言按所在國家自動選擇。"]}},
- {"v":"0.5.0","date":"2026-12-17",
-  "title":{"en":"My atlas and the daily quiz","zh":"我的地圖與每日五題"},
-  "items":{"en":[
+    "新 logo（中世紀的 T-O 地圖）；界面語言按所在國家自動選擇。"
+   ]
+  }
+ },
+ {
+  "v": "0.5.0",
+  "date": "2026-12-17",
+  "title": {
+   "en": "My atlas and the daily quiz",
+   "zh": "我的地圖與每日五題"
+  },
+  "items": {
+   "en": [
     "Daily quiz: five new questions from the atlas every day, with score, best and streak.",
     "Eight badges in three tiers, earned by what you open.",
     "My atlas: save any card with ☆ and see your progress through people, cities, events and themes.",
     "Life playback: ▶ on a person's card walks through their life place by place.",
-    "A searchable People menu, and an About card in every language."],
-   "zh":[
+    "A searchable People menu, and an About card in every language."
+   ],
+   "zh": [
     "每日五題：每天從地圖裡出五道新題，記錄得分、最佳和連續天數。",
     "八枚徽章，各分三級，按你打開過的內容解鎖。",
     "我的地圖：用 ☆ 收藏任意卡片，查看人物、城市、事件、主題的探索進度。",
     "播放生平：人物卡上按 ▶，按地點走一遍他的一生。",
-    "可搜索的人物菜單；「關於」卡片支持所有語言。"]}},
- {"v":"0.4.0","date":"2026-12-11",
-  "title":{"en":"The Dharma Roads","zh":"佛法之路"},
-  "items":{"en":[
+    "可搜索的人物菜單；「關於」卡片支持所有語言。"
+   ]
+  }
+ },
+ {
+  "v": "0.4.0",
+  "date": "2026-12-11",
+  "title": {
+   "en": "The Dharma Roads",
+   "zh": "佛法之路"
+  },
+  "items": {
+   "en": [
     "Five Buddhist themes: Aśoka, the Silk Road, Theravāda in Southeast Asia, Zen, and Buddhism and Hinduism in India.",
-    "An illustrated essay at /dharma/, including how Zen travelled back out to the world."],
-   "zh":[
+    "An illustrated essay at /dharma/, including how Zen travelled back out to the world."
+   ],
+   "zh": [
     "五個佛教主題：阿育王、絲綢之路上的佛法、東南亞上座部、禪，以及印度的佛教與印度教。",
-    "圖文專題 /dharma/，也講了禪如何反向傳到海外。"]}},
- {"v":"0.3.0","date":"2026-11-15",
-  "title":{"en":"East Asia, Japanese, and an end in 1945","zh":"東亞、日語，時間軸止於 1945"},
-  "items":{"en":[
+    "圖文專題 /dharma/，也講了禪如何反向傳到海外。"
+   ]
+  }
+ },
+ {
+  "v": "0.3.0",
+  "date": "2026-11-15",
+  "title": {
+   "en": "East Asia, Japanese, and an end in 1945",
+   "zh": "東亞、日語，時間軸止於 1945"
+  },
+  "items": {
+   "en": [
     "38 new events for East and South Asia: Confucius, paper, the Diamond Sutra, gunpowder, movable type, the compass, Zheng He, Hangul, Meiji…",
     "Japanese interface (seventh language).",
     "The timeline now ends in 1945; the 1920 and 1945 maps say clearly that they show wartime and de facto control.",
-    "Search tells you when nothing matches."],
-   "zh":[
+    "Search tells you when nothing matches."
+   ],
+   "zh": [
     "新增 38 條東亞與南亞事件：孔子、造紙、《金剛經》、火藥、活字印刷、指南針、鄭和、訓民正音、明治維新……",
     "日語界面（第七種語言）。",
     "時間軸止於 1945 年；1920 和 1945 兩張圖註明顯示的是戰時與實際控制狀況。",
-    "搜不到結果時會給出提示。"]}},
- {"v":"0.2.0","date":"2026-11-08",
-  "title":{"en":"Themes and lenses","zh":"主題與視角"},
-  "items":{"en":[
+    "搜不到結果時會給出提示。"
+   ]
+  }
+ },
+ {
+  "v": "0.2.0",
+  "date": "2026-11-08",
+  "title": {
+   "en": "Themes and lenses",
+   "zh": "主題與視角"
+  },
+  "items": {
+   "en": [
     "Four story themes: Alexander, the Barbarian migrations, the Mongols, the rise of Islam.",
     "Civilization lens to focus on one civilization; population and GDP on the timeline.",
-    "62 people with biographies and life traces; Italian interface."],
-   "zh":[
+    "62 people with biographies and life traces; Italian interface."
+   ],
+   "zh": [
     "四個故事主題：亞歷山大、蠻族遷徙、蒙古西征、伊斯蘭興起。",
     "「只看」某一文明的視角；時間軸上的人口與 GDP 曲線。",
-    "62 位人物的傳記與生平行跡；意大利語界面。"]}},
- {"v":"0.1.0","date":"2026-11-08",
-  "title":{"en":"First release","zh":"首次發佈"},
-  "items":{"en":[
+    "62 位人物的傳記與生平行跡；意大利語界面。"
+   ]
+  }
+ },
+ {
+  "v": "0.1.0",
+  "date": "2026-11-08",
+  "title": {
+   "en": "First release",
+   "zh": "首次發佈"
+  },
+  "items": {
+   "en": [
     "One map of the Old World from the Atlantic to Japan, with border maps from 500 BCE onwards, relief, rivers and mountains.",
     "128 cities with their names through time; dated events in six categories; search; a guided tour.",
-    "Six interface languages."],
-   "zh":[
+    "Six interface languages."
+   ],
+   "zh": [
     "一張從大西洋到日本的舊大陸地圖，公元前 500 年起的歷代疆域、地形、河流與山脈。",
     "128 座城市的歷代名稱；六大類有日期的事件；搜索；巡禮模式。",
-    "六種界面語言。"]}}
+    "六種界面語言。"
+   ]
+  }
+ }
 ]
