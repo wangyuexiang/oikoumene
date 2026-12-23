@@ -446,7 +446,7 @@ footer{grid-area:tl;border-top:1px solid var(--rule);background:var(--panel-soli
 <aside id="my" hidden><div class="myh"><b id="my-t"></b><span class="x" id="my-x">✕</span></div><div id="my-b"></div></aside>
   <div id="zoomc"><button id="z-in" aria-label="zoom in">+</button><button id="z-out" aria-label="zoom out">−</button><button id="z-reset" aria-label="start over">↺</button><button id="z-0" aria-label="reset">⌂</button></div>
 </div>
-<aside id="side"><h4><span id="side-t"></span><span class="side-meta"><span id="side-n"></span><button type="button" id="side-x" aria-label="Close">✕</button></span></h4><div id="chron"></div></aside>
+<aside id="side"><h4><span id="side-t"></span><span class="side-meta"><span id="side-n"></span><button type="button" id="side-x" aria-label="Close">✕</button></span></h4><a id="daily-city" style="padding:10px 16px;border-bottom:1px solid var(--rule);color:var(--ink);font-weight:bold" href="/daily-city/">Daily City ↗</a><div id="chron"></div></aside>
 <footer>
   <div id="yr">—<small></small></div>
   <div id="tl"><svg id="series" viewBox="0 0 1000 64" preserveAspectRatio="none"></svg><div id="evt"></div><div id="eras"></div><div id="slices"></div><div id="cur"><b></b></div><div id="ticks"></div></div>
@@ -647,7 +647,11 @@ function themeCard(){const t=T[lang],c=$('themecard');c.hidden=false;c.innerHTML
   THEME.stops.forEach((st,k)=>{const d=document.createElement('div');d.className='tstop'+(k===tIdx?' on':'');d.style.left=(cy(st.y)*100)+'%';d.title=fy(st.y)+' '+tt(st.name);$('tl').appendChild(d)})}
 function drawTheme(){if(!THEME){$('g-jr').innerHTML='';return}const pts=THEME.stops.map(s=>P(s.c[0],s.c[1])||[W/2,H/2]);let d='';pts.forEach((p,i)=>{if(!i){d+=`M${p[0]} ${p[1]}`;return}const q=pts[i-1],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2-Math.min(14,Math.hypot(p[0]-q[0],p[1]-q[1])*.15);d+=` Q${mx} ${my} ${p[0]} ${p[1]}`});
   const had=$('g-jr').childElementCount>0;$('g-jr').innerHTML=`<path class="${had?'':'draw'}" d="${d}"/>`+THEME.stops.map((st,i)=>`<g data-stop="${i}" class="${i===tIdx?'on':''}" transform="translate(${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)})">${i===tIdx?'<circle class="pulse" r="6"/>':''}<circle r="5"/><text>${i+1}</text></g>`).join('')}
-function renderChronicle(){const t=T[lang];if(THEME){$('side-t').textContent=tt(THEME.title);$('side-n').textContent=THEME.stops.length;
+function renderChronicle(){
+  $('daily-city').hidden=!!THEME;
+  $('daily-city').href='/daily-city/?lang='+(HANS?'zh-hans':lang);
+  $('daily-city').textContent=lang==='zh'?'每日一城 ↗':'Daily City ↗';
+  const t=T[lang];if(THEME){$('side-t').textContent=tt(THEME.title);$('side-n').textContent=THEME.stops.length;
     $('chron').innerHTML=THEME.stops.map((st,k)=>`<div class="ce stop${k===tIdx?' now':''}" data-s="${k}" style="--c:var(--accent)"><span class="y">${k+1}</span><span>${esc(tt(st.name))}<span class="n">${fy(st.y)}</span></span></div>`).join('');return}
   $('side-t').textContent=t.chron;const evl=EVENTS.filter(ev=>kinds.has(ev.k));let html='',lastEra=null;evl.forEach(ev=>{const er=eraOf(ev.y);if(er!==lastEra){html+=`<div class="ce era">${esc(er.n[lang])}</div>`;lastEra=er}html+=`<div class="ce" data-e="${EVENTS.indexOf(ev)}" style="--c:var(--k-${ev.k})"><span class="y">${esc(fy(ev.y))}</span><span>${esc(evText(ev))}</span></div>`});
   $('chron').innerHTML=html;$('side-n').textContent=evl.length}
@@ -823,7 +827,7 @@ function shareCard(){const t=T[lang],pref=LS.get('oik-share',{s:'paper',f:matchM
  if(navigator.share){cv.toBlob(bl=>{const f=new File([bl],`oikoumene-${fmt}.png`,{type:'image/png'});const withFile=navigator.canShare&&navigator.canShare({files:[f]});const b=document.createElement('button');b.className='sm';b.style.fontWeight='600';b.textContent=t.share;b.onclick=()=>navigator.share(withFile?{files:[f],title:'Oikoumene',text:SITE}:{title:'Oikoumene',text:t.sub,url:SITE}).catch(()=>{});w.querySelector('.btns').prepend(b)})}}
 function renderMy(){const t=T[lang],m=$('my');$('my-t').textContent=t.my;const cnt=pre=>Object.keys(SEEN).filter(k=>k.startsWith(pre)).length;
  const bar=(label,a,b)=>`<div class="bar">${esc(label)}<i><b style="width:${b?Math.min(100,a/b*100).toFixed(0):0}%"></b></i><span>${a}/${b}</span></div>`;
- let h=`<div class="top"><button class="sm" id="my-quiz">${t.quiz}</button><button class="sm" id="my-share">${t.share}</button></div>`+badgesHTML()+`<h4>${t.progress}</h4>`+bar(t.people,cnt('person:'),PEOPLE.length)+bar(t.cities,cnt('city:'),GAZ.length)+bar({en:'Events',zh:'事件',ja:'出来事',fr:'Événements',de:'Ereignisse',es:'Eventos',it:'Eventi'}[lang]||'Events',cnt('event:'),EVENTS.length);
+ let h=`<a href="/daily-city/?lang=${HANS?"zh-hans":lang}" style="display:block;padding:12px 0;color:var(--ink);font-weight:bold">${lang==="zh"?"每日一城":"Daily City"} ↗</a><div class="top"><button class="sm" id="my-quiz">${t.quiz}</button><button class="sm" id="my-share">${t.share}</button></div>`+badgesHTML()+`<h4>${t.progress}</h4>`+bar(t.people,cnt('person:'),PEOPLE.length)+bar(t.cities,cnt('city:'),GAZ.length)+bar({en:'Events',zh:'事件',ja:'出来事',fr:'Événements',de:'Ereignisse',es:'Eventos',it:'Eventi'}[lang]||'Events',cnt('event:'),EVENTS.length);
  THEMES.forEach(th=>{const n=Object.keys(SEEN).filter(k=>k.startsWith('stop:'+th.id+'#')).length;h+=bar(tt(th.title),n,th.n||0)});
  h+=`<h4>${t.marks}</h4>`+(MARKS.length?MARKS.map((r,i)=>`<a class="it" data-i="${i}">${esc(refLabel(r))}<small>${r.y!=null?esc(fy(r.y)):''}</small><span class="rm" data-rm="${i}" title="${t.clear}">✕</span></a>`).join(''):`<div style="color:var(--ink-soft)">${esc(t.none)}</div>`);
  if(RECENT.length)h+=`<h4>${t.recent}</h4>`+RECENT.slice(0,8).map(r=>`<a class="it" data-r="${esc(refKey(r))}">${esc(refLabel(r))}<small>${r.y!=null?esc(fy(r.y)):''}</small></a>`).join('');
