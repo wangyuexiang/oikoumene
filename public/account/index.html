@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <meta name="robots" content="noindex" />
+  <title>Oikoumene · Account</title>
+  <style>
+    body {
+      background: #f8f4e9;
+      color: #23484a;
+      max-width: 410px;
+      margin: 9vh auto;
+      padding: 20px;
+      font:
+        17px/1.6 Georgia,
+        serif;
+    }
+    a {
+      color: inherit;
+    }
+    button,
+    input {
+      box-sizing: border-box;
+      padding: 12px;
+      width: 100%;
+      margin: 7px 0;
+      border: 1px solid #9daaa4;
+      border-radius: 5px;
+      font: 16px system-ui;
+    }
+    button {
+      background: #23484a;
+      color: white;
+      cursor: pointer;
+    }
+    button:disabled {
+      opacity: 0.55;
+    }
+    #status {
+      color: #973d27;
+    }
+    small {
+      display: block;
+      margin: 20px 0;
+    }
+  </style>
+  <a id="back" href="/">← Oikoumene</a>
+  <h1 id="title">我的账号 · Account</h1>
+  <section id="login" hidden>
+    <button id="google">Google</button>
+    <form id="mail">
+      <label
+        >Email<input
+          type="email"
+          autocomplete="email"
+          id="email"
+          required /></label
+      ><button id="send"></button>
+    </form>
+    <form id="verify" hidden>
+      <label id="codeLabel" for="code"></label
+      ><input
+        inputmode="numeric"
+        autocomplete="one-time-code"
+        id="code"
+        required
+        pattern="[0-9]{6,10}"
+      /><button id="confirm"></button>
+    </form>
+  </section>
+  <section id="profile" hidden>
+    <p id="address"></p>
+    <button id="sync"></button><button id="import"></button
+    ><button id="logout"></button>
+  </section>
+  <small id="privacy"></small>
+  <p id="status" role="status">账号暂未开放 · Sign-in unavailable</p>
+  <script src="config.js"></script>
+  <script src="sync.js"></script>
+  <script src="account.js"></script>
+</html>

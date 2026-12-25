@@ -7,7 +7,8 @@ const day = () => Math.floor(Date.now() / 86400000);
 const today = day();
 const date = new Date(today * 86400000).toISOString().slice(0, 10);
 const [id, year, cn, en] = puzzles[today % puzzles.length];
-const key = "oik-daily-city-v1";
+const cityKey = "oik-daily-city-v1";
+const key = window.atlas?.scoped(cityKey) ?? cityKey;
 const title = t("每日一城", "Daily City");
 document.documentElement.lang = zh ? "zh" : "en";
 $("title").textContent = title;
@@ -256,6 +257,7 @@ async function start() {
     data[today] = guess;
     try {
       localStorage.setItem(key, JSON.stringify(data));
+      window.atlas?.changed(cityKey);
     } catch {
       $("status").textContent = t(
         "本次成绩无法保存",
@@ -266,6 +268,10 @@ async function start() {
   };
   restore();
   addEventListener("storage", restore);
+  addEventListener("atlas-progress", () => {
+    const data = historyData();
+    if(valid(data[today])) finish(data);
+  });
   setInterval(() => {
     if (day() !== today) location.reload();
   }, 30000);
