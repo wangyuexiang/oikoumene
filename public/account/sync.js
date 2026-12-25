@@ -43,6 +43,9 @@
     ui().forEach((a) => {
       a.hidden = false;
       a.href =
+        (location.hostname === "www.oikoumene.space"
+          ? "https://oikoumene.space"
+          : "") +
         "/account/?from=" +
         (location.pathname.startsWith("/daily-city") ? "city" : "atlas") +
         "&lang=" +
@@ -60,46 +63,30 @@
             : "Sign in to sync";
     });
   }
-  let sdk;
-  function client() {
-    return (sdk ??= new Promise((resolve, reject) => {
-      const s = document.createElement("script");
-      s.src = "/account/supabase.js";
-      s.onload = () =>
-        resolve(
-          window.supabase.createClient(cfg.url, cfg.key, {
-            auth: { flowType: "pkce", detectSessionInUrl: false },
-          }),
-        );
-      s.onerror = () => reject(new Error("SDK unavailable"));
-      document.head.append(s);
-    }));
-  }
   async function sync() {
     if (!user) return;
-    const db = await client();
+    const headers = {
+      "x-atlas-user": user,
+      "content-type": "application/json",
+    };
     for (let attempt = 0; attempt < 5; attempt++) {
-      const { data, error } = await db
-        .from("atlas_progress")
-        .select("*")
-        .eq("owner", user)
-        .maybeSingle();
-      if (error) throw error;
+      const response = await fetch("/api/progress", {
+        headers,
+        cache: "no-store",
+      });
+      if (!response.ok) throw Error("Read failed");
+      const data = await response.json();
       const local = snapshot(),
         remote = data ? { cities: data.cities, marks: data.marks } : empty;
       const next = merge(remote, read(baseline, empty), local);
       if (!data || !same(next, remote)) {
-        const table = db.from("atlas_progress");
-        const query = data
-          ? table
-              .update({ ...next, revision: data.revision + 1 })
-              .eq("owner", user)
-              .eq("revision", data.revision)
-          : table.insert({ ...next, owner: user });
-        const result = await query.select("revision");
-        if (result.error?.code === "23505") continue;
-        if (result.error) throw result.error;
-        if (!result.data.length) continue;
+        const result = await fetch("/api/progress", {
+          method: "PUT",
+          headers,
+          body: JSON.stringify({ ...next, revision: data?.revision ?? 0 }),
+        });
+        if (result.status === 409) continue;
+        if (!result.ok) throw Error("Write failed");
       }
       if (read(active, null) !== user) return;
       localStorage.setItem(baseline, JSON.stringify(next));
@@ -123,7 +110,6 @@
     scoped,
     changed,
     link,
-    client,
     flush,
     user,
     merge,

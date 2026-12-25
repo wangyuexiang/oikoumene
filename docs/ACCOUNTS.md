@@ -1,11 +1,12 @@
-# Accounts
+# Oikoumene accounts
 
-Guest play works independently. The account links appear only when public/account/config.js is enabled. Supabase JS 2.121.0 is vendored from dist/umd/supabase.js with its MIT license. The SDK loads on demand.
+Only https://oikoumene.space hosts the account API. The Worker binds the isolated oikoumene-accounts D1 database as DB. Never share its credentials, sessions or tables with other sites. Store BETTER_AUTH_SECRET in Worker secrets.
 
-1. Run supabase/migrations/001_progress.sql in the intended Supabase project. Verify row level security with two accounts.
-2. Set Supabase Auth Site URL to https://oikoumene.space and allow https://oikoumene.space/account/** as a redirect. Use the same origin through sign-in. Configure verified custom SMTP for public mail. Include {{ .Token }} in the Magic Link and Confirm signup templates. Enable email registration and rate limits.
-3. Create a Google OAuth web client. Register the exact callback shown in Supabase Google provider settings (https://PROJECT.supabase.co/auth/v1/callback). Put the client ID and secret there only. Enable the provider.
-4. Test a staging copy with the project URL and public publishable key. In public/account/config.js set window.atlasConfig = {url:"https://PROJECT.supabase.co",key:"sb_publishable_..."}. Never use a service key. Test email, Google, import, logout, two browsers and guest isolation before enabling production. Reset the config to null to hide account links.
-5. Daily City saves the first synced pin per UTC day. Keep puzzle ordering stable. Bookmarks merge by type and ID with optimistic retries. The earlier atlas multiple-choice quiz and browsing history remain local. Signing out removes account caches on this browser. Sync before logout to keep offline changes.
+Passkeys are discoverable and require user verification. Save them in a synced password manager. There is no recovery by email for passkey-only accounts. Their internal email identifiers use the reserved .invalid domain. Guest data stays on-device until an explicit import. Progress sync uses a session-bound owner and optimistic revisions. Each UTC day's first synced pin wins. Keep puzzle order stable.
 
-Tests run with node tests/progress.cjs and node tests/rls.cjs (requires @electric-sql/pglite 0.6.4). The latter uses a disposable local PostgreSQL instance.
+Optional independent login methods appear when configured. They do not automatically link to passkey accounts.
+
+- For Google, configure a Web OAuth client with callback https://oikoumene.space/api/auth/callback/google and set GOOGLE_CLIENT_ID and GOOGLE_CLIENT_SECRET as Worker secrets.
+- For email OTP, first verify public sending eligibility, sender DNS and delivery. Bind Cloudflare Email Sending as MAIL and configure MAIL_FROM for the dedicated sender. Never enable public signup with a verified-recipient-only plan.
+
+Run npm ci and npm test for an isolated Miniflare database and virtual WebAuthn test. Apply future migrations with Wrangler against DB. Keep all secrets out of Git.

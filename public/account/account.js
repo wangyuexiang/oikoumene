@@ -1,3 +1,7 @@
+if (location.hostname === "www.oikoumene.space")
+  location.replace(
+    "https://oikoumene.space" + location.pathname + location.search,
+  );
 (async () => {
   const $ = (id) => document.getElementById(id);
   const q = new URLSearchParams(location.search);
@@ -10,7 +14,7 @@
     (zh ? "zh-hans" : "en");
   $("back").href = back;
   if (!window.atlas) return;
-  const { client, user, active, flush, snapshot, merge } = window.atlas;
+  const { user, active, flush, snapshot, merge } = window.atlas;
   $("title").textContent = t("我的账号", "My account");
   $("google").textContent = t("使用 Google 继续", "Continue with Google");
   $("send").textContent = t("发送邮箱验证码", "Send email code");
@@ -20,21 +24,31 @@
   $("sync").textContent = t("立即同步", "Sync now");
   $("import").textContent = t("合并本机游客记录", "Import guest progress");
   $("privacy").textContent = t(
-    "首次验证将创建账号。邮箱由 Supabase 处理。登录后同步收藏与每日落针，用于计算成绩和连续天数。本机游客记录仅在你选择合并时上传。",
-    "First sign-in creates an account. Supabase handles your email. Bookmarks and daily pins sync for scores and streaks. Guest data uploads only on import.",
+    "请将通行密钥保存到可同步的密码管理器。丢失密钥后无法找回此账号。登录后同步收藏与每日落针，用于计算成绩和连续天数。本机游客记录仅在你选择合并时上传。",
+    "Save your passkey in a synced password manager. Lost passkeys cannot be recovered here. Bookmarks and daily pins sync for scores and streaks. Guest data uploads only on import.",
   );
   const message = (m) => ($("status").textContent = m);
   const fail = () =>
     message(
       t(
-        "操作未完成，请检查网络、登录状态或验证码后重试。",
-        "Check your connection, session or code and retry.",
+        "未完成，请检查网络或浏览器的通行密钥设置后重试。",
+        "Check your connection or passkey settings and retry.",
       ),
     );
-  const check = (r) => {
-    if (r.error) throw r.error;
-    return r.data;
-  };
+  async function request(path, body) {
+    const r = await fetch(
+      "/api/" + path,
+      body
+        ? {
+            method: "POST",
+            headers: { "content-type": "application/json" },
+            body: JSON.stringify(body),
+          }
+        : { cache: "no-store" },
+    );
+    if (!r.ok) throw Error("Request failed");
+    return r.json();
+  }
   function bind(id, fn) {
     const el = $(id);
     el[el.tagName === "FORM" ? "onsubmit" : "onclick"] = async (e) => {
@@ -52,59 +66,78 @@
     };
   }
   try {
-    const db = await client();
-    const auth = db.auth;
-    function enter(uid) {
+    const session = await request("auth/get-session");
+    const uid = session?.user.id ?? null;
+    if (uid !== user) {
       localStorage.setItem(active, JSON.stringify(uid));
-      location.replace(
-        "/account/?" +
-          new URLSearchParams({
-            lang: zh ? "zh" : "en",
-            from: q.get("from") === "city" ? "city" : "atlas",
-          }),
-      );
-    }
-    if (q.has("code")) {
-      const code = q.get("code");
-      history.replaceState({}, "", location.pathname);
-      enter(check(await auth.exchangeCodeForSession(code)).user.id);
-      return;
-    }
-    const session = check(await auth.getSession()).session;
-    if ((session?.user.id ?? null) !== user) {
-      enter(session?.user.id ?? null);
+      location.reload();
       return;
     }
     $("login").hidden = !!user;
     $("profile").hidden = !user;
     message("");
-    bind("google", async () => {
-      check(
-        await auth.signInWithOAuth({
-          provider: "google",
-          options: { redirectTo: location.href.split("#")[0] },
-        }),
+    if (!user) {
+      $("signin").textContent = t("使用通行密钥登录", "Sign in with a passkey");
+      $("register").textContent = t(
+        "创建通行密钥账号",
+        "Create a passkey account",
       );
-    });
-    bind("mail", async () => {
-      check(await auth.signInWithOtp({ email: $("email").value.trim() }));
-      $("verify").hidden = false;
-      $("code").focus();
-      message(t("请查收邮箱验证码", "Check your inbox"));
-    });
-    bind("verify", async () =>
-      enter(
-        check(
-          await auth.verifyOtp({
-            email: $("email").value.trim(),
-            token: $("code").value.trim(),
-            type: "email",
-          }),
-        ).user.id,
-      ),
-    );
-    if (!user) return;
-    $("address").textContent = session.user.email;
+      if (!window.PublicKeyCredential) {
+        $("signin").hidden = $("register").hidden = true;
+        message(
+          t("浏览器不支持通行密钥", "Passkeys unavailable in this browser"),
+        );
+      }
+      for (const register of [true, false])
+        bind(register ? "register" : "signin", async () => {
+          const optionsJSON = await request(
+            "auth/passkey/generate-" +
+              (register ? "register" : "authenticate") +
+              "-options",
+          );
+          const lib = window.SimpleWebAuthnBrowser;
+          const response = await (
+            register ? lib.startRegistration : lib.startAuthentication
+          )({ optionsJSON });
+          await request(
+            "auth/passkey/verify-" +
+              (register ? "registration" : "authentication"),
+            register ? { response, createSession: true } : { response },
+          );
+          location.reload();
+        });
+      const methods = await request("methods");
+      $("google").hidden = !methods.google;
+      $("mail").hidden = !methods.email;
+      bind("google", async () => {
+        const { url } = await request("auth/sign-in/social", {
+          provider: "google",
+          callbackURL: location.href,
+          disableRedirect: true,
+        });
+        location.assign(url);
+      });
+      bind("mail", async () => {
+        await request("auth/email-otp/send-verification-otp", {
+          email: $("email").value.trim(),
+          type: "sign-in",
+        });
+        $("verify").hidden = false;
+        $("code").focus();
+        message(t("请查收邮箱验证码", "Check your inbox"));
+      });
+      bind("verify", async () => {
+        await request("auth/sign-in/email-otp", {
+          email: $("email").value.trim(),
+          otp: $("code").value.trim(),
+        });
+        location.reload();
+      });
+      return;
+    }
+    $("address").textContent = session.user.email.endsWith("@passkey.invalid")
+      ? session.user.name
+      : session.user.email;
     const sync = async () => {
       await flush();
       message(t("已同步", "Synced"));
@@ -121,7 +154,20 @@
       await sync();
     });
     bind("logout", async () => {
-      check(await auth.signOut({ scope: "local" }));
+      try {
+        await flush();
+      } catch {
+        if (
+          !confirm(
+            t(
+              "未能同步，仍退出并移除本地账号记录？",
+              "Sync failed. Sign out and discard unsynced changes?",
+            ),
+          )
+        )
+          return;
+      }
+      await request("auth/sign-out", {});
       localStorage.removeItem(active);
       for (const k of ["baseline", "oik-marks", "oik-daily-city-v1"])
         localStorage.removeItem(user + ":" + k);

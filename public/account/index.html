@@ -49,8 +49,10 @@
   <a id="back" href="/">← Oikoumene</a>
   <h1 id="title">我的账号 · Account</h1>
   <section id="login" hidden>
-    <button id="google">Google</button>
-    <form id="mail">
+    <button id="signin"></button>
+    <button id="register"></button>
+    <button hidden id="google">Google</button>
+    <form id="mail" hidden>
       <label
         >Email<input
           type="email"
@@ -76,8 +78,9 @@
     ><button id="logout"></button>
   </section>
   <small id="privacy"></small>
-  <p id="status" role="status">账号暂未开放 · Sign-in unavailable</p>
+  <p id="status" role="status">…</p>
   <script src="config.js"></script>
   <script src="sync.js"></script>
+  <script src="webauthn.js"></script>
   <script src="account.js"></script>
 </html>

@@ -1,6 +1,7 @@
 name = "oikoumene"
 main = "worker.js"
 compatibility_date = "2026-11-10"
+compatibility_flags = ["nodejs_compat"]
 
 # Custom domains (attached in the dashboard; declared here so Git deploys keep them).
 routes = [
@@ -15,3 +16,8 @@ directory = "./public"
 binding = "ASSETS"
 html_handling = "auto-trailing-slash"
 not_found_handling = "none"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "oikoumene-accounts"
+database_id = "3bad5d18-9152-471e-be93-d433baace7da"
