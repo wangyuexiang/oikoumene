@@ -10,8 +10,8 @@
     body {
       background: #f8f4e9;
       color: #23484a;
-      max-width: 410px;
-      margin: 9vh auto;
+      max-width: 530px;
+      margin: 4vh auto;
       padding: 20px;
       font:
         17px/1.6 Georgia,
@@ -45,10 +45,80 @@
       display: block;
       margin: 20px 0;
     }
+    [hidden] {
+      display: none !important;
+    }
+    h1 {
+      font-size: 1.8rem;
+      margin-bottom: 12px;
+    }
+    h2 {
+      font-size: 1.2rem;
+      margin: 0;
+    }
+    section {
+      border: 1px solid #c7c3ae;
+      background: #fffdf6;
+      border-radius: 10px;
+      padding: 18px;
+      margin: 16px 0;
+    }
+    #continue {
+      display: block;
+      background: #23484a;
+      color: white;
+      padding: 12px;
+      text-align: center;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    #counts,
+    #summary {
+      font-size: 0.92rem;
+      font-variant-numeric: tabular-nums;
+    }
+    .pair {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .secondary,
+    #logout,
+    #register {
+      background: transparent;
+      color: #23484a;
+    }
+    .danger {
+      color: #883920;
+      background: transparent;
+      border-color: #b9745f;
+    }
+    #status:not(:empty) {
+      position: sticky;
+      bottom: 0;
+      background: #fffdf6;
+      padding: 10px;
+      border-left: 3px solid #a84926;
+    }
   </style>
   <a id="back" href="/">← Oikoumene</a>
   <h1 id="title">我的账号 · Account</h1>
+  <div id="guest" hidden>
+    <p id="intro"></p>
+    <a id="continue" href="/">继续浏览 · Continue</a>
+    <section>
+      <h2 id="local"></h2>
+      <p id="counts"></p>
+      <div class="pair">
+        <button class="secondary" id="guestExport"></button
+        ><button class="danger" id="guestClear"></button>
+      </div>
+      <small id="scope"></small>
+    </section>
+  </div>
   <section id="login" hidden>
+    <h2 id="optional"></h2>
+    <p id="benefits"></p>
     <button id="signin"></button>
     <button id="register"></button>
     <button hidden id="google">Google</button>
@@ -73,14 +143,16 @@
     </form>
   </section>
   <section id="profile" hidden>
-    <p id="address"></p>
-    <button id="sync"></button><button id="import"></button
-    ><button id="logout"></button>
+    <h2 id="address"></h2>
+    <p id="summary"></p>
+    <small id="accountScope"></small> <button id="sync"></button
+    ><button id="import"></button><button id="logout"></button>
     <button id="export"></button>
-    <button id="erase" style="background:#883920"></button>
+    <small id="eraseScope"></small><button id="erase" class="danger"></button>
   </section>
-  <a href="/privacy/">隐私与数据 · Privacy</a><small id="privacy"></small>
-  <p id="status" role="status">…</p>
+  <a href="/privacy/">隐私与数据 · Privacy</a
+  ><small id="privacy"></small>
+  <p id="status" role="status"></p>
   <script src="config.js"></script>
   <script src="sync.js"></script>
   <script src="webauthn.js"></script>

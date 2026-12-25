@@ -1,7 +1,3 @@
-if (location.hostname === "www.oikoumene.space")
-  location.replace(
-    "https://oikoumene.space" + location.pathname + location.search,
-  );
 (async () => {
   const $ = (id) => document.getElementById(id);
   const q = new URLSearchParams(location.search);
@@ -14,8 +10,103 @@ if (location.hostname === "www.oikoumene.space")
     (zh ? "zh-hans" : "en");
   $("back").href = back;
   if (!window.atlas) return;
-  const { user, active, flush, snapshot, merge } = window.atlas;
-  $("title").textContent = t("我的账号", "My account");
+  const {
+    user,
+    active,
+    flush,
+    snapshot,
+    merge,
+    progress,
+    clearProgress,
+    plain,
+  } = window.atlas;
+  const title = t("账号与数据", "Account & data");
+  document.title = title + " · Oikoumene";
+  $("title").textContent = title;
+  $("intro").textContent = t(
+    "地图、专题、测验和每日一城都可以直接使用，无需注册。",
+    "Explore the atlas, themes, quizzes and Daily City without an account.",
+  );
+  $("continue").href = back;
+  $("continue").textContent =
+    q.get("from") === "city"
+      ? t("以游客身份继续游戏", "Keep playing as a guest")
+      : t("以游客身份浏览地图", "Explore as a guest");
+  $("local").textContent = t(
+    "本浏览器的游客记录",
+    "Guest data in this browser",
+  );
+  $("guestExport").textContent = t("导出 JSON", "Export JSON");
+  $("guestClear").textContent = t("清除游客记录", "Clear guest data");
+  $("scope").textContent = t(
+    "清除后无法恢复。语言和显示偏好会保留，不影响任何账号或其他设备。",
+    "Clearing is permanent. Preferences, accounts and other devices are unaffected.",
+  );
+  $("optional").textContent = t(
+    "登录或注册（可选）",
+    "Sign in or register (optional)",
+  );
+  $("benefits").textContent = t(
+    "需要跨设备同步收藏与落针时再注册。登录不会自动合并游客记录。",
+    "Register only if you want to sync bookmarks and pins. Guest data is never imported automatically.",
+  );
+  $("accountScope").textContent = t(
+    "收藏和每日落针跨设备同步。浏览与测验记录仅保存在本机，退出时清除。如需保留，请先导出。",
+    "Bookmarks and pins sync. Visits and quizzes are local and cleared on sign-out. Export first to keep them.",
+  );
+  $("eraseScope").textContent = t(
+    "删除账号需要在登录后五分钟内操作。不会删除游客记录、下载文件或密码管理器中的密钥。",
+    "Delete within five minutes of signing in. Guest records, downloads and credentials in your password manager remain.",
+  );
+  function describe(data) {
+    const counts = [
+      data.marks.length,
+      Object.keys(data.cities).length,
+      Object.keys(data.seen).length,
+      data.quiz.days?.length || 0,
+    ];
+    return t(
+      ["收藏", "落针", "浏览", "测验天数"],
+      ["Bookmarks", "Pins", "Visited", "Quiz days"],
+    )
+      .map((label, i) => label + " " + counts[i])
+      .join(" · ");
+  }
+  function refreshGuest() {
+    $("guest").hidden = !!user;
+    if (user) return;
+    const data = progress(plain);
+    $("counts").textContent = describe(data);
+    $("guestClear").disabled = !(
+      data.marks.length ||
+      Object.keys(data.cities).length ||
+      Object.keys(data.seen).length ||
+      data.recent.length ||
+      Object.keys(data.quiz).length
+    );
+  }
+  function download(kind, data) {
+    const a = document.createElement("a");
+    const record = {
+      format: "oikoumene-v1",
+      scope: kind,
+      exportedAt: new Date().toISOString(),
+      ...data,
+    };
+    a.href = URL.createObjectURL(
+      new Blob([JSON.stringify(record, null, 2)], { type: "application/json" }),
+    );
+    a.download =
+      "oikoumene-" + kind + "-" + record.exportedAt.slice(0, 10) + ".json";
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+    message(
+      t(
+        "已请求下载，请妥善保管文件。",
+        "Download requested. Keep the file private.",
+      ),
+    );
+  }
   $("google").textContent = t("使用 Google 继续", "Continue with Google");
   $("send").textContent = t("发送邮箱验证码", "Send email code");
   $("codeLabel").textContent = t("邮箱验证码", "Email code");
@@ -62,20 +153,66 @@ if (location.hostname === "www.oikoumene.space")
         fail();
       } finally {
         b.disabled = false;
+        if (id === "guestClear") refreshGuest();
       }
     };
+  }
+  try {
+    localStorage.getItem(active);
+  } catch {
+    $("intro").textContent = t(
+      "浏览器已限制本地存储。仍可继续浏览，但无法保存进度或登录。",
+      "Storage is unavailable. You can browse without saving progress or signing in.",
+    );
+    $("guest").hidden = false;
+    $("guest").querySelector("section").hidden = true;
+    $("privacy").hidden = true;
+    return;
+  }
+  refreshGuest();
+  addEventListener("storage", () => {
+    if (!user) refreshGuest();
+  });
+  bind("guestExport", () => download("guest", progress(plain)));
+  bind("guestClear", () => {
+    if (
+      !confirm(
+        t(
+          "永久清除本浏览器的游客收藏、每日落针、浏览历史和测验记录？建议先导出。",
+          "Permanently clear guest bookmarks, daily pins, visits and quizzes in this browser? Export first.",
+        ),
+      )
+    ) {
+      message("");
+      return;
+    }
+    clearProgress(plain);
+    refreshGuest();
+    message(
+      t("已清除本浏览器的游客记录。", "Guest data cleared from this browser."),
+    );
+  });
+  if (location.hostname === "www.oikoumene.space") {
+    $("privacy").hidden = true;
+    $("back").href =
+      "https://oikoumene.space" + location.pathname + location.search;
+    $("back").textContent = t(
+      "前往主域名登录（本机游客数据分开保存）",
+      "Sign in on the main domain (separate guest storage)",
+    );
+    return;
   }
   try {
     const session = await request("auth/get-session");
     const uid = session?.user.id ?? null;
     if (uid !== user) {
+      if (user) clearProgress();
       localStorage.setItem(active, JSON.stringify(uid));
       location.reload();
       return;
     }
     $("login").hidden = !!user;
     $("profile").hidden = !user;
-    message("");
     if (!user) {
       $("signin").textContent = t("使用通行密钥登录", "Sign in with a passkey");
       $("register").textContent = t(
@@ -140,11 +277,33 @@ if (location.hostname === "www.oikoumene.space")
       : session.user.email;
     const sync = async () => {
       await flush();
+      $("summary").textContent = describe(progress());
       message(t("已同步", "Synced"));
     };
     bind("sync", sync);
     bind("import", async () => {
-      const guest = snapshot((k) => k);
+      const guest = snapshot(plain);
+      if (!guest.marks.length && !Object.keys(guest.cities).length) {
+        message(
+          t(
+            "没有可合并的游客收藏或落针。",
+            "No guest bookmarks or pins to import.",
+          ),
+        );
+        return;
+      }
+      if (
+        !confirm(
+          t(
+            "将本机游客的收藏和每日落针上传到此账号？同一天保留账号记录。游客原件仍留在本机。",
+            "Upload guest bookmarks and pins to this account? Existing days take priority. Guest copies remain on this device.",
+          ),
+        )
+      ) {
+        message("");
+        return;
+      }
+      await flush();
       const combined = merge(snapshot(), { marks: [] }, guest);
       localStorage.setItem(user + ":oik-marks", JSON.stringify(combined.marks));
       localStorage.setItem(
@@ -155,23 +314,25 @@ if (location.hostname === "www.oikoumene.space")
     });
     function clearAccount() {
       localStorage.removeItem(active);
-      for (const k of ["baseline", "oik-marks", "oik-daily-city-v1"])
-        localStorage.removeItem(user + ":" + k);
+      clearProgress();
       location.replace(back);
     }
-    $("export").textContent = t("导出收藏和落针", "Export bookmarks and pins");
+    $("export").textContent = t(
+      "导出账号资料和进度（JSON）",
+      "Export profile and progress (JSON)",
+    );
     bind("export", async () => {
       await flush();
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(
-        new Blob([JSON.stringify(snapshot(), null, 2)], {
-          type: "application/json",
-        }),
-      );
-      a.download = "oikoumene-progress.json";
-      a.click();
-      setTimeout(() => URL.revokeObjectURL(a.href), 30000);
-      message(t("请妥善保管导出文件", "Keep the downloaded file private."));
+      const { id, name, email, createdAt } = session.user;
+      download("account", {
+        profile: {
+          id,
+          name,
+          createdAt,
+          email: email.endsWith("@passkey.invalid") ? null : email,
+        },
+        ...progress(),
+      });
     });
     $("erase").textContent = t("删除账号", "Delete account");
     bind("erase", async () => {

@@ -12,8 +12,25 @@
     }
   };
   const user = read(active, null);
-  const scoped = (k) =>
-    user && [city, marks].includes(k) ? user + ":" + k : k;
+  const progressKeys = [city, marks, "oik-seen", "oik-recent", "oik-quiz"];
+  const scoped = (k) => (user && progressKeys.includes(k) ? user + ":" + k : k);
+  const plain = (k) => k;
+  function progress(scope = scoped) {
+    return {
+      ...snapshot(scope),
+      seen: read(scope("oik-seen"), {}),
+      recent: read(scope("oik-recent"), []),
+      quiz: read(scope("oik-quiz"), {}),
+    };
+  }
+  function clearProgress(scope = scoped) {
+    for (const key of progressKeys) localStorage.removeItem(scope(key));
+    if (user && scope === scoped) localStorage.removeItem(baseline);
+    // Invalidate open tabs so their stale in-memory state cannot undo the clear.
+    const signal = scope("oik-marks") + ":cleared";
+    localStorage.setItem(signal, String(Date.now()));
+    localStorage.removeItem(signal);
+  }
   const key = (m) => m.t + ":" + m.id;
   const snapshot = (scope = scoped) => ({
     cities: read(scope(city), {}),
@@ -43,9 +60,6 @@
     ui().forEach((a) => {
       a.hidden = false;
       a.href =
-        (location.hostname === "www.oikoumene.space"
-          ? "https://oikoumene.space"
-          : "") +
         "/account/?from=" +
         (location.pathname.startsWith("/daily-city") ? "city" : "atlas") +
         "&lang=" +
@@ -56,11 +70,11 @@
           : "Retry sync"
         : user
           ? cn()
-            ? "我的账号"
-            : "Account"
+            ? "账号与数据"
+            : "Account & data"
           : cn()
-            ? "登录并同步"
-            : "Sign in to sync";
+            ? "游客数据与登录"
+            : "Guest data & sign-in";
     });
   }
   async function sync() {
@@ -107,6 +121,9 @@
     if (user && [city, marks].includes(k)) flush().catch(() => link(true));
   }
   window.atlas = {
+    progress,
+    clearProgress,
+    plain,
     scoped,
     changed,
     link,
@@ -117,9 +134,14 @@
     snapshot,
   };
   addEventListener("storage", (e) => {
+    if (e.key === scoped(marks) + ":cleared" && e.newValue) location.reload();
     if (e.key === active && read(active, null) !== user) location.reload();
   });
-  addEventListener("pageshow", () => {
+  addEventListener("pageshow", (event) => {
+    if (event.persisted) {
+      location.reload();
+      return;
+    }
     if (read(active, null) !== user) location.reload();
   });
   if (!location.pathname.startsWith("/account")) {
