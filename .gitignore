@@ -2,3 +2,15 @@ node_modules/
 .wrangler/
 .dev.vars*
 .env*
+*.pem
+*.key
+*.p12
+*.sqlite*
+*.db
+*.db-*
+*.log
+.npmrc
+credentials*.json
+client_secret*.json
+backups/
+exports/

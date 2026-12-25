@@ -14,8 +14,8 @@ document.documentElement.lang = zh ? "zh" : "en";
 $("title").textContent = title;
 $("date").textContent = date + " · UTC";
 $("note").textContent = t(
-  "北京时间每天 08:00 换题 · 成绩仅保存在本浏览器",
-  "New city at 00:00 UTC · Scores stay in this browser",
+  "北京时间每天 08:00 换题 · 登录后同步成绩",
+  "New city at 00:00 UTC · Sign in to sync scores",
 );
 $("submit").textContent = t("确认落针", "Confirm pin");
 $("hint").textContent = t(

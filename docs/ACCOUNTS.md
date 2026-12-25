@@ -10,3 +10,7 @@ Optional independent login methods appear when configured. They do not automatic
 - For email OTP, first verify public sending eligibility, sender DNS and delivery. Bind Cloudflare Email Sending as MAIL and configure MAIL_FROM for the dedicated sender. Never enable public signup with a verified-recipient-only plan.
 
 Run npm ci and npm test for an isolated Miniflare database and virtual WebAuthn test. Apply future migrations with Wrangler against DB. Keep all secrets out of Git.
+
+On Workers Free, public OTP can use Resend instead of a MAIL binding. Verify a dedicated sender, store a sending-only RESEND_API_KEY and MAIL_FROM in the oikoumene Worker, and test delivery before inviting users. MAIL takes precedence, so leave it unbound on verified-only plans. No paid upgrade is required by the code. Do not put secrets in wrangler.toml.
+
+The account page exports bookmarks and guesses. Better Auth requires a session less than five minutes old for deletion. Tests assert that D1 cascades remove the user, credential, session and game records.

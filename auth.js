@@ -4,7 +4,7 @@ import { emailOTP } from "better-auth/plugins/email-otp";
 export function methods(env) {
   return {
     google: !!(env.GOOGLE_CLIENT_ID && env.GOOGLE_CLIENT_SECRET),
-    email: !!(env.MAIL && env.MAIL_FROM),
+    email: !!((env.MAIL || env.RESEND_API_KEY) && env.MAIL_FROM),
   };
 }
 export function options(env) {
@@ -15,6 +15,8 @@ export function options(env) {
     baseURL: origin,
     secret: env.BETTER_AUTH_SECRET,
     database: env.DB,
+    user: { deleteUser: { enabled: true } },
+    session: { freshAge: 300 },
     advanced: {
       ipAddress: { ipAddressHeaders: ["cf-connecting-ip"] },
       useSecureCookies: true,
@@ -72,12 +74,24 @@ export function options(env) {
               async sendVerificationOTP({ email, otp, type }) {
                 if (type !== "sign-in" || email.endsWith(".invalid"))
                   throw Error("Invalid request");
-                await env.MAIL.send({
+                const mail = {
                   from: env.MAIL_FROM,
                   to: email,
                   subject: "Oikoumene · 登录验证码 / Sign-in code",
                   text: otp + " · 5 分钟内有效 / Valid for 5 minutes.",
-                });
+                };
+                if (env.MAIL) await env.MAIL.send(mail);
+                else {
+                  const result = await fetch("https://api.resend.com/emails", {
+                    method: "POST",
+                    headers: {
+                      "Content-Type": "application/json",
+                      Authorization: "Bearer " + env.RESEND_API_KEY,
+                    },
+                    body: JSON.stringify(mail),
+                  });
+                  if (!result.ok) throw Error("Mail delivery failed");
+                }
               },
             }),
           ]

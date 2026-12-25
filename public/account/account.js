@@ -153,6 +153,55 @@ if (location.hostname === "www.oikoumene.space")
       );
       await sync();
     });
+    function clearAccount() {
+      localStorage.removeItem(active);
+      for (const k of ["baseline", "oik-marks", "oik-daily-city-v1"])
+        localStorage.removeItem(user + ":" + k);
+      location.replace(back);
+    }
+    $("export").textContent = t("导出收藏和落针", "Export bookmarks and pins");
+    bind("export", async () => {
+      await flush();
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(
+        new Blob([JSON.stringify(snapshot(), null, 2)], {
+          type: "application/json",
+        }),
+      );
+      a.download = "oikoumene-progress.json";
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 30000);
+      message(t("请妥善保管导出文件", "Keep the downloaded file private."));
+    });
+    $("erase").textContent = t("删除账号", "Delete account");
+    bind("erase", async () => {
+      if (
+        prompt(
+          t(
+            "此操作会永久删除账号、收藏和游戏记录。请先导出数据。输入 DELETE 确认。",
+            "Permanently delete your account, bookmarks and game history. Export first. Type DELETE to confirm.",
+          ),
+        ) !== "DELETE"
+      ) {
+        message("");
+        return;
+      }
+      const res = await fetch("/api/auth/delete-user", {
+        method: "POST",
+        headers: { "content-type": "application/json", "x-atlas-user": user },
+        body: "{}",
+      });
+      if (!res.ok) {
+        message(
+          t(
+            "未删除。请退出后重新登录，在五分钟内重试。",
+            "Not deleted. Sign out, sign in again and retry within five minutes.",
+          ),
+        );
+        return;
+      }
+      clearAccount();
+    });
     bind("logout", async () => {
       try {
         await flush();
@@ -168,10 +217,7 @@ if (location.hostname === "www.oikoumene.space")
           return;
       }
       await request("auth/sign-out", {});
-      localStorage.removeItem(active);
-      for (const k of ["baseline", "oik-marks", "oik-daily-city-v1"])
-        localStorage.removeItem(user + ":" + k);
-      location.replace(back);
+      clearAccount();
     });
     await sync();
   } catch {

@@ -37,7 +37,7 @@ try {
     };
     if (owner) headers["x-atlas-user"] = owner;
     const r = await mf.dispatchFetch(origin + "/api/" + path, {
-      method: body ? (owner ? "PUT" : "POST") : "GET",
+      method: body ? (owner && path === "progress" ? "PUT" : "POST") : "GET",
       headers,
       body: JSON.stringify(body),
     });
@@ -45,6 +45,7 @@ try {
       const [k, v] = h.split(";")[0].split("=");
       jar.set(k, v);
     }
+    assert.match(r.headers.get("cache-control"), /no-store/);
     const text = await r.text();
     assert.equal(r.status, expected, path + " " + text.slice(0, 140));
     return text ? JSON.parse(text) : null;
@@ -76,6 +77,16 @@ try {
     ...payload,
     revision: 1,
   });
+  await call("auth/delete-user", {}, "other", 403);
+  await call("auth/delete-user", {}, uid);
+  await call("progress", undefined, uid, 401);
+  for (const table of ["user", "session", "atlas_progress", "passkey"]) {
+    assert.equal(
+      (await db.prepare("SELECT count(*) AS n FROM " + table).first()).n,
+      0,
+    );
+  }
+  console.log("Deletion cascade OK");
   console.log("Registration, sync, conflict, isolation, logout and login OK");
 } finally {
   await mf.dispose();
