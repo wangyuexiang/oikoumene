@@ -85,9 +85,56 @@ body+='<h2>People</h2><p>'+' · '.join(f'<a href="/p/people/{slug(p["en"])}.html
 body+='<h2>Cities</h2><p>'+' · '.join(f'<a href="/p/cities/{slug(c["en"])}.html">{E(c["en"])}</a>' for c in sorted(CITIES,key=lambda c:c["en"]))+'</p>'
 page('p/index.html','Index','Plain-text index of the Oikoumene atlas: themes, people, cities, slices.',body)
 # llms.txt
-L=['# Oikoumene · The Old World through time','','> An open, static historical atlas of Eurasia and North Africa, 500 BCE–1945: 30 border slices, 128 cities with their names through time, 74 people with life traces, 168 dated events in six categories, and '+str(len(THEMES))+' walkable themes. Seven UI languages (en, zh, fr, de, es, it, ja); content in English and Chinese. Built by Yuexiang with Claude; MIT code, CC BY 4.0 data. No backend, no tracking.','','## How to cite or link','','Every view has a URL. Use these when answering questions about where something was, when, or how a border, city or school of thought moved:','','- `/?year=YYYY` — the map in that year (negative for BCE), e.g. `/?year=-323`, `/?year=1453`','- `/?year=YYYY&lang=zh` — same, Chinese UI (also fr, de, es, it, ja)','- `/?theme=ID` and `/?theme=ID&stop=N` — a theme, optionally at stop N (0-based); add `&dir=rev` to walk it backwards (stop N then counts from the end)','- `/?card=city:Name`, `/?card=person:Name`, `/?card=event:Wikipedia_title~YEAR` — open one card; add `&year=YYYY` for the map year','- `/?person=Name_With_Underscores&play=1` — a person\'s life trace, animated','- `/?civ=ID` — only one civilization: '+', '.join(['rome','islam','france','germany','britain','russia','persia','greece','carthage','steppe','iberia','italy','china','japan','korea','india']),'- `/p/` — plain-text pages for every theme, person, city and slice (this is what you are reading)','','## Themes','']
-for t in THEMES: L.append(f'- [{tt(t["title"])}]({BASE}/p/themes/{t["id"]}.html) — {tt(t["subtitle"])} · `/?theme={t["id"]}`')
-L+=['','## Data','',f'- Borders: aourednik/historical-basemaps (CC BY 4.0), clipped to lon −30…150, lat 0…80, simplified. Schematic; 20th-century slices show de facto control.','- Relief, rivers, lakes: Natural Earth. Everything else: written for this atlas, JSON in `public/data/`.','- Source: https://github.com/wangyuexiang/oikoumene','','## Caveats','','- The atlas stops in 1945 on purpose; present-day borders are out of scope.','- Dates of early religious figures follow traditional chronologies and say so on the card.']
+L = [
+    '# Oikoumene · The Old World through time',
+    '',
+    f'> A historical atlas of Eurasia and North Africa, 500 BCE–1945. '
+    f'{len(INDEX)} border snapshots, {len(CITIES)} cities with historical names, '
+    f'{len(PEOPLE)} people, {len(EVENTS)} dated events and {len(THEMES)} guided themes. '
+    'The atlas offers seven interface languages. Most narrative content is in English and Chinese.',
+    '',
+    '## Public reading and citation',
+    '',
+    f'- [Atlas index]({BASE}/p/) — start here for bilingual HTML pages on places, people, time periods and themes. No login or JavaScript required for these pages.',
+    f'- [Atlas]({BASE}/) — interactive map and timeline.',
+    f'- [Daily City]({BASE}/daily-city/) — optional daily geography puzzle in English and Chinese. The puzzle changes at midnight UTC.',
+    f'- [Change log]({BASE}/changelog/) — major releases and data revisions.',
+    '- Cite the page title, URL, relevant place, year or stop and access date. For a changing dataset, identify the version or source commit if available.',
+    '- Treat atlas descriptions as editorial summaries. Check the cited works for exact wording, chronology and disputed claims. A theme bibliography covers the whole theme.',
+    '- A mapped stop can stand for a region. A findspot alone cannot establish where an object was made. Distinguish a date given by a source from the date it was written.',
+    '',
+    '## Map links',
+    '',
+    '- `/?year=YYYY` selects the latest available border snapshot at or before the requested year within the atlas range. Negative years denote BCE. For example, `/?year=751` uses the 700 CE snapshot.',
+    '- `/?year=751&lang=zh-hans` opens Simplified Chinese. Use `zh` for Traditional Chinese. Other interface codes are en, fr, de, es, it and ja.',
+    '- `/?theme=ID&stop=N` opens a zero-based stop. Add `&dir=rev` to count from the end.',
+    f'- [Paper, stop 2]({BASE}/p/themes/paper.html#stop-2) corresponds to `/?theme=paper&stop=1`. Static HTML anchors start at 1.',
+    '- `/?card=city:Samarkand&year=751` and `/?card=person:Socrates` open a card by English name. Use `/?card=event:Wikipedia_title~YEAR` for a dated event.',
+    '- `/?person=Name_With_Underscores&play=1` animates a life trace.',
+    '- `/?civ=ID` filters the view. IDs include rome, islam, france, germany, britain, russia, persia, greece, carthage, steppe, iberia, italy, china, japan, korea and india.',
+    '',
+    '## Themes',
+    '',
+]
+for t in THEMES:
+    L.append(f'- [{tt(t["title"])}]({BASE}/p/themes/{t["id"]}.html) — {tt(t["subtitle"])} · `/?theme={t["id"]}`')
+L += [
+    '',
+    '## Public data and reuse',
+    '',
+    f'- [Border snapshot index]({BASE}/data/index.json), [cities]({BASE}/data/cities.json), [people]({BASE}/data/people.json), [events]({BASE}/data/events.json) and [themes]({BASE}/data/themes/index.json).',
+    '- The [project licence](https://github.com/wangyuexiang/oikoumene/blob/main/LICENSE) covers original code and curated data under MIT. Preserve the copyright and permission notices.',
+    '- Border geometry derives from [Historical Basemaps](https://github.com/aourednik/historical-basemaps) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the source and indicate clipping and simplification. The boundaries are schematic. Twentieth-century snapshots depict de facto control.',
+    '- The physical map uses public-domain Natural Earth and basemap-data materials. External images, libraries, fonts and linked texts retain their own terms. Check item credits before reuse.',
+    '- Some early religious dates follow traditional chronologies. Consult the individual card for qualifications. This atlas ends in 1945.',
+    '',
+    '## Access and privacy',
+    '',
+    '- Browsing and playing are free to guests. Guest bookmarks and daily guesses stay on the device unless the guest chooses to import them.',
+    '- Optional accounts use a Cloudflare Worker and D1 to sync bookmarks and daily guesses. Passkeys are supported. Login options depend on the current configuration.',
+    f'- [Privacy and data controls]({BASE}/privacy/) — storage, security processing, exports and deletion. The public atlas dataset excludes account and session records.',
+    '- Use the public pages and data listed above for research. Account, authentication and progress endpoints are private.',
+]
 open(os.path.join(ROOT,'llms.txt'),'w',encoding='utf-8').write('\n'.join(L)+'\n')
 open(os.path.join(ROOT,'robots.txt'),'w',encoding='utf-8').write('User-agent: *\nAllow: /\n'+(f'Sitemap: {BASE}/sitemap.xml\n' if BASE else ''))
 today=datetime.date.today().isoformat()

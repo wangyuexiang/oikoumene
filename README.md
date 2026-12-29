@@ -18,7 +18,7 @@
 
 **Oikoumene** (οἰκουμένη, *oy-koo-MEH-nee*) was the Greek word for "the inhabited world": everything the ancients knew of, from the Pillars of Hercules to the land of the Seres. This atlas draws that world — Atlantic to Japan, Equator to Arctic — as a single continuous map with a timeline underneath, so you can watch empires rise, cities change their names, and people move across it.
 
-It is a static site. One HTML file, a folder of JSON, [d3-geo](https://github.com/d3/d3-geo) for the projection. No backend, no accounts, no tracking.
+The public atlas uses static HTML, JSON and [d3-geo](https://github.com/d3/d3-geo). Guests can browse and play without an account. An optional Cloudflare Worker and D1 database sync bookmarks and Daily City guesses for signed-in users. See [Privacy and data controls](https://oikoumene.space/privacy/) and the [public data guide](https://oikoumene.space/llms.txt).
 
 ## What is on the map
 

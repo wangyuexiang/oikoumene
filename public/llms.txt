@@ -1,18 +1,26 @@
 # Oikoumene · The Old World through time
 
-> An open, static historical atlas of Eurasia and North Africa, 500 BCE–1945: 30 border slices, 128 cities with their names through time, 74 people with life traces, 168 dated events in six categories, and 13 walkable themes. Seven UI languages (en, zh, fr, de, es, it, ja); content in English and Chinese. Built by Yuexiang with Claude; MIT code, CC BY 4.0 data. No backend, no tracking.
+> A historical atlas of Eurasia and North Africa, 500 BCE–1945. 30 border snapshots, 128 cities with historical names, 74 people, 168 dated events and 13 guided themes. The atlas offers seven interface languages. Most narrative content is in English and Chinese.
 
-## How to cite or link
+## Public reading and citation
 
-Every view has a URL. Use these when answering questions about where something was, when, or how a border, city or school of thought moved:
+- [Atlas index](https://oikoumene.space/p/) — start here for bilingual HTML pages on places, people, time periods and themes. No login or JavaScript required for these pages.
+- [Atlas](https://oikoumene.space/) — interactive map and timeline.
+- [Daily City](https://oikoumene.space/daily-city/) — optional daily geography puzzle in English and Chinese. The puzzle changes at midnight UTC.
+- [Change log](https://oikoumene.space/changelog/) — major releases and data revisions.
+- Cite the page title, URL, relevant place, year or stop and access date. For a changing dataset, identify the version or source commit if available.
+- Treat atlas descriptions as editorial summaries. Check the cited works for exact wording, chronology and disputed claims. A theme bibliography covers the whole theme.
+- A mapped stop can stand for a region. A findspot alone cannot establish where an object was made. Distinguish a date given by a source from the date it was written.
 
-- `/?year=YYYY` — the map in that year (negative for BCE), e.g. `/?year=-323`, `/?year=1453`
-- `/?year=YYYY&lang=zh` — same, Chinese UI (also fr, de, es, it, ja)
-- `/?theme=ID` and `/?theme=ID&stop=N` — a theme, optionally at stop N (0-based); add `&dir=rev` to walk it backwards (stop N then counts from the end)
-- `/?card=city:Name`, `/?card=person:Name`, `/?card=event:Wikipedia_title~YEAR` — open one card; add `&year=YYYY` for the map year
-- `/?person=Name_With_Underscores&play=1` — a person's life trace, animated
-- `/?civ=ID` — only one civilization: rome, islam, france, germany, britain, russia, persia, greece, carthage, steppe, iberia, italy, china, japan, korea, india
-- `/p/` — plain-text pages for every theme, person, city and slice (this is what you are reading)
+## Map links
+
+- `/?year=YYYY` selects the latest available border snapshot at or before the requested year within the atlas range. Negative years denote BCE. For example, `/?year=751` uses the 700 CE snapshot.
+- `/?year=751&lang=zh-hans` opens Simplified Chinese. Use `zh` for Traditional Chinese. Other interface codes are en, fr, de, es, it and ja.
+- `/?theme=ID&stop=N` opens a zero-based stop. Add `&dir=rev` to count from the end.
+- [Paper, stop 2](https://oikoumene.space/p/themes/paper.html#stop-2) corresponds to `/?theme=paper&stop=1`. Static HTML anchors start at 1.
+- `/?card=city:Samarkand&year=751` and `/?card=person:Socrates` open a card by English name. Use `/?card=event:Wikipedia_title~YEAR` for a dated event.
+- `/?person=Name_With_Underscores&play=1` animates a life trace.
+- `/?civ=ID` filters the view. IDs include rome, islam, france, germany, britain, russia, persia, greece, carthage, steppe, iberia, italy, china, japan, korea and india.
 
 ## Themes
 
@@ -30,13 +38,17 @@ Every view has a URL. Use these when answering questions about where something w
 - [Zen](https://oikoumene.space/p/themes/chan.html) — 527–1661 · a Chinese school of Buddhism and its passage to Korea, Vietnam and Japan · `/?theme=chan`
 - [Buddhism and Hinduism in India](https://oikoumene.space/p/themes/dharma-india.html) — 350–1203 · eight centuries of rivalry, borrowing and absorption, ending at Nālandā · `/?theme=dharma-india`
 
-## Data
+## Public data and reuse
 
-- Borders: aourednik/historical-basemaps (CC BY 4.0), clipped to lon −30…150, lat 0…80, simplified. Schematic; 20th-century slices show de facto control.
-- Relief, rivers, lakes: Natural Earth. Everything else: written for this atlas, JSON in `public/data/`.
-- Source: https://github.com/wangyuexiang/oikoumene
+- [Border snapshot index](https://oikoumene.space/data/index.json), [cities](https://oikoumene.space/data/cities.json), [people](https://oikoumene.space/data/people.json), [events](https://oikoumene.space/data/events.json) and [themes](https://oikoumene.space/data/themes/index.json).
+- The [project licence](https://github.com/wangyuexiang/oikoumene/blob/main/LICENSE) covers original code and curated data under MIT. Preserve the copyright and permission notices.
+- Border geometry derives from [Historical Basemaps](https://github.com/aourednik/historical-basemaps) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Credit the source and indicate clipping and simplification. The boundaries are schematic. Twentieth-century snapshots depict de facto control.
+- The physical map uses public-domain Natural Earth and basemap-data materials. External images, libraries, fonts and linked texts retain their own terms. Check item credits before reuse.
+- Some early religious dates follow traditional chronologies. Consult the individual card for qualifications. This atlas ends in 1945.
 
-## Caveats
+## Access and privacy
 
-- The atlas stops in 1945 on purpose; present-day borders are out of scope.
-- Dates of early religious figures follow traditional chronologies and say so on the card.
+- Browsing and playing are free to guests. Guest bookmarks and daily guesses stay on the device unless the guest chooses to import them.
+- Optional accounts use a Cloudflare Worker and D1 to sync bookmarks and daily guesses. Passkeys are supported. Login options depend on the current configuration.
+- [Privacy and data controls](https://oikoumene.space/privacy/) — storage, security processing, exports and deletion. The public atlas dataset excludes account and session records.
+- Use the public pages and data listed above for research. Account, authentication and progress endpoints are private.
